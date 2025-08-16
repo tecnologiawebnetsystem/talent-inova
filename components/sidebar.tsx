@@ -1,0 +1,439 @@
+"use client"
+
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { Badge } from "@/components/ui/badge"
+import { useAuth } from "@/lib/auth-context"
+import {
+  LayoutDashboard,
+  Building2,
+  Users,
+  DollarSign,
+  Truck,
+  Shield,
+  BarChart3,
+  Settings,
+  ChevronDown,
+  ChevronRight,
+  Lock,
+} from "lucide-react"
+
+interface MenuItem {
+  title: string
+  icon: any
+  href?: string
+  active?: boolean
+  permission: string
+  children?: {
+    title: string
+    href: string
+    permission: string
+    badge?: string
+  }[]
+}
+
+const menuItems: MenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    href: "/dashboard",
+    permission: "dashboard",
+  },
+  {
+    title: "Gestão Gerencial",
+    icon: Users,
+    permission: "manager",
+    children: [
+      { title: "Dashboard Gerencial", href: "/gerencial/dashboard", permission: "manager", badge: "Novo" },
+      { title: "Central de Aprovações", href: "/aprovacoes", permission: "manager", badge: "Novo" },
+      { title: "Metas e OKRs", href: "/okrs", permission: "manager", badge: "Novo" },
+      { title: "1:1 e Feedback", href: "/one-on-one", permission: "manager", badge: "Novo" },
+      { title: "Orçamento Departamental", href: "/orcamento-departamental", permission: "manager", badge: "Novo" },
+      { title: "Planejamento Estratégico", href: "/planejamento-estrategico", permission: "manager", badge: "Novo" },
+      { title: "Gestão de Senhas", href: "/admin/gestao-senhas", permission: "admin" },
+    ],
+  },
+  {
+    title: "Gestão Empresarial",
+    icon: Building2,
+    permission: "backoffice",
+    children: [
+      { title: "Backoffice", href: "/backoffice", permission: "backoffice" },
+      { title: "Compliance Fiscal", href: "/compliance", permission: "compliance" },
+      { title: "ERP Banking", href: "/banking", permission: "banking" },
+      { title: "Departamentos", href: "/admin/departamentos", permission: "admin" },
+      { title: "Usuários Avançado", href: "/admin/usuarios", permission: "admin" },
+      { title: "Monitoramento", href: "/admin/monitoramento", permission: "admin" },
+      { title: "Configurações Globais", href: "/admin/configuracoes", permission: "admin" },
+      { title: "Backup e Recuperação", href: "/admin/backup", permission: "admin" },
+      { title: "Dashboard Executivo", href: "/admin/dashboard-executivo", permission: "admin" },
+      { title: "Gestão de Chamados", href: "/gestao-chamados", permission: "gestao_chamados" },
+      { title: "Dashboard Chamados", href: "/dashboard-chamados", permission: "admin" },
+      { title: "Tenants", href: "/admin/tenants", permission: "admin" },
+      { title: "Fornecedores", href: "/fornecedores", permission: "fornecedores" },
+    ],
+  },
+  {
+    title: "CRM & Vendas",
+    icon: DollarSign,
+    permission: "crm",
+    children: [
+      { title: "Relacionamento", href: "/crm", permission: "crm" },
+      { title: "Marketing Intelligence", href: "/marketing", permission: "marketing" },
+      { title: "Vendas", href: "/vendas", permission: "vendas" },
+      { title: "Financeiro", href: "/financeiro", permission: "financeiro" },
+      { title: "Contratos", href: "/contratos", permission: "contratos" },
+    ],
+  },
+  {
+    title: "Projetos & Serviços",
+    icon: Truck,
+    permission: "projetos",
+    children: [
+      { title: "Gestão de Projetos", href: "/projetos", permission: "projetos" },
+      { title: "Portal do Cliente", href: "/portal-cliente", permission: "portal_cliente" },
+      { title: "Analytics", href: "/analytics", permission: "analytics" },
+      { title: "Automação", href: "/automacao", permission: "automacao" },
+    ],
+  },
+  {
+    title: "Logística",
+    icon: Truck,
+    permission: "logistica",
+    children: [
+      { title: "WMS", href: "/wms", permission: "wms" },
+      { title: "TMS", href: "/tms", permission: "tms" },
+      { title: "Gestão de Pátio", href: "/patio", permission: "patio" },
+      { title: "Fretes", href: "/fretes", permission: "fretes" },
+    ],
+  },
+  {
+    title: "Gestão de Pessoas",
+    icon: Users,
+    permission: "rh",
+    children: [
+      { title: "Folha de Pagamento", href: "/folha-pagamento", permission: "folha" },
+      { title: "Gestão de Benefícios", href: "/admin/gestao-beneficios", permission: "admin" },
+      { title: "Férias e 13º Salário", href: "/admin/ferias-decimo", permission: "admin" },
+      { title: "PLR e Bonificações", href: "/admin/plr-bonificacoes", permission: "admin" },
+      { title: "Holerite Digital", href: "/holerite", permission: "folha" },
+      { title: "Admissão e Demissão", href: "/admin/admissao-demissao", permission: "admin", badge: "Novo" },
+      { title: "Ponto Eletrônico", href: "/ponto", permission: "ponto", badge: "Novo" },
+      { title: "Recrutamento", href: "/admin/recrutamento", permission: "admin" },
+      { title: "Benefícios", href: "/beneficios", permission: "beneficios" },
+      { title: "Desempenho", href: "/desempenho", permission: "desempenho" },
+      { title: "Medicina e Segurança", href: "/admin/medicina-seguranca", permission: "admin" },
+      { title: "Cargos e Salários", href: "/admin/cargos-salarios", permission: "admin" },
+      { title: "Jornada Avançada", href: "/admin/jornada-avancada", permission: "admin" },
+      { title: "Terceirizados", href: "/admin/terceirizados", permission: "admin" },
+      { title: "Dashboard RH", href: "/admin/dashboard-rh", permission: "admin" },
+    ],
+  },
+  {
+    title: "Treinamentos & Comunicação",
+    icon: BarChart3,
+    permission: "treinamentos",
+    children: [
+      { title: "Cursos", href: "/treinamentos", permission: "treinamentos" },
+      { title: "Chat Online", href: "/comunicacao", permission: "comunicacao" },
+      { title: "Notificações", href: "/notificacoes", permission: "notificacoes" },
+    ],
+  },
+  {
+    title: "Integrações",
+    icon: Settings,
+    permission: "integracoes",
+    children: [
+      { title: "Marketplace", href: "/integracoes", permission: "integracoes" },
+      { title: "APIs", href: "/apis", permission: "apis" },
+    ],
+  },
+  {
+    title: "Segurança",
+    icon: Shield,
+    permission: "seguranca",
+    children: [
+      { title: "Controle de Acesso", href: "/acesso", permission: "acesso" },
+      { title: "Gestão de Riscos", href: "/riscos", permission: "riscos" },
+      { title: "Portarias", href: "/portarias", permission: "portarias" },
+    ],
+  },
+  {
+    title: "Relatórios",
+    icon: BarChart3,
+    permission: "relatorios",
+    children: [
+      { title: "Relatórios Padrão", href: "/relatorios", permission: "relatorios" },
+      { title: "Relatórios Executivos", href: "/relatorios-executivos", permission: "relatorios" },
+      { title: "Relatórios Contábeis", href: "/admin/relatorios-contabeis", permission: "admin", badge: "Novo" },
+    ],
+  },
+  {
+    title: "Configurações",
+    icon: Settings,
+    href: "/configuracoes",
+    permission: "configuracoes",
+  },
+]
+
+const employeeMenuItems: MenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    href: "/dashboard",
+    permission: "dashboard",
+  },
+  {
+    title: "Meus Dados",
+    icon: Users,
+    permission: "meu_cadastro",
+    children: [
+      { title: "Alterar Cadastro", href: "/meu-cadastro", permission: "meu_cadastro" },
+      { title: "Endereço", href: "/meu-endereco", permission: "meu_cadastro" },
+      { title: "Documentos", href: "/meus-documentos", permission: "meu_cadastro" },
+    ],
+  },
+  {
+    title: "Solicitações",
+    icon: DollarSign,
+    permission: "solicitacoes",
+    children: [
+      { title: "Nova Solicitação", href: "/solicitacoes", permission: "solicitacoes" },
+      { title: "Minhas Solicitações", href: "/minhas-solicitacoes", permission: "solicitacoes" },
+      { title: "Histórico", href: "/historico-solicitacoes", permission: "solicitacoes" },
+    ],
+  },
+  {
+    title: "Folha de Pagamento",
+    icon: DollarSign,
+    permission: "holerite",
+    children: [
+      { title: "Holerite", href: "/holerite", permission: "holerite" },
+      { title: "Histórico Salarial", href: "/historico-salarial", permission: "holerite" },
+      { title: "Comprovante de Renda", href: "/comprovante-renda", permission: "holerite" },
+    ],
+  },
+  {
+    title: "Ponto Eletrônico",
+    icon: Shield,
+    permission: "ponto_funcionario",
+    children: [
+      { title: "Registrar Ponto", href: "/ponto", permission: "ponto_funcionario" },
+      { title: "Ponto Manual", href: "/ponto-manual", permission: "ponto_manual" },
+      { title: "Meu Histórico", href: "/meu-historico-ponto", permission: "ponto_funcionario" },
+      { title: "Justificativas", href: "/justificativas-ponto", permission: "ponto_funcionario" },
+    ],
+  },
+  {
+    title: "Suporte",
+    icon: Settings,
+    permission: "chamados",
+    children: [
+      { title: "Abrir Chamado", href: "/abrir-chamado", permission: "chamados" },
+      { title: "Meus Chamados", href: "/meus-chamados", permission: "chamados" },
+      { title: "Base de Conhecimento", href: "/base-conhecimento", permission: "chamados" },
+    ],
+  },
+  {
+    title: "Benefícios",
+    icon: Building2,
+    permission: "beneficios_funcionario",
+    children: [
+      { title: "Meus Benefícios", href: "/beneficios", permission: "beneficios_funcionario" },
+      { title: "Vale Refeição", href: "/vale-refeicao", permission: "beneficios_funcionario" },
+      { title: "Plano de Saúde", href: "/plano-saude", permission: "beneficios_funcionario" },
+    ],
+  },
+  {
+    title: "Desenvolvimento",
+    icon: BarChart3,
+    permission: "desenvolvimento",
+    children: [
+      { title: "Meu Plano de Carreira", href: "/desenvolvimento", permission: "desenvolvimento" },
+      { title: "Competências", href: "/competencias", permission: "desenvolvimento" },
+      { title: "Mentoria", href: "/mentoria", permission: "desenvolvimento" },
+    ],
+  },
+  {
+    title: "Facilidades",
+    icon: Building2,
+    permission: "facilidades",
+    children: [
+      { title: "Carona Solidária", href: "/facilidades", permission: "facilidades" },
+      { title: "Reserva de Salas", href: "/reservas", permission: "facilidades" },
+      { title: "Cardápio", href: "/cardapio", permission: "facilidades" },
+      { title: "Sugestões", href: "/sugestoes", permission: "facilidades" },
+    ],
+  },
+  {
+    title: "Treinamentos",
+    icon: BarChart3,
+    href: "/treinamentos",
+    permission: "treinamentos",
+  },
+  {
+    title: "Comunicação",
+    icon: Users,
+    href: "/comunicacao",
+    permission: "comunicacao",
+  },
+  {
+    title: "Meus Projetos",
+    icon: Truck,
+    href: "/meus-projetos",
+    permission: "meus_projetos",
+  },
+]
+
+export function Sidebar() {
+  const [expandedItems, setExpandedItems] = useState<string[]>(["Meus Dados", "Ponto Eletrônico"])
+  const { user, hasPermission } = useAuth()
+  const router = useRouter()
+
+  const toggleExpanded = (title: string) => {
+    setExpandedItems((prev) => (prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]))
+  }
+
+  const handleNavigation = (href: string) => {
+    router.push(href)
+  }
+
+  const currentMenuItems = user?.role === "employee" ? employeeMenuItems : menuItems
+  const filteredMenuItems = currentMenuItems.filter((item) => hasPermission(item.permission))
+
+  const getRoleBadgeColor = (role: string) => {
+    const colors = {
+      admin: "bg-red-500",
+      manager: "bg-blue-500",
+      supervisor: "bg-green-500",
+      employee: "bg-gray-500",
+      hr: "bg-purple-500",
+      financial: "bg-orange-500",
+    }
+    return colors[role as keyof typeof colors] || "bg-gray-500"
+  }
+
+  const getRoleLabel = (role: string) => {
+    const labels = {
+      admin: "Administrador",
+      manager: "Gerente",
+      supervisor: "Supervisor",
+      employee: "Funcionário",
+      hr: "RH",
+      financial: "Financeiro",
+    }
+    return labels[role as keyof typeof labels] || role
+  }
+
+  return (
+    <div className="w-64 bg-sidebar border-r border-sidebar-border">
+      <div className="p-6 border-b border-sidebar-border">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-sidebar-primary rounded-lg flex items-center justify-center">
+            <span className="text-sidebar-primary-foreground font-bold text-sm">ERP</span>
+          </div>
+          <div>
+            <h2 className="font-semibold text-sidebar-foreground">ServiçosPro</h2>
+            <p className="text-xs text-muted-foreground">Sistema ERP</p>
+          </div>
+        </div>
+
+        {user && (
+          <div className="mt-4 p-3 bg-sidebar-accent rounded-lg">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-6 h-6 bg-sidebar-primary rounded-full flex items-center justify-center">
+                <span className="text-xs text-sidebar-primary-foreground font-medium">
+                  {user.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")}
+                </span>
+              </div>
+              <span className="text-sm font-medium text-sidebar-foreground truncate">{user.name}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Badge className={`text-xs ${getRoleBadgeColor(user.role)} text-white`}>{getRoleLabel(user.role)}</Badge>
+              <span className="text-xs text-muted-foreground capitalize">{user.segment}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <ScrollArea className="flex-1 px-3 py-4">
+        <nav className="space-y-1">
+          {filteredMenuItems.map((item) => (
+            <div key={item.title}>
+              {item.children ? (
+                <div>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    onClick={() => toggleExpanded(item.title)}
+                  >
+                    <item.icon className="mr-3 h-4 w-4" />
+                    <span className="flex-1 text-left">{item.title}</span>
+                    {expandedItems.includes(item.title) ? (
+                      <ChevronDown className="h-4 w-4" />
+                    ) : (
+                      <ChevronRight className="h-4 w-4" />
+                    )}
+                  </Button>
+                  {expandedItems.includes(item.title) && (
+                    <div className="ml-6 mt-1 space-y-1">
+                      {item.children
+                        .filter((child) => hasPermission(child.permission))
+                        .map((child) => (
+                          <Button
+                            key={child.title}
+                            variant="ghost"
+                            size="sm"
+                            className="w-full justify-start text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                            onClick={() => handleNavigation(child.href)}
+                          >
+                            <span className="flex-1 text-left">{child.title}</span>
+                            {child.badge && (
+                              <Badge variant="secondary" className="ml-2 text-xs">
+                                {child.badge}
+                              </Badge>
+                            )}
+                          </Button>
+                        ))}
+                      {item.children
+                        .filter((child) => !hasPermission(child.permission))
+                        .map((child) => (
+                          <Button
+                            key={child.title}
+                            variant="ghost"
+                            size="sm"
+                            className="w-full justify-start text-muted-foreground/50 cursor-not-allowed"
+                            disabled
+                          >
+                            <Lock className="mr-2 h-3 w-3" />
+                            <span className="flex-1 text-left">{child.title}</span>
+                            <Badge variant="outline" className="ml-2 text-xs">
+                              Sem acesso
+                            </Badge>
+                          </Button>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Button
+                  variant="ghost"
+                  className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                  onClick={() => item.href && handleNavigation(item.href)}
+                >
+                  <item.icon className="mr-3 h-4 w-4" />
+                  {item.title}
+                </Button>
+              )}
+            </div>
+          ))}
+        </nav>
+      </ScrollArea>
+    </div>
+  )
+}
