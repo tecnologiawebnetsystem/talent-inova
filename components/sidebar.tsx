@@ -120,9 +120,9 @@ const menuItems: MenuItem[] = [
     permission: "rh",
     children: [
       { title: "Folha de Pagamento", href: "/folha-pagamento", permission: "folha" },
-      { title: "Gestão de Benefícios", href: "/admin/gestao-beneficios", permission: "admin" },
-      { title: "Férias e 13º Salário", href: "/admin/ferias-decimo", permission: "admin" },
-      { title: "PLR e Bonificações", href: "/admin/plr-bonificacoes", permission: "admin" },
+      { title: "Gestão de Benefícios", href: "/admin/gestao-beneficios", permission: "admin", badge: "Novo" },
+      { title: "Férias e 13º Salário", href: "/admin/ferias-decimo", permission: "admin", badge: "Novo" },
+      { title: "PLR e Bonificações", href: "/admin/plr-bonificacoes", permission: "admin", badge: "Novo" },
       { title: "Holerite Digital", href: "/holerite", permission: "folha" },
       { title: "Admissão e Demissão", href: "/admin/admissao-demissao", permission: "admin", badge: "Novo" },
       { title: "Ponto Eletrônico", href: "/ponto", permission: "ponto", badge: "Novo" },
@@ -446,6 +446,203 @@ const contractorMenuItems: MenuItem[] = [
   },
 ]
 
+const hrMenuItems: MenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    href: "/dashboard",
+    permission: "dashboard",
+  },
+  {
+    title: "Gestão de Pessoas",
+    icon: Users,
+    permission: "rh",
+    children: [
+      { title: "Folha de Pagamento", href: "/folha-pagamento", permission: "folha" },
+      { title: "Gestão de Benefícios", href: "/admin/gestao-beneficios", permission: "admin", badge: "RH" },
+      { title: "Férias e 13º Salário", href: "/admin/ferias-decimo", permission: "admin", badge: "RH" },
+      { title: "PLR e Bonificações", href: "/admin/plr-bonificacoes", permission: "admin", badge: "RH" },
+      { title: "Admissão e Demissão", href: "/admin/admissao-demissao", permission: "admin", badge: "RH" },
+      { title: "Recrutamento", href: "/admin/recrutamento", permission: "admin", badge: "RH" },
+      { title: "Desempenho", href: "/desempenho", permission: "desempenho", badge: "RH" },
+      { title: "Medicina e Segurança", href: "/admin/medicina-seguranca", permission: "admin", badge: "RH" },
+      { title: "Cargos e Salários", href: "/admin/cargos-salarios", permission: "admin", badge: "RH" },
+      { title: "Jornada Avançada", href: "/admin/jornada-avancada", permission: "admin", badge: "RH" },
+      { title: "Terceirizados", href: "/admin/terceirizados", permission: "admin", badge: "RH" },
+      { title: "Dashboard RH", href: "/admin/dashboard-rh", permission: "admin", badge: "RH" },
+    ],
+  },
+  {
+    title: "Ponto Eletrônico",
+    icon: Shield,
+    permission: "ponto",
+    children: [
+      { title: "Controle Geral", href: "/ponto", permission: "ponto", badge: "RH" },
+      { title: "Relatórios de Ponto", href: "/relatorios-ponto", permission: "ponto", badge: "RH" },
+      { title: "Justificativas", href: "/justificativas-ponto", permission: "ponto", badge: "RH" },
+    ],
+  },
+  {
+    title: "Treinamentos",
+    icon: BarChart3,
+    permission: "treinamentos",
+    children: [
+      { title: "Gestão de Cursos", href: "/treinamentos", permission: "treinamentos", badge: "RH" },
+      { title: "Certificações", href: "/certificacoes", permission: "treinamentos", badge: "RH" },
+      { title: "Planos de Desenvolvimento", href: "/planos-desenvolvimento", permission: "treinamentos", badge: "RH" },
+    ],
+  },
+  {
+    title: "Usuários e Perfis",
+    icon: Users,
+    permission: "usuarios_avancado",
+    children: [
+      { title: "Gestão de Usuários", href: "/admin/usuarios", permission: "admin", badge: "RH" },
+      { title: "Departamentos", href: "/admin/departamentos", permission: "admin", badge: "RH" },
+      { title: "Perfis e Permissões", href: "/admin/perfis", permission: "admin", badge: "RH" },
+    ],
+  },
+  {
+    title: "Relatórios RH",
+    icon: BarChart3,
+    permission: "relatorios",
+    children: [
+      { title: "Relatórios de Pessoal", href: "/relatorios-rh", permission: "relatorios", badge: "RH" },
+      { title: "Indicadores RH", href: "/indicadores-rh", permission: "relatorios", badge: "RH" },
+      { title: "Compliance Trabalhista", href: "/compliance-trabalhista", permission: "compliance", badge: "RH" },
+    ],
+  },
+  {
+    title: "Suporte",
+    icon: Settings,
+    permission: "gestao_chamados",
+    children: [
+      { title: "Gestão de Chamados", href: "/gestao-chamados", permission: "gestao_chamados", badge: "RH" },
+      { title: "Base de Conhecimento", href: "/base-conhecimento", permission: "chamados", badge: "RH" },
+    ],
+  },
+  {
+    title: "Comunicação",
+    icon: Users,
+    href: "/comunicacao",
+    permission: "comunicacao",
+  },
+  {
+    title: "Configurações",
+    icon: Settings,
+    href: "/configuracoes",
+    permission: "configuracoes",
+  },
+]
+
+const financialMenuItems: MenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    href: "/dashboard",
+    permission: "dashboard",
+  },
+  {
+    title: "Financeiro",
+    icon: DollarSign,
+    permission: "financeiro",
+    children: [
+      { title: "Controle Financeiro", href: "/financeiro", permission: "financeiro", badge: "Fin" },
+      { title: "Contas a Pagar", href: "/contas-pagar", permission: "financeiro", badge: "Fin" },
+      { title: "Contas a Receber", href: "/contas-receber", permission: "financeiro", badge: "Fin" },
+      { title: "Fluxo de Caixa", href: "/fluxo-caixa", permission: "financeiro", badge: "Fin" },
+      { title: "Conciliação Bancária", href: "/conciliacao-bancaria", permission: "banking", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Folha de Pagamento",
+    icon: DollarSign,
+    permission: "folha",
+    children: [
+      { title: "Processamento", href: "/folha-pagamento", permission: "folha", badge: "Fin" },
+      { title: "Holerites", href: "/holerite", permission: "folha", badge: "Fin" },
+      { title: "Provisões", href: "/provisoes", permission: "folha", badge: "Fin" },
+      { title: "Encargos", href: "/encargos", permission: "folha", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Pagamentos",
+    icon: DollarSign,
+    permission: "financeiro",
+    children: [
+      { title: "Pagamentos de Prestadores", href: "/pagamentos-prestadores", permission: "financeiro", badge: "PJ" },
+      { title: "Fornecedores", href: "/fornecedores", permission: "fornecedores", badge: "Fin" },
+      { title: "Lotes de Pagamento", href: "/lotes-pagamento", permission: "financeiro", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Contratos",
+    icon: Building2,
+    permission: "contratos",
+    children: [
+      { title: "Gestão de Contratos", href: "/contratos", permission: "contratos", badge: "Fin" },
+      { title: "Renovações", href: "/renovacoes-contratos", permission: "contratos", badge: "Fin" },
+      { title: "Faturamento", href: "/faturamento", permission: "contratos", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Compliance Fiscal",
+    icon: Shield,
+    permission: "compliance",
+    children: [
+      { title: "Obrigações Fiscais", href: "/compliance", permission: "compliance", badge: "Fin" },
+      { title: "SPED", href: "/sped", permission: "compliance", badge: "Fin" },
+      { title: "Impostos", href: "/impostos", permission: "compliance", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Open Banking",
+    icon: Globe,
+    permission: "banking",
+    children: [
+      { title: "Integração Bancária", href: "/open-banking", permission: "banking", badge: "Bank" },
+      { title: "Extratos", href: "/extratos-bancarios", permission: "banking", badge: "Bank" },
+      { title: "PIX", href: "/pix", permission: "banking", badge: "PIX" },
+    ],
+  },
+  {
+    title: "CRM & Vendas",
+    icon: DollarSign,
+    permission: "crm",
+    children: [
+      { title: "Pipeline de Vendas", href: "/crm", permission: "crm", badge: "Fin" },
+      { title: "Faturamento", href: "/vendas", permission: "vendas", badge: "Fin" },
+      { title: "Comissões", href: "/comissoes", permission: "vendas", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Relatórios Financeiros",
+    icon: BarChart3,
+    permission: "relatorios",
+    children: [
+      { title: "DRE", href: "/dre", permission: "relatorios", badge: "Fin" },
+      { title: "Balanço", href: "/balanco", permission: "relatorios", badge: "Fin" },
+      { title: "Relatórios Contábeis", href: "/admin/relatorios-contabeis", permission: "admin", badge: "Fin" },
+      { title: "Indicadores Financeiros", href: "/indicadores-financeiros", permission: "relatorios", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Backoffice",
+    icon: Building2,
+    permission: "backoffice",
+    children: [
+      { title: "Operações", href: "/backoffice", permission: "backoffice", badge: "Fin" },
+      { title: "Auditoria", href: "/auditoria", permission: "backoffice", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Configurações",
+    icon: Settings,
+    href: "/configuracoes",
+    permission: "configuracoes",
+  },
+]
+
 export function Sidebar() {
   const [expandedItems, setExpandedItems] = useState<string[]>(["Meus Dados", "ProdutivERP"])
   const { user, hasPermission } = useAuth()
@@ -462,6 +659,8 @@ export function Sidebar() {
   const getMenuItems = () => {
     if (user?.role === "employee") return employeeMenuItems
     if (user?.role === "contractor") return contractorMenuItems
+    if (user?.role === "hr") return hrMenuItems
+    if (user?.role === "financial") return financialMenuItems
     return menuItems
   }
 
@@ -480,6 +679,12 @@ export function Sidebar() {
             <p className="text-xs text-blue-600">Sistema Inteligente</p>
             {user?.role === "contractor" && (
               <Badge className="mt-1 text-xs bg-orange-100 text-orange-700 border-orange-200">Prestador PJ</Badge>
+            )}
+            {user?.role === "hr" && (
+              <Badge className="mt-1 text-xs bg-purple-100 text-purple-700 border-purple-200">RH</Badge>
+            )}
+            {user?.role === "financial" && (
+              <Badge className="mt-1 text-xs bg-green-100 text-green-700 border-green-200">Financeiro</Badge>
             )}
           </div>
         </div>

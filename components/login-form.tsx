@@ -42,12 +42,14 @@ export function LoginForm() {
     }
   }
 
-  const fillDemoCredentials = (role: "admin" | "manager" | "employee" | "contractor") => {
+  const fillDemoCredentials = (role: "admin" | "manager" | "employee" | "contractor" | "hr" | "financial") => {
     const credentials = {
       admin: { email: "admin@servicospro.com", password: "demo123" },
       manager: { email: "manager@servicospro.com", password: "demo123" },
       employee: { email: "employee@servicospro.com", password: "demo123" },
       contractor: { email: "prestador@servicospro.com", password: "demo123" },
+      hr: { email: "rh@servicospro.com", password: "demo123" },
+      financial: { email: "financeiro@servicospro.com", password: "demo123" },
     }
 
     setEmail(credentials[role].email)
@@ -205,6 +207,40 @@ export function LoginForm() {
                   </div>
                 </div>
                 <span className="text-xs bg-orange-500 text-white px-2 py-1 rounded">contractor</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemoCredentials("hr")}
+                className="w-full flex items-center justify-between p-3 rounded-md border bg-purple-50 hover:bg-purple-100 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
+                    <span className="text-xs">👥</span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-medium text-sm">RH</div>
+                    <div className="text-xs text-muted-foreground">Gestão de pessoas e benefícios</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-purple-500 text-white px-2 py-1 rounded">hr</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemoCredentials("financial")}
+                className="w-full flex items-center justify-between p-3 rounded-md border bg-emerald-50 hover:bg-emerald-100 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                    <span className="text-xs">💰</span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-medium text-sm">Financeiro</div>
+                    <div className="text-xs text-muted-foreground">Controle financeiro e pagamentos</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-emerald-500 text-white px-2 py-1 rounded">financial</span>
               </button>
             </div>
           </div>
