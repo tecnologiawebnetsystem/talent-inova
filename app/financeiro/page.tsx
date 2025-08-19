@@ -1,9 +1,12 @@
+"use client"
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import DashboardLayout from "@/components/dashboard-layout"
 import {
   DollarSign,
   TrendingUp,
@@ -24,13 +27,13 @@ import {
 
 export default function FinanceiroPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+    <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Gestão Financeira</h1>
-            <p className="text-slate-600 mt-1">Controle completo das finanças empresariais</p>
+            <h1 className="text-3xl font-bold text-gray-900">Gestão Financeira</h1>
+            <p className="text-gray-600 mt-1">Controle completo das finanças empresariais</p>
           </div>
           <div className="flex gap-3">
             <Button variant="outline" className="gap-2 bg-transparent">
@@ -41,7 +44,7 @@ export default function FinanceiroPage() {
               <Upload className="h-4 w-4" />
               Importar
             </Button>
-            <Button className="gap-2 bg-emerald-600 hover:bg-emerald-700">
+            <Button className="gap-2 bg-accent hover:bg-accent/90">
               <Plus className="h-4 w-4" />
               Nova Transação
             </Button>
@@ -50,54 +53,54 @@ export default function FinanceiroPage() {
 
         {/* KPIs Dashboard */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="border-l-4 border-l-emerald-500">
+          <Card className="border-l-4 border-l-accent">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Receita Mensal</CardTitle>
-              <TrendingUp className="h-4 w-4 text-emerald-600" />
+              <TrendingUp className="h-4 w-4 text-accent" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">R$ 847.2K</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-emerald-600">+15.2%</span> vs mês anterior
+                <span className="text-accent">+15.2%</span> vs mês anterior
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-l-red-500">
+          <Card className="border-l-4 border-l-destructive">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Despesas Mensais</CardTitle>
-              <TrendingDown className="h-4 w-4 text-red-600" />
+              <TrendingDown className="h-4 w-4 text-destructive" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">R$ 523.8K</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-red-600">+3.1%</span> vs mês anterior
+                <span className="text-destructive">+3.1%</span> vs mês anterior
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-l-blue-500">
+          <Card className="border-l-4 border-l-primary">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Fluxo de Caixa</CardTitle>
-              <DollarSign className="h-4 w-4 text-blue-600" />
+              <DollarSign className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">R$ 1.2M</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-blue-600">Saldo atual</span>
+                <span className="text-primary">Saldo atual</span>
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-l-orange-500">
+          <Card className="border-l-4 border-l-chart-4">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Previsão IA</CardTitle>
-              <Brain className="h-4 w-4 text-orange-600" />
+              <Brain className="h-4 w-4 text-chart-4" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">R$ 1.8M</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-orange-600">Próximos 90 dias</span>
+                <span className="text-chart-4">Próximos 90 dias</span>
               </p>
             </CardContent>
           </Card>
@@ -134,14 +137,14 @@ export default function FinanceiroPage() {
                           <span>R$ {(800 + index * 50).toFixed(0)}K</span>
                         </div>
                         <div className="flex gap-1">
-                          <div className="flex-1 bg-emerald-200 rounded-full overflow-hidden">
-                            <div
-                              className="h-2 bg-emerald-500 rounded-full"
-                              style={{ width: `${70 + index * 5}%` }}
-                            ></div>
+                          <div className="flex-1 bg-accent/20 rounded-full overflow-hidden">
+                            <div className="h-2 bg-accent rounded-full" style={{ width: `${70 + index * 5}%` }}></div>
                           </div>
-                          <div className="flex-1 bg-red-200 rounded-full overflow-hidden">
-                            <div className="h-2 bg-red-500 rounded-full" style={{ width: `${50 + index * 3}%` }}></div>
+                          <div className="flex-1 bg-destructive/20 rounded-full overflow-hidden">
+                            <div
+                              className="h-2 bg-destructive rounded-full"
+                              style={{ width: `${50 + index * 3}%` }}
+                            ></div>
                           </div>
                         </div>
                       </div>
@@ -161,10 +164,10 @@ export default function FinanceiroPage() {
                 <CardContent>
                   <div className="space-y-3">
                     {[
-                      { category: "Folha de Pagamento", amount: "R$ 280K", percentage: 53, color: "bg-blue-500" },
-                      { category: "Fornecedores", amount: "R$ 120K", percentage: 23, color: "bg-emerald-500" },
-                      { category: "Infraestrutura", amount: "R$ 80K", percentage: 15, color: "bg-purple-500" },
-                      { category: "Marketing", amount: "R$ 44K", percentage: 9, color: "bg-orange-500" },
+                      { category: "Folha de Pagamento", amount: "R$ 280K", percentage: 53, color: "bg-primary" },
+                      { category: "Fornecedores", amount: "R$ 120K", percentage: 23, color: "bg-accent" },
+                      { category: "Infraestrutura", amount: "R$ 80K", percentage: 15, color: "bg-secondary" },
+                      { category: "Marketing", amount: "R$ 44K", percentage: 9, color: "bg-chart-4" },
                     ].map((item, index) => (
                       <div key={index} className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -186,7 +189,7 @@ export default function FinanceiroPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <AlertTriangle className="h-5 w-5 text-orange-600" />
+                  <AlertTriangle className="h-5 w-5 text-chart-4" />
                   Alertas e Notificações
                 </CardTitle>
               </CardHeader>
@@ -201,13 +204,13 @@ export default function FinanceiroPage() {
                     <div
                       key={index}
                       className={`flex items-center justify-between p-3 rounded-lg border ${
-                        alert.urgent ? "bg-orange-50 border-orange-200" : "bg-slate-50 border-slate-200"
+                        alert.urgent ? "bg-chart-4/10 border-chart-4/20" : "bg-muted/50 border-border"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        {alert.type === "warning" && <AlertTriangle className="h-4 w-4 text-orange-600" />}
-                        {alert.type === "info" && <Clock className="h-4 w-4 text-blue-600" />}
-                        {alert.type === "success" && <CheckCircle className="h-4 w-4 text-emerald-600" />}
+                        {alert.type === "warning" && <AlertTriangle className="h-4 w-4 text-chart-4" />}
+                        {alert.type === "info" && <Clock className="h-4 w-4 text-primary" />}
+                        {alert.type === "success" && <CheckCircle className="h-4 w-4 text-accent" />}
                         <span className="text-sm">{alert.message}</span>
                       </div>
                       <div className="flex items-center gap-3">
@@ -336,7 +339,7 @@ export default function FinanceiroPage() {
                   <CardTitle className="text-sm">Saldo Atual</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-emerald-600">R$ 1.247.890</div>
+                  <div className="text-2xl font-bold text-accent">R$ 1.247.890</div>
                   <p className="text-xs text-muted-foreground mt-1">Atualizado em tempo real</p>
                 </CardContent>
               </Card>
@@ -346,9 +349,9 @@ export default function FinanceiroPage() {
                   <CardTitle className="text-sm">Previsão 30 dias</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-blue-600">R$ 1.456.230</div>
+                  <div className="text-2xl font-bold text-primary">R$ 1.456.230</div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    <span className="text-emerald-600">+16.7%</span> vs atual
+                    <span className="text-accent">+16.7%</span> vs atual
                   </p>
                 </CardContent>
               </Card>
@@ -358,9 +361,9 @@ export default function FinanceiroPage() {
                   <CardTitle className="text-sm">Previsão 90 dias</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-purple-600">R$ 1.834.560</div>
+                  <div className="text-2xl font-bold text-secondary">R$ 1.834.560</div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    <span className="text-emerald-600">+47.0%</span> vs atual
+                    <span className="text-accent">+47.0%</span> vs atual
                   </p>
                 </CardContent>
               </Card>
@@ -388,11 +391,11 @@ export default function FinanceiroPage() {
                         <div className="flex gap-6">
                           <div className="text-center">
                             <div className="text-xs text-muted-foreground">Entrada</div>
-                            <div className="text-sm font-medium text-emerald-600">R$ {item.entrada}K</div>
+                            <div className="text-sm font-medium text-accent">R$ {item.entrada}K</div>
                           </div>
                           <div className="text-center">
                             <div className="text-xs text-muted-foreground">Saída</div>
-                            <div className="text-sm font-medium text-red-600">R$ {item.saida}K</div>
+                            <div className="text-sm font-medium text-destructive">R$ {item.saida}K</div>
                           </div>
                           <div className="text-center">
                             <div className="text-xs text-muted-foreground">Saldo</div>
@@ -401,7 +404,7 @@ export default function FinanceiroPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Brain className="h-3 w-3 text-orange-600" />
+                        <Brain className="h-3 w-3 text-chart-4" />
                         <span className="text-xs">{item.confidence}% confiança</span>
                       </div>
                     </div>
@@ -412,6 +415,6 @@ export default function FinanceiroPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </div>
+    </DashboardLayout>
   )
 }

@@ -1,8 +1,11 @@
+"use client"
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import DashboardLayout from "@/components/dashboard-layout"
 import {
   Search,
   Star,
@@ -114,23 +117,16 @@ const categorias = [
   { nome: "Cloud Storage", count: 11, icon: Cloud },
 ]
 
-const estatisticas = [
-  { label: "Integrações Ativas", valor: "23", mudanca: "+3 este mês", icon: CheckCircle, cor: "text-emerald-600" },
-  { label: "Total Disponível", valor: "156", mudanca: "+12 novas", icon: Globe, cor: "text-blue-600" },
-  { label: "Em Configuração", valor: "2", mudanca: "Pendentes", icon: Clock, cor: "text-amber-600" },
-  { label: "Com Problemas", valor: "1", mudanca: "Requer atenção", icon: AlertCircle, cor: "text-red-600" },
-]
-
 function getStatusColor(status: string) {
   switch (status) {
     case "ativo":
-      return "bg-emerald-100 text-emerald-800 border-emerald-200"
+      return "bg-accent/20 text-accent border-accent/30"
     case "configurando":
-      return "bg-amber-100 text-amber-800 border-amber-200"
+      return "bg-chart-4/20 text-chart-4 border-chart-4/30"
     case "disponivel":
-      return "bg-blue-100 text-blue-800 border-blue-200"
+      return "bg-primary/20 text-primary border-primary/30"
     default:
-      return "bg-gray-100 text-gray-800 border-gray-200"
+      return "bg-muted text-muted-foreground border-border"
   }
 }
 
@@ -149,20 +145,20 @@ function getStatusText(status: string) {
 
 export default function IntegracoesPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-emerald-50/30 p-6">
+    <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Marketplace de Integrações</h1>
-            <p className="text-slate-600 mt-2">Conecte seu ERP com centenas de aplicações e serviços</p>
+            <h1 className="text-3xl font-bold text-gray-900">Marketplace de Integrações</h1>
+            <p className="text-gray-600 mt-2">Conecte seu ERP com centenas de aplicações e serviços</p>
           </div>
           <div className="flex items-center gap-4">
             <Button variant="outline" className="gap-2 bg-transparent">
               <Filter className="h-4 w-4" />
               Filtros
             </Button>
-            <Button className="gap-2 bg-emerald-600 hover:bg-emerald-700">
+            <Button className="gap-2 bg-accent hover:bg-accent/90">
               <Settings className="h-4 w-4" />
               Gerenciar Integrações
             </Button>
@@ -171,16 +167,27 @@ export default function IntegracoesPage() {
 
         {/* Estatísticas */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {estatisticas.map((stat, index) => (
+          {[
+            { label: "Integrações Ativas", valor: "23", mudanca: "+3 este mês", icon: CheckCircle, cor: "text-accent" },
+            { label: "Total Disponível", valor: "156", mudanca: "+12 novas", icon: Globe, cor: "text-primary" },
+            { label: "Em Configuração", valor: "2", mudanca: "Pendentes", icon: Clock, cor: "text-chart-4" },
+            {
+              label: "Com Problemas",
+              valor: "1",
+              mudanca: "Requer atenção",
+              icon: AlertCircle,
+              cor: "text-destructive",
+            },
+          ].map((stat, index) => (
             <Card key={index} className="border-0 shadow-sm bg-white/80 backdrop-blur-sm">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-600">{stat.label}</p>
-                    <p className="text-2xl font-bold text-slate-900 mt-1">{stat.valor}</p>
-                    <p className="text-xs text-slate-500 mt-1">{stat.mudanca}</p>
+                    <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
+                    <p className="text-2xl font-bold text-foreground mt-1">{stat.valor}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{stat.mudanca}</p>
                   </div>
-                  <div className={`p-3 rounded-lg bg-slate-50 ${stat.cor}`}>
+                  <div className={`p-3 rounded-lg bg-muted/50 ${stat.cor}`}>
                     <stat.icon className="h-5 w-5" />
                   </div>
                 </div>
@@ -194,10 +201,10 @@ export default function IntegracoesPage() {
           <CardContent className="p-6">
             <div className="flex flex-col lg:flex-row gap-4">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
                   placeholder="Buscar integrações..."
-                  className="pl-10 border-slate-200 focus:border-emerald-500 focus:ring-emerald-500"
+                  className="pl-10 border-border focus:border-accent focus:ring-accent"
                 />
               </div>
               <div className="flex gap-2 overflow-x-auto pb-2">
@@ -206,7 +213,7 @@ export default function IntegracoesPage() {
                     key={index}
                     variant={index === 0 ? "default" : "outline"}
                     size="sm"
-                    className={`whitespace-nowrap gap-2 ${index === 0 ? "bg-emerald-600 hover:bg-emerald-700" : ""}`}
+                    className={`whitespace-nowrap gap-2 ${index === 0 ? "bg-accent hover:bg-accent/90" : ""}`}
                   >
                     <categoria.icon className="h-4 w-4" />
                     {categoria.nome} ({categoria.count})
@@ -244,8 +251,8 @@ export default function IntegracoesPage() {
                   <CardHeader className="pb-4">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-lg bg-slate-100 group-hover:bg-emerald-50 transition-colors">
-                          <integracao.icon className="h-6 w-6 text-slate-600 group-hover:text-emerald-600" />
+                        <div className="p-2 rounded-lg bg-muted group-hover:bg-accent/10 transition-colors">
+                          <integracao.icon className="h-6 w-6 text-muted-foreground group-hover:text-accent" />
                         </div>
                         <div>
                           <CardTitle className="text-lg">{integracao.nome}</CardTitle>
@@ -256,11 +263,11 @@ export default function IntegracoesPage() {
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-sm text-slate-600 line-clamp-2">{integracao.descricao}</p>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{integracao.descricao}</p>
 
-                    <div className="flex items-center gap-4 text-sm text-slate-500">
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
-                        <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                        <Star className="h-4 w-4 fill-chart-4 text-chart-4" />
                         <span>{integracao.rating}</span>
                       </div>
                       <div className="flex items-center gap-1">
@@ -277,14 +284,14 @@ export default function IntegracoesPage() {
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                      <span className="font-semibold text-emerald-600">{integracao.preco}</span>
+                    <div className="flex items-center justify-between pt-2 border-t border-border">
+                      <span className="font-semibold text-accent">{integracao.preco}</span>
                       <Button
                         size="sm"
                         className={`gap-2 ${
                           integracao.status === "ativo"
-                            ? "bg-slate-600 hover:bg-slate-700"
-                            : "bg-emerald-600 hover:bg-emerald-700"
+                            ? "bg-muted-foreground hover:bg-muted-foreground/90"
+                            : "bg-accent hover:bg-accent/90"
                         }`}
                       >
                         {integracao.status === "ativo" ? (
@@ -315,8 +322,8 @@ export default function IntegracoesPage() {
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-lg bg-emerald-50">
-                            <integracao.icon className="h-6 w-6 text-emerald-600" />
+                          <div className="p-2 rounded-lg bg-accent/10">
+                            <integracao.icon className="h-6 w-6 text-accent" />
                           </div>
                           <div>
                             <CardTitle className="text-lg">{integracao.nome}</CardTitle>
@@ -324,19 +331,19 @@ export default function IntegracoesPage() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-                          <span className="text-sm text-emerald-600 font-medium">Online</span>
+                          <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                          <span className="text-sm text-accent font-medium">Online</span>
                         </div>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                          <span className="text-slate-500">Dados sincronizados:</span>
+                          <span className="text-muted-foreground">Dados sincronizados:</span>
                           <p className="font-medium">1.2k registros</p>
                         </div>
                         <div>
-                          <span className="text-slate-500">Última atualização:</span>
+                          <span className="text-muted-foreground">Última atualização:</span>
                           <p className="font-medium">Agora</p>
                         </div>
                       </div>
@@ -419,6 +426,6 @@ export default function IntegracoesPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </div>
+    </DashboardLayout>
   )
 }

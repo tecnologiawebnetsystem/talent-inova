@@ -1,4 +1,4 @@
-import { Building2, Users, Shield, Clock } from "lucide-react"
+import { Building2, Users, Shield, Clock, Activity } from "lucide-react"
 
 export function CompanyInfo() {
   return (
@@ -6,8 +6,8 @@ export function CompanyInfo() {
       <div className="mb-8">
         <h2 className="text-4xl font-bold text-foreground mb-4">Transforme sua gestão empresarial</h2>
         <p className="text-lg text-muted-foreground leading-relaxed">
-          Sistema ERP completo para serviços, com controle total de processos, gestão de pessoas e compliance fiscal.
-          Aumente a produtividade e eficiência da sua empresa.
+          Sistema ERP completo para serviços, com controle total de processos, gestão de pessoas e monitoramento de
+          produtividade. Aumente a eficiência e performance da sua empresa.
         </p>
       </div>
 
@@ -34,6 +34,16 @@ export function CompanyInfo() {
 
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <Activity className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h3 className="font-semibold text-foreground">ProdutivERP</h3>
+            <p className="text-sm text-muted-foreground">Monitoramento inteligente de produtividade</p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
             <Shield className="w-5 h-5 text-primary" />
           </div>
           <div>
@@ -42,7 +52,7 @@ export function CompanyInfo() {
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3 col-span-2 justify-center">
           <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
             <Clock className="w-5 h-5 text-primary" />
           </div>

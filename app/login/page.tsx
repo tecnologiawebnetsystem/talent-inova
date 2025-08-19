@@ -11,8 +11,8 @@ export default function LoginPage() {
             <span className="text-primary-foreground font-bold text-xl">ERP</span>
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">ServiçosPro</h1>
-            <p className="text-sm text-muted-foreground">Sistema de Gestão Empresarial</p>
+            <h1 className="text-2xl font-bold text-foreground">InovaERP</h1>
+            <p className="text-sm text-muted-foreground">Sistema Inteligente</p>
           </div>
         </div>
       </header>

@@ -17,16 +17,16 @@ const workSans = Work_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "ServiçosPro ERP - Sistema de Gestão Empresarial",
-  description: "Sistema ERP completo para gestão de serviços, RH e compliance fiscal",
+  title: "InovaERP - Sistema Inteligente",
+  description: "Plataforma ERP inovadora com IA, analytics avançado e experiência digital revolucionária",
   generator: "v0.app",
   manifest: "/manifest.json",
-  themeColor: "#059669",
+  themeColor: "#2563eb",
   viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "ServiçosPro ERP",
+    title: "InovaERP",
   },
   icons: {
     apple: "/icon-192x192.png",
@@ -44,7 +44,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="ServiçosPro ERP" />
+        <meta name="apple-mobile-web-app-title" content="InovaERP" />
         <link rel="apple-touch-icon" href="/icon-192x192.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png" />
         <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png" />

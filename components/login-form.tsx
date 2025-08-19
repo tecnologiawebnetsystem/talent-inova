@@ -122,44 +122,73 @@ export function LoginForm() {
           </Button>
         </form>
 
-        <div className="mt-6 space-y-3">
+        <div className="mt-6">
           <div className="text-center">
             <Link href="/recuperar-senha" className="text-sm text-primary hover:underline">
               Esqueceu sua senha?
             </Link>
           </div>
 
-          {/* Demo credentials */}
-          <div className="border-t pt-4">
-            <p className="text-xs text-muted-foreground text-center mb-3">Credenciais de demonstração:</p>
-            <div className="grid grid-cols-3 gap-2">
-              <Button
+          <div className="mt-6 p-4 bg-muted rounded-lg">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center">
+                <span className="text-xs">👤</span>
+              </div>
+              <h3 className="font-medium text-sm">Demonstração de Perfis</h3>
+            </div>
+            <p className="text-xs text-muted-foreground mb-3">Clique para alternar entre diferentes níveis de acesso</p>
+
+            <div className="space-y-2">
+              <button
                 type="button"
-                variant="outline"
-                size="sm"
                 onClick={() => fillDemoCredentials("admin")}
-                disabled={isLoading}
+                className="w-full flex items-center justify-between p-3 rounded-md border bg-background hover:bg-muted/50 transition-colors"
               >
-                Admin
-              </Button>
-              <Button
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                    <span className="text-xs">👑</span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-medium text-sm">Administrador</div>
+                    <div className="text-xs text-muted-foreground">Acesso completo ao sistema</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-red-500 text-white px-2 py-1 rounded">admin</span>
+              </button>
+
+              <button
                 type="button"
-                variant="outline"
-                size="sm"
                 onClick={() => fillDemoCredentials("manager")}
-                disabled={isLoading}
+                className="w-full flex items-center justify-between p-3 rounded-md border bg-background hover:bg-muted/50 transition-colors"
               >
-                Gerente
-              </Button>
-              <Button
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                    <span className="text-xs">👨‍💼</span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-medium text-sm">Gerente</div>
+                    <div className="text-xs text-muted-foreground">Gestão operacional e relatórios</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-blue-500 text-white px-2 py-1 rounded">manager</span>
+              </button>
+
+              <button
                 type="button"
-                variant="outline"
-                size="sm"
                 onClick={() => fillDemoCredentials("employee")}
-                disabled={isLoading}
+                className="w-full flex items-center justify-between p-3 rounded-md border bg-green-50 hover:bg-green-100 transition-colors"
               >
-                Funcionário
-              </Button>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                    <span className="text-xs">👤</span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-medium text-sm">Funcionário</div>
+                    <div className="text-xs text-muted-foreground">Acesso e ponto eletrônico</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-green-500 text-white px-2 py-1 rounded">employee</span>
+              </button>
             </div>
           </div>
         </div>

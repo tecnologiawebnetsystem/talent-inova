@@ -18,6 +18,10 @@ import {
   ChevronDown,
   ChevronRight,
   Lock,
+  Brain,
+  Smartphone,
+  Globe,
+  Zap,
 } from "lucide-react"
 
 interface MenuItem {
@@ -176,6 +180,61 @@ const menuItems: MenuItem[] = [
     href: "/configuracoes",
     permission: "configuracoes",
   },
+  {
+    title: "IA & Analytics Avançado",
+    icon: Brain,
+    permission: "ia_analytics",
+    children: [
+      { title: "IA Preditiva", href: "/ia-preditiva", permission: "ia_preditiva", badge: "IA" },
+      {
+        title: "Business Intelligence",
+        href: "/business-intelligence",
+        permission: "business_intelligence",
+        badge: "BI",
+      },
+      { title: "Analytics ML Avançado", href: "/analytics-ml-avancado", permission: "analytics_ml", badge: "ML" },
+      { title: "Customer 360°", href: "/customer-360", permission: "customer_360", badge: "360°" },
+      { title: "Detecção de Fraudes", href: "/deteccao-fraudes", permission: "fraud_detection", badge: "AI" },
+      { title: "Modelos Preditivos", href: "/modelos-preditivos", permission: "predictive_models", badge: "ML" },
+    ],
+  },
+  {
+    title: "Experiência Digital",
+    icon: Smartphone,
+    permission: "digital_experience",
+    children: [
+      { title: "Mobile-First PWA", href: "/mobile-pwa", permission: "mobile_pwa", badge: "PWA" },
+      { title: "AR/VR Empresarial", href: "/ar-vr", permission: "ar_vr", badge: "AR/VR" },
+      { title: "UX Adaptativa", href: "/ux-adaptativa", permission: "ux_adaptativa", badge: "UX" },
+      { title: "Comandos de Voz", href: "/comandos-voz", permission: "voice_commands", badge: "Voice" },
+      { title: "Gamificação", href: "/gamificacao", permission: "gamification", badge: "Game" },
+    ],
+  },
+  {
+    title: "Integrações Estratégicas",
+    icon: Globe,
+    permission: "strategic_integrations",
+    children: [
+      { title: "Open Banking", href: "/open-banking", permission: "open_banking", badge: "Banking" },
+      { title: "E-commerce Hub", href: "/ecommerce-hub", permission: "ecommerce", badge: "E-com" },
+      { title: "Marketplaces", href: "/marketplaces", permission: "marketplaces", badge: "Market" },
+      { title: "Gov Digital", href: "/gov-digital", permission: "gov_digital", badge: "Gov" },
+      { title: "APIs Avançadas", href: "/apis-avancadas", permission: "advanced_apis", badge: "API" },
+    ],
+  },
+  {
+    title: "Segurança Avançada",
+    icon: Shield,
+    permission: "advanced_security",
+    children: [
+      { title: "Zero Trust", href: "/zero-trust", permission: "zero_trust", badge: "ZT" },
+      { title: "Blockchain Audit", href: "/blockchain-audit", permission: "blockchain", badge: "BC" },
+      { title: "SOC 24/7", href: "/soc-monitoring", permission: "soc", badge: "SOC" },
+      { title: "Compliance LGPD", href: "/compliance-lgpd", permission: "lgpd", badge: "LGPD" },
+      { title: "ISO 27001", href: "/iso-27001", permission: "iso27001", badge: "ISO" },
+      { title: "Cyber Defense", href: "/cyber-defense", permission: "cyber_defense", badge: "Cyber" },
+    ],
+  },
 ]
 
 const employeeMenuItems: MenuItem[] = [
@@ -184,6 +243,26 @@ const employeeMenuItems: MenuItem[] = [
     icon: LayoutDashboard,
     href: "/dashboard",
     permission: "dashboard",
+  },
+  {
+    title: "Assistente IA",
+    icon: Brain,
+    permission: "ai_assistant",
+    children: [
+      { title: "Chat IA", href: "/chat-ia", permission: "ai_chat", badge: "IA" },
+      { title: "Análise Pessoal", href: "/analise-pessoal", permission: "personal_analytics", badge: "Analytics" },
+      { title: "Comandos de Voz", href: "/comandos-voz", permission: "voice_commands", badge: "Voice" },
+    ],
+  },
+  {
+    title: "Mobile & Digital",
+    icon: Smartphone,
+    permission: "mobile_digital",
+    children: [
+      { title: "App Mobile", href: "/mobile-app", permission: "mobile_app", badge: "PWA" },
+      { title: "Ponto Geolocalizado", href: "/ponto-geo", permission: "geo_point", badge: "GPS" },
+      { title: "Assinatura Digital", href: "/assinatura-digital", permission: "digital_signature", badge: "Digital" },
+    ],
   },
   {
     title: "Meus Dados",
@@ -303,62 +382,18 @@ export function Sidebar() {
   const currentMenuItems = user?.role === "employee" ? employeeMenuItems : menuItems
   const filteredMenuItems = currentMenuItems.filter((item) => hasPermission(item.permission))
 
-  const getRoleBadgeColor = (role: string) => {
-    const colors = {
-      admin: "bg-red-500",
-      manager: "bg-blue-500",
-      supervisor: "bg-green-500",
-      employee: "bg-gray-500",
-      hr: "bg-purple-500",
-      financial: "bg-orange-500",
-    }
-    return colors[role as keyof typeof colors] || "bg-gray-500"
-  }
-
-  const getRoleLabel = (role: string) => {
-    const labels = {
-      admin: "Administrador",
-      manager: "Gerente",
-      supervisor: "Supervisor",
-      employee: "Funcionário",
-      hr: "RH",
-      financial: "Financeiro",
-    }
-    return labels[role as keyof typeof labels] || role
-  }
-
   return (
-    <div className="w-64 bg-sidebar border-r border-sidebar-border">
-      <div className="p-6 border-b border-sidebar-border">
+    <div className="w-64 bg-gradient-to-b from-slate-50 to-blue-50 border-r border-slate-200 shadow-lg">
+      <div className="p-6 border-b border-slate-200">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-sidebar-primary rounded-lg flex items-center justify-center">
-            <span className="text-sidebar-primary-foreground font-bold text-sm">ERP</span>
+          <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-md">
+            <Zap className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h2 className="font-semibold text-sidebar-foreground">ServiçosPro</h2>
-            <p className="text-xs text-muted-foreground">Sistema ERP</p>
+            <h2 className="font-bold text-slate-800 text-lg">InovaERP</h2>
+            <p className="text-xs text-blue-600">Sistema Inteligente</p>
           </div>
         </div>
-
-        {user && (
-          <div className="mt-4 p-3 bg-sidebar-accent rounded-lg">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-sidebar-primary rounded-full flex items-center justify-center">
-                <span className="text-xs text-sidebar-primary-foreground font-medium">
-                  {user.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
-                </span>
-              </div>
-              <span className="text-sm font-medium text-sidebar-foreground truncate">{user.name}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge className={`text-xs ${getRoleBadgeColor(user.role)} text-white`}>{getRoleLabel(user.role)}</Badge>
-              <span className="text-xs text-muted-foreground capitalize">{user.segment}</span>
-            </div>
-          </div>
-        )}
       </div>
 
       <ScrollArea className="flex-1 px-3 py-4">
@@ -369,7 +404,7 @@ export function Sidebar() {
                 <div>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    className="w-full justify-start text-slate-700 hover:bg-blue-100 hover:text-blue-800 transition-all duration-200"
                     onClick={() => toggleExpanded(item.title)}
                   >
                     <item.icon className="mr-3 h-4 w-4" />
@@ -389,12 +424,15 @@ export function Sidebar() {
                             key={child.title}
                             variant="ghost"
                             size="sm"
-                            className="w-full justify-start text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                            className="w-full justify-start text-slate-600 hover:bg-blue-50 hover:text-blue-700 transition-all duration-200"
                             onClick={() => handleNavigation(child.href)}
                           >
                             <span className="flex-1 text-left">{child.title}</span>
                             {child.badge && (
-                              <Badge variant="secondary" className="ml-2 text-xs">
+                              <Badge
+                                variant="secondary"
+                                className="ml-2 text-xs bg-blue-100 text-blue-700 border-blue-200"
+                              >
                                 {child.badge}
                               </Badge>
                             )}
@@ -407,12 +445,12 @@ export function Sidebar() {
                             key={child.title}
                             variant="ghost"
                             size="sm"
-                            className="w-full justify-start text-muted-foreground/50 cursor-not-allowed"
+                            className="w-full justify-start text-slate-400 cursor-not-allowed"
                             disabled
                           >
                             <Lock className="mr-2 h-3 w-3" />
                             <span className="flex-1 text-left">{child.title}</span>
-                            <Badge variant="outline" className="ml-2 text-xs">
+                            <Badge variant="outline" className="ml-2 text-xs border-slate-300 text-slate-400">
                               Sem acesso
                             </Badge>
                           </Button>
@@ -423,7 +461,7 @@ export function Sidebar() {
               ) : (
                 <Button
                   variant="ghost"
-                  className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                  className="w-full justify-start text-slate-700 hover:bg-blue-100 hover:text-blue-800 transition-all duration-200"
                   onClick={() => item.href && handleNavigation(item.href)}
                 >
                   <item.icon className="mr-3 h-4 w-4" />
