@@ -42,12 +42,12 @@ export function LoginForm() {
     }
   }
 
-  // Demo credentials helper
-  const fillDemoCredentials = (role: "admin" | "manager" | "employee") => {
+  const fillDemoCredentials = (role: "admin" | "manager" | "employee" | "contractor") => {
     const credentials = {
       admin: { email: "admin@servicospro.com", password: "demo123" },
       manager: { email: "manager@servicospro.com", password: "demo123" },
       employee: { email: "employee@servicospro.com", password: "demo123" },
+      contractor: { email: "prestador@servicospro.com", password: "demo123" },
     }
 
     setEmail(credentials[role].email)
@@ -188,6 +188,23 @@ export function LoginForm() {
                   </div>
                 </div>
                 <span className="text-xs bg-green-500 text-white px-2 py-1 rounded">employee</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemoCredentials("contractor")}
+                className="w-full flex items-center justify-between p-3 rounded-md border bg-orange-50 hover:bg-orange-100 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
+                    <span className="text-xs">🏢</span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-medium text-sm">Prestador de Serviço</div>
+                    <div className="text-xs text-muted-foreground">Controle de horas e faturamento</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-orange-500 text-white px-2 py-1 rounded">contractor</span>
               </button>
             </div>
           </div>

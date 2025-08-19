@@ -7,14 +7,33 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Brain, Send, Mic, MicOff, User, Bot, Clock, FileText, Calendar, DollarSign } from "lucide-react"
+import {
+  Brain,
+  Send,
+  Mic,
+  MicOff,
+  User,
+  Bot,
+  Clock,
+  FileText,
+  Calendar,
+  DollarSign,
+  Building2,
+  Receipt,
+} from "lucide-react"
+import { useAuth } from "@/lib/auth-context"
 
 export default function ChatIAPage() {
+  const { user } = useAuth()
+  const isContractor = user?.role === "contractor"
+
   const [messages, setMessages] = useState([
     {
       id: 1,
       type: "bot",
-      content: "Olá! Sou seu assistente IA pessoal. Como posso ajudá-lo hoje?",
+      content: isContractor
+        ? "Olá! Sou seu assistente IA especializado para prestadores de serviço. Posso ajudá-lo com controle de horas, faturamento, impostos, pagamentos e muito mais. Como posso ajudá-lo hoje?"
+        : "Olá! Sou seu assistente IA pessoal. Como posso ajudá-lo hoje?",
       timestamp: new Date(),
     },
   ])
@@ -59,45 +78,101 @@ export default function ChatIAPage() {
   }
 
   const generateAIResponse = (message) => {
-    const responses = {
-      holerite:
-        "Seu último holerite foi processado em 25/01/2024. Salário líquido: R$ 4.850,00. Deseja que eu envie por email?",
-      ferias: "Você tem 22 dias de férias disponíveis. Posso ajudá-lo a solicitar suas férias. Qual período prefere?",
-      ponto: "Hoje você registrou entrada às 08:00 e saída às 17:30. Total: 8h30min. Tudo certo!",
-      beneficios:
-        "Seus benefícios ativos: Vale Refeição (R$ 600/mês), Plano de Saúde (Unimed), Vale Transporte. Precisa de mais detalhes?",
-      default:
-        "Entendi sua pergunta. Posso ajudá-lo com informações sobre holerite, férias, ponto eletrônico, benefícios, solicitações e muito mais. O que gostaria de saber?",
-    }
+    if (isContractor) {
+      const contractorResponses = {
+        horas:
+          "Você registrou 118 horas este mês. Faltam 2 horas para atingir sua meta mensal. Deseja que eu gere o relatório de horas para aprovação?",
+        faturamento:
+          "Seu faturamento aprovado este mês é de R$ 17.700. O pagamento está programado para 15/02. Precisa de ajuda com a nota fiscal?",
+        impostos:
+          "Como PJ, você deve recolher: ISS (2-5%), INSS (11%), IRPF (conforme tabela). Posso calcular seus impostos baseado no faturamento atual?",
+        pagamento:
+          "Seu último pagamento foi processado em 05/02 no valor de R$ 20.700. O próximo pagamento está pendente de aprovação das horas de janeiro.",
+        notafiscal:
+          "Para emitir nota fiscal, você precisa: CNPJ ativo, certificado digital e sistema de NF-e. Posso te orientar sobre o processo?",
+        cnpj: "Seu CNPJ está ativo e regular. Última consulta na Receita Federal: 01/02/2024. Precisa de alguma certidão específica?",
+        default:
+          "Posso ajudá-lo com controle de horas, faturamento, impostos PJ, pagamentos, notas fiscais, CNPJ e questões específicas de prestadores de serviço. O que gostaria de saber?",
+      }
 
-    const lowerMessage = message.toLowerCase()
-    if (lowerMessage.includes("holerite") || lowerMessage.includes("salario")) return responses.holerite
-    if (lowerMessage.includes("ferias")) return responses.ferias
-    if (lowerMessage.includes("ponto")) return responses.ponto
-    if (lowerMessage.includes("beneficio")) return responses.beneficios
-    return responses.default
+      const lowerMessage = message.toLowerCase()
+      if (lowerMessage.includes("hora") || lowerMessage.includes("tempo")) return contractorResponses.horas
+      if (lowerMessage.includes("faturamento") || lowerMessage.includes("faturar"))
+        return contractorResponses.faturamento
+      if (lowerMessage.includes("imposto") || lowerMessage.includes("iss") || lowerMessage.includes("inss"))
+        return contractorResponses.impostos
+      if (lowerMessage.includes("pagamento") || lowerMessage.includes("pagar")) return contractorResponses.pagamento
+      if (lowerMessage.includes("nota fiscal") || lowerMessage.includes("nf")) return contractorResponses.notafiscal
+      if (lowerMessage.includes("cnpj") || lowerMessage.includes("empresa")) return contractorResponses.cnpj
+      return contractorResponses.default
+    } else {
+      const responses = {
+        holerite:
+          "Seu último holerite foi processado em 25/01/2024. Salário líquido: R$ 4.850,00. Deseja que eu envie por email?",
+        ferias: "Você tem 22 dias de férias disponíveis. Posso ajudá-lo a solicitar suas férias. Qual período prefere?",
+        ponto: "Hoje você registrou entrada às 08:00 e saída às 17:30. Total: 8h30min. Tudo certo!",
+        beneficios:
+          "Seus benefícios ativos: Vale Refeição (R$ 600/mês), Plano de Saúde (Unimed), Vale Transporte. Precisa de mais detalhes?",
+        default:
+          "Entendi sua pergunta. Posso ajudá-lo com informações sobre holerite, férias, ponto eletrônico, benefícios, solicitações e muito mais. O que gostaria de saber?",
+      }
+
+      const lowerMessage = message.toLowerCase()
+      if (lowerMessage.includes("holerite") || lowerMessage.includes("salario")) return responses.holerite
+      if (lowerMessage.includes("ferias")) return responses.ferias
+      if (lowerMessage.includes("ponto")) return responses.ponto
+      if (lowerMessage.includes("beneficio")) return responses.beneficios
+      return responses.default
+    }
   }
 
-  const quickActions = [
-    { icon: DollarSign, label: "Ver Holerite", action: () => setInputMessage("Mostrar meu último holerite") },
-    { icon: Calendar, label: "Solicitar Férias", action: () => setInputMessage("Quero solicitar férias") },
-    { icon: Clock, label: "Consultar Ponto", action: () => setInputMessage("Como está meu ponto hoje?") },
-    { icon: FileText, label: "Meus Benefícios", action: () => setInputMessage("Quais são meus benefícios?") },
-  ]
+  const quickActions = isContractor
+    ? [
+        { icon: Clock, label: "Controle de Horas", action: () => setInputMessage("Como estão minhas horas este mês?") },
+        { icon: DollarSign, label: "Faturamento", action: () => setInputMessage("Qual meu faturamento atual?") },
+        { icon: Receipt, label: "Impostos PJ", action: () => setInputMessage("Como calcular meus impostos?") },
+        { icon: Building2, label: "Status CNPJ", action: () => setInputMessage("Verificar situação do meu CNPJ") },
+      ]
+    : [
+        { icon: DollarSign, label: "Ver Holerite", action: () => setInputMessage("Mostrar meu último holerite") },
+        { icon: Calendar, label: "Solicitar Férias", action: () => setInputMessage("Quero solicitar férias") },
+        { icon: Clock, label: "Consultar Ponto", action: () => setInputMessage("Como está meu ponto hoje?") },
+        { icon: FileText, label: "Meus Benefícios", action: () => setInputMessage("Quais são meus benefícios?") },
+      ]
+
+  const suggestions = isContractor
+    ? [
+        "Como emitir nota fiscal?",
+        "Calcular impostos PJ",
+        "Status do pagamento",
+        "Prazo para aprovação",
+        "Documentos necessários",
+      ]
+    : [
+        "Como solicitar férias?",
+        "Qual meu saldo de VR?",
+        "Preciso de declaração",
+        "Horário de trabalho",
+        "Benefícios disponíveis",
+      ]
 
   return (
     <DashboardLayout>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Chat IA Pessoal</h1>
+            <h1 className="text-3xl font-bold text-foreground">
+              {isContractor ? "Chat IA para Prestadores" : "Chat IA Pessoal"}
+            </h1>
             <p className="text-muted-foreground">
-              Seu assistente inteligente para dúvidas sobre RH, benefícios e muito mais
+              {isContractor
+                ? "Seu assistente inteligente especializado em questões de PJ, faturamento e impostos"
+                : "Seu assistente inteligente para dúvidas sobre RH, benefícios e muito mais"}
             </p>
           </div>
-          <Badge className="bg-blue-100 text-blue-800 w-fit">
+          <Badge className={`w-fit ${isContractor ? "bg-orange-100 text-orange-800" : "bg-blue-100 text-blue-800"}`}>
             <Brain className="h-4 w-4 mr-2" />
-            IA Ativa
+            {isContractor ? "IA PJ Ativa" : "IA Ativa"}
           </Badge>
         </div>
 
@@ -106,8 +181,8 @@ export default function ChatIAPage() {
             <Card className="h-[600px] flex flex-col">
               <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-2">
-                  <Bot className="h-5 w-5 text-blue-600" />
-                  Assistente IA
+                  <Bot className={`h-5 w-5 ${isContractor ? "text-orange-600" : "text-blue-600"}`} />
+                  {isContractor ? "Assistente IA PJ" : "Assistente IA"}
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
@@ -121,23 +196,37 @@ export default function ChatIAPage() {
                         <div className={`flex gap-3 max-w-[80%] ${message.type === "user" ? "flex-row-reverse" : ""}`}>
                           <div
                             className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                              message.type === "user" ? "bg-blue-100" : "bg-green-100"
+                              message.type === "user"
+                                ? isContractor
+                                  ? "bg-orange-100"
+                                  : "bg-blue-100"
+                                : "bg-green-100"
                             }`}
                           >
                             {message.type === "user" ? (
-                              <User className="h-4 w-4 text-blue-600" />
+                              <User className={`h-4 w-4 ${isContractor ? "text-orange-600" : "text-blue-600"}`} />
                             ) : (
                               <Bot className="h-4 w-4 text-green-600" />
                             )}
                           </div>
                           <div
                             className={`rounded-lg p-3 ${
-                              message.type === "user" ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-900"
+                              message.type === "user"
+                                ? isContractor
+                                  ? "bg-orange-600 text-white"
+                                  : "bg-blue-600 text-white"
+                                : "bg-gray-100 text-gray-900"
                             }`}
                           >
                             <p className="text-sm">{message.content}</p>
                             <p
-                              className={`text-xs mt-1 ${message.type === "user" ? "text-blue-100" : "text-gray-500"}`}
+                              className={`text-xs mt-1 ${
+                                message.type === "user"
+                                  ? isContractor
+                                    ? "text-orange-100"
+                                    : "text-blue-100"
+                                  : "text-gray-500"
+                              }`}
                             >
                               {message.timestamp.toLocaleTimeString("pt-BR", {
                                 hour: "2-digit",
@@ -195,7 +284,9 @@ export default function ChatIAPage() {
                     <Input
                       value={inputMessage}
                       onChange={(e) => setInputMessage(e.target.value)}
-                      placeholder="Digite sua pergunta..."
+                      placeholder={
+                        isContractor ? "Pergunte sobre horas, faturamento, impostos..." : "Digite sua pergunta..."
+                      }
                       onKeyPress={(e) => e.key === "Enter" && sendMessage()}
                       className="flex-1"
                     />
@@ -222,13 +313,7 @@ export default function ChatIAPage() {
                 <CardTitle className="text-lg">Sugestões</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {[
-                  "Como solicitar férias?",
-                  "Qual meu saldo de VR?",
-                  "Preciso de declaração",
-                  "Horário de trabalho",
-                  "Benefícios disponíveis",
-                ].map((suggestion, idx) => (
+                {suggestions.map((suggestion, idx) => (
                   <Button
                     key={idx}
                     variant="ghost"
@@ -249,16 +334,22 @@ export default function ChatIAPage() {
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Conversas hoje</span>
-                  <Badge variant="secondary">12</Badge>
+                  <Badge variant="secondary">{isContractor ? "8" : "12"}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Tempo médio</span>
-                  <Badge variant="secondary">2.5min</Badge>
+                  <Badge variant="secondary">{isContractor ? "3.2min" : "2.5min"}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Satisfação</span>
-                  <Badge className="bg-green-100 text-green-800">98%</Badge>
+                  <Badge className="bg-green-100 text-green-800">{isContractor ? "96%" : "98%"}</Badge>
                 </div>
+                {isContractor && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Consultas PJ</span>
+                    <Badge className="bg-orange-100 text-orange-800">24</Badge>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>

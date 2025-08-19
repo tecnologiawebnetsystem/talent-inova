@@ -3,7 +3,7 @@
 import type React from "react"
 import { createContext, useContext, useState, useEffect } from "react"
 
-export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial"
+export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial" | "contractor"
 
 export type UserSegment =
   | "agronegocio"
@@ -22,6 +22,18 @@ export interface User {
   segment: UserSegment
   avatar?: string
   permissions: string[]
+  contractorInfo?: {
+    companyName: string
+    consultantName: string
+    hourlyRate?: number
+    monthlyRate?: number
+    bankInfo: {
+      bank: string
+      agency: string
+      account: string
+      cnpj: string
+    }
+  }
 }
 
 interface AuthContextType {
@@ -112,6 +124,15 @@ const mockUsers: Record<string, User> = {
       "desenvolvimento",
       "facilidades",
       "notificacoes",
+      "produtiv_erp",
+      "ai_assistant",
+      "ai_chat",
+      "personal_analytics",
+      "voice_commands",
+      "mobile_digital",
+      "mobile_app",
+      "geo_point",
+      "digital_signature",
     ],
   },
   "rh@servicospro.com": {
@@ -158,6 +179,41 @@ const mockUsers: Record<string, User> = {
       "vendas",
       "fornecedores",
     ],
+  },
+  "prestador@servicospro.com": {
+    id: "6",
+    name: "Tech Solutions LTDA",
+    email: "prestador@servicospro.com",
+    role: "contractor",
+    segment: "servicos",
+    permissions: [
+      "dashboard",
+      "produtiv_erp",
+      "contractor_hours",
+      "ai_assistant",
+      "ai_chat_contractor", // IA específica para prestadores
+      "mobile_digital",
+      "mobile_app",
+      "geo_point",
+      "digital_signature",
+      "meu_cadastro_contractor",
+      "solicitacoes_contractor",
+      "chamados",
+      "comunicacao",
+      "contractor_invoicing",
+      "contractor_approval",
+    ],
+    contractorInfo: {
+      companyName: "Tech Solutions LTDA",
+      consultantName: "Ana Costa",
+      hourlyRate: 150,
+      bankInfo: {
+        bank: "Banco do Brasil",
+        agency: "1234-5",
+        account: "12345-6",
+        cnpj: "12.345.678/0001-90",
+      },
+    },
   },
 }
 

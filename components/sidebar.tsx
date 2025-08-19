@@ -88,6 +88,7 @@ const menuItems: MenuItem[] = [
       { title: "Marketing Intelligence", href: "/marketing", permission: "marketing" },
       { title: "Vendas", href: "/vendas", permission: "vendas" },
       { title: "Financeiro", href: "/financeiro", permission: "financeiro" },
+      { title: "Pagamentos de Prestadores", href: "/pagamentos-prestadores", permission: "financeiro", badge: "PJ" },
       { title: "Contratos", href: "/contratos", permission: "contratos" },
     ],
   },
@@ -366,8 +367,87 @@ const employeeMenuItems: MenuItem[] = [
   },
 ]
 
+const contractorMenuItems: MenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    href: "/dashboard",
+    permission: "dashboard",
+  },
+  {
+    title: "ProdutivERP",
+    icon: BarChart3,
+    permission: "produtiv_erp",
+    children: [
+      { title: "Meu Tempo", href: "/produtiv-erp/meu-tempo", permission: "produtiv_erp", badge: "Novo" },
+      { title: "Minhas Atividades", href: "/produtiv-erp/minhas-atividades", permission: "produtiv_erp" },
+      { title: "Controle de Horas", href: "/produtiv-erp/controle-horas", permission: "contractor_hours", badge: "PJ" },
+      { title: "Solicitações de Tempo", href: "/produtiv-erp/solicitacoes-tempo", permission: "produtiv_erp" },
+    ],
+  },
+  {
+    title: "Assistente IA",
+    icon: Brain,
+    permission: "ai_assistant",
+    children: [
+      { title: "Chat IA", href: "/chat-ia", permission: "ai_chat_contractor", badge: "IA" },
+      { title: "Análise Pessoal", href: "/analise-pessoal", permission: "personal_analytics", badge: "Analytics" },
+      { title: "Comandos de Voz", href: "/comandos-voz", permission: "voice_commands", badge: "Voice" },
+    ],
+  },
+  {
+    title: "Mobile & Digital",
+    icon: Smartphone,
+    permission: "mobile_digital",
+    children: [
+      { title: "App Mobile", href: "/mobile-app", permission: "mobile_app", badge: "PWA" },
+      { title: "Ponto Geolocalizado", href: "/ponto-geo", permission: "geo_point", badge: "GPS" },
+      { title: "Assinatura Digital", href: "/assinatura-digital", permission: "digital_signature", badge: "Digital" },
+    ],
+  },
+  {
+    title: "Meus Dados",
+    icon: Users,
+    permission: "meu_cadastro_contractor",
+    children: [
+      { title: "Dados da Empresa", href: "/meu-cadastro", permission: "meu_cadastro_contractor" },
+      { title: "Informações Bancárias", href: "/dados-bancarios", permission: "meu_cadastro_contractor" },
+      { title: "Documentos", href: "/meus-documentos", permission: "meu_cadastro_contractor" },
+      { title: "Configurações de Faturamento", href: "/config-faturamento", permission: "contractor_invoicing" },
+    ],
+  },
+  {
+    title: "Solicitações",
+    icon: DollarSign,
+    permission: "solicitacoes_contractor",
+    children: [
+      { title: "Nova Solicitação", href: "/solicitacoes", permission: "solicitacoes_contractor" },
+      { title: "Minhas Solicitações", href: "/minhas-solicitacoes", permission: "solicitacoes_contractor" },
+      { title: "Aprovação de Horas", href: "/aprovacao-horas", permission: "contractor_approval", badge: "PJ" },
+      { title: "Meus Pagamentos", href: "/pagamentos-prestadores", permission: "contractor_payments", badge: "PJ" },
+      { title: "Histórico", href: "/historico-solicitacoes", permission: "solicitacoes_contractor" },
+    ],
+  },
+  {
+    title: "Suporte",
+    icon: Settings,
+    permission: "chamados",
+    children: [
+      { title: "Abrir Chamado", href: "/abrir-chamado", permission: "chamados" },
+      { title: "Meus Chamados", href: "/meus-chamados", permission: "chamados" },
+      { title: "Base de Conhecimento", href: "/base-conhecimento", permission: "chamados" },
+    ],
+  },
+  {
+    title: "Comunicação",
+    icon: Users,
+    href: "/comunicacao",
+    permission: "comunicacao",
+  },
+]
+
 export function Sidebar() {
-  const [expandedItems, setExpandedItems] = useState<string[]>(["Meus Dados", "Ponto Eletrônico"])
+  const [expandedItems, setExpandedItems] = useState<string[]>(["Meus Dados", "ProdutivERP"])
   const { user, hasPermission } = useAuth()
   const router = useRouter()
 
@@ -379,7 +459,13 @@ export function Sidebar() {
     router.push(href)
   }
 
-  const currentMenuItems = user?.role === "employee" ? employeeMenuItems : menuItems
+  const getMenuItems = () => {
+    if (user?.role === "employee") return employeeMenuItems
+    if (user?.role === "contractor") return contractorMenuItems
+    return menuItems
+  }
+
+  const currentMenuItems = getMenuItems()
   const filteredMenuItems = currentMenuItems.filter((item) => hasPermission(item.permission))
 
   return (
@@ -392,6 +478,9 @@ export function Sidebar() {
           <div>
             <h2 className="font-bold text-slate-800 text-lg">InovaERP</h2>
             <p className="text-xs text-blue-600">Sistema Inteligente</p>
+            {user?.role === "contractor" && (
+              <Badge className="mt-1 text-xs bg-orange-100 text-orange-700 border-orange-200">Prestador PJ</Badge>
+            )}
           </div>
         </div>
       </div>
