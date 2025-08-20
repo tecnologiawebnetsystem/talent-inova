@@ -55,7 +55,7 @@ export function ScreenshotCapture() {
   })
   const [currentActivity, setCurrentActivity] = useState<string>("")
   const [storageUsed, setStorageUsed] = useState(0)
-  const [isOnline, setIsOnline] = useState(navigator.onlineState !== false)
+  const [isOnline, setIsOnline] = useState(navigator.onLine)
   const [lastCaptureTime, setLastCaptureTime] = useState<Date | null>(null)
   const [captureProgress, setCaptureProgress] = useState(0)
 
@@ -76,24 +76,26 @@ export function ScreenshotCapture() {
   }, [])
 
   useEffect(() => {
-    const cached = localStorage.getItem("produtiv-screenshots")
-    if (cached) {
-      try {
-        const parsedScreenshots = JSON.parse(cached)
-        setScreenshots(
-          parsedScreenshots.map((s: any) => ({
-            ...s,
-            timestamp: new Date(s.timestamp),
-          })),
-        )
-      } catch (error) {
-        console.error("Error loading cached screenshots:", error)
+    if (typeof window !== "undefined") {
+      const cached = localStorage.getItem("produtiv-screenshots")
+      if (cached) {
+        try {
+          const parsedScreenshots = JSON.parse(cached)
+          setScreenshots(
+            parsedScreenshots.map((s: any) => ({
+              ...s,
+              timestamp: new Date(s.timestamp),
+            })),
+          )
+        } catch (error) {
+          console.error("Error loading cached screenshots:", error)
+        }
       }
     }
   }, [])
 
   useEffect(() => {
-    if (!isOnline && screenshots.length > 0) {
+    if (typeof window !== "undefined" && !isOnline && screenshots.length > 0) {
       localStorage.setItem("produtiv-screenshots", JSON.stringify(screenshots))
     }
   }, [screenshots, isOnline])
@@ -184,7 +186,7 @@ export function ScreenshotCapture() {
             setScreenshots((prev) => {
               const updated = [screenshot, ...prev].slice(0, 100) // Keep last 100 screenshots
 
-              if (!isOnline) {
+              if (typeof window !== "undefined" && !isOnline) {
                 localStorage.setItem("produtiv-screenshots", JSON.stringify(updated))
               }
 

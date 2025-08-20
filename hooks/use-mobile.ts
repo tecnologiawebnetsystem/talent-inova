@@ -3,9 +3,11 @@
 import { useState, useEffect } from "react"
 
 export function useMobile() {
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined)
 
   useEffect(() => {
+    if (typeof window === "undefined") return
+
     const checkDevice = () => {
       setIsMobile(window.innerWidth < 768)
     }

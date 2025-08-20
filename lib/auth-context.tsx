@@ -46,6 +46,37 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
+const applyUserTheme = (role: UserRole) => {
+  if (typeof window === "undefined") return
+
+  // Remove todas as classes de tema existentes
+  const themeClasses = [
+    "theme-admin",
+    "theme-manager",
+    "theme-employee",
+    "theme-contractor",
+    "theme-hr",
+    "theme-financial",
+  ]
+  document.documentElement.classList.remove(...themeClasses)
+
+  // Aplica a classe de tema correspondente ao perfil
+  const themeMap: Record<UserRole, string> = {
+    admin: "theme-admin",
+    manager: "theme-manager",
+    supervisor: "theme-manager", // Supervisor usa tema de manager
+    employee: "theme-employee",
+    contractor: "theme-contractor",
+    hr: "theme-hr",
+    financial: "theme-financial",
+  }
+
+  const themeClass = themeMap[role]
+  if (themeClass) {
+    document.documentElement.classList.add(themeClass)
+  }
+}
+
 // Mock user data - in real app this would come from API
 const mockUsers: Record<string, User> = {
   "admin@servicospro.com": {
@@ -223,6 +254,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const checkAuth = () => {
+      if (typeof window === "undefined") {
+        setIsLoading(false)
+        return
+      }
+
       const authCookie = document.cookie
         .split("; ")
         .find((row) => row.startsWith("auth-token="))
@@ -239,12 +275,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     checkAuth()
   }, [])
 
+  useEffect(() => {
+    if (user) {
+      applyUserTheme(user.role)
+    } else {
+      // Remove tema quando não há usuário logado
+      if (typeof window !== "undefined") {
+        const themeClasses = [
+          "theme-admin",
+          "theme-manager",
+          "theme-employee",
+          "theme-contractor",
+          "theme-hr",
+          "theme-financial",
+        ]
+        document.documentElement.classList.remove(...themeClasses)
+      }
+    }
+  }, [user])
+
   const login = async (email: string, password: string) => {
     // Mock login - in real app this would call API
     const foundUser = mockUsers[email]
     if (foundUser && password === "demo123") {
       setUser(foundUser)
-      document.cookie = "auth-token=authenticated; path=/; max-age=86400" // 24 hours
+      if (typeof window !== "undefined") {
+        document.cookie = "auth-token=authenticated; path=/; max-age=86400" // 24 hours
+      }
     } else {
       throw new Error("Credenciais inválidas")
     }
@@ -252,7 +309,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setUser(null)
-    document.cookie = "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
+    if (typeof window !== "undefined") {
+      document.cookie = "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
+    }
   }
 
   const hasPermission = (permission: string) => {

@@ -42,10 +42,13 @@ export default function MobileAppPage() {
   })
 
   useEffect(() => {
+    if (typeof window === "undefined") return
+
     // Verificar status online/offline
     const handleOnline = () => setIsOnline(true)
     const handleOffline = () => setIsOnline(false)
 
+    setIsOnline(navigator.onLine)
     window.addEventListener("online", handleOnline)
     window.addEventListener("offline", handleOffline)
 
@@ -73,6 +76,8 @@ export default function MobileAppPage() {
   }, [])
 
   const checkPermissions = async () => {
+    if (typeof window === "undefined") return
+
     // Verificar notificações
     if ("Notification" in window) {
       const permission = await Notification.permission
@@ -103,33 +108,33 @@ export default function MobileAppPage() {
   }
 
   const requestNotificationPermission = async () => {
-    if ("Notification" in window) {
-      const permission = await Notification.requestPermission()
-      setNotificationsEnabled(permission === "granted")
+    if (typeof window === "undefined" || !("Notification" in window)) return
 
-      if (permission === "granted") {
-        // Registrar para push notifications
-        if ("serviceWorker" in navigator) {
-          const registration = await navigator.serviceWorker.ready
-          await registration.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: "YOUR_VAPID_PUBLIC_KEY", // Substituir pela chave real
-          })
-        }
+    const permission = await Notification.requestPermission()
+    setNotificationsEnabled(permission === "granted")
+
+    if (permission === "granted") {
+      // Registrar para push notifications
+      if ("serviceWorker" in navigator) {
+        const registration = await navigator.serviceWorker.ready
+        await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: "YOUR_VAPID_PUBLIC_KEY", // Substituir pela chave real
+        })
       }
     }
   }
 
   const requestLocationPermission = async () => {
-    if ("geolocation" in navigator) {
-      try {
-        await new Promise((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject)
-        })
-        setLocationEnabled(true)
-      } catch (error) {
-        console.error("Erro ao solicitar localização:", error)
-      }
+    if (typeof window === "undefined" || !("geolocation" in navigator)) return
+
+    try {
+      await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject)
+      })
+      setLocationEnabled(true)
+    } catch (error) {
+      console.error("Erro ao solicitar localização:", error)
     }
   }
 

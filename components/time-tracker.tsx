@@ -228,9 +228,11 @@ export function TimeTracker() {
       setTimeEntries((prev) => [completedSession, ...prev.slice(0, 49)]) // Keep last 50 entries
 
       // Save to localStorage for offline support
-      const savedEntries = JSON.parse(localStorage.getItem("time-entries") || "[]")
-      savedEntries.unshift(completedSession)
-      localStorage.setItem("time-entries", JSON.stringify(savedEntries.slice(0, 100)))
+      if (typeof window !== "undefined") {
+        const savedEntries = JSON.parse(localStorage.getItem("time-entries") || "[]")
+        savedEntries.unshift(completedSession)
+        localStorage.setItem("time-entries", JSON.stringify(savedEntries.slice(0, 100)))
+      }
     }
 
     // Clear intervals
@@ -252,14 +254,16 @@ export function TimeTracker() {
 
   // Load saved entries on mount
   useEffect(() => {
-    const savedEntries = JSON.parse(localStorage.getItem("time-entries") || "[]")
-    setTimeEntries(
-      savedEntries.map((entry: any) => ({
-        ...entry,
-        startTime: new Date(entry.startTime),
-        endTime: entry.endTime ? new Date(entry.endTime) : undefined,
-      })),
-    )
+    if (typeof window !== "undefined") {
+      const savedEntries = JSON.parse(localStorage.getItem("time-entries") || "[]")
+      setTimeEntries(
+        savedEntries.map((entry: any) => ({
+          ...entry,
+          startTime: new Date(entry.startTime),
+          endTime: entry.endTime ? new Date(entry.endTime) : undefined,
+        })),
+      )
+    }
   }, [])
 
   // Setup activity detection
