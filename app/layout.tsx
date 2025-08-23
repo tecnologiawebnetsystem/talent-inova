@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Work_Sans } from "next/font/google"
+import { Inter, Poppins } from "next/font/google"
 import { AuthProvider } from "@/lib/auth-context"
 import "./globals.css"
 
@@ -10,14 +10,15 @@ const inter = Inter({
   variable: "--font-inter",
 })
 
-const workSans = Work_Sans({
+const poppins = Poppins({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-work-sans",
+  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
-  title: "InovaERP - Sistema Inteligente",
+  title: "Talent Inova - Sistema Inteligente",
   description: "Plataforma ERP inovadora com IA, analytics avançado e experiência digital revolucionária",
   generator: "v0.app",
   manifest: "/manifest.json",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "InovaERP",
+    title: "Talent Inova",
   },
   icons: {
     apple: "/icon-192x192.png",
@@ -39,12 +40,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${workSans.variable} antialiased`}>
+    <html lang="pt-BR" className={`${inter.variable} ${poppins.variable} antialiased`}>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="InovaERP" />
+        <meta name="apple-mobile-web-app-title" content="Talent Inova" />
         <link rel="apple-touch-icon" href="/icon-192x192.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png" />
         <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png" />

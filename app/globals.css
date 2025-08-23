@@ -38,6 +38,8 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", serif;
 }
 
 /* Temas por Perfil com cores vivas mas elegantes */
@@ -137,7 +139,10 @@
 }
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  /* Configurando Poppins como fonte principal e Inter como secundária */
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-inter);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

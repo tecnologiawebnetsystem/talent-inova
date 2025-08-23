@@ -94,7 +94,7 @@ export function MobileNavigation() {
                   <div className="p-4 border-b bg-emerald-600 text-white">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h2 className="font-bold text-lg">InovaERP</h2>
+                        <h2 className="font-bold text-lg">Talent Inova</h2>
                         <p className="text-emerald-100 text-sm">Sistema Inteligente</p>
                       </div>
                       <Button
@@ -160,7 +160,7 @@ export function MobileNavigation() {
               </SheetContent>
             </Sheet>
             <div>
-              <h1 className="font-bold text-lg text-slate-900">InovaERP</h1>
+              <h1 className="font-bold text-lg text-slate-900">Talent Inova</h1>
             </div>
           </div>
 

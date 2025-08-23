@@ -17,7 +17,6 @@ import {
   ArrowRight,
   Users,
   Brain,
-  CheckCircle,
   Clock,
   Zap,
   Phone,
@@ -44,140 +43,175 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="border-b border-slate-200 bg-white sticky top-0 z-50">
-        <div className="container mx-auto px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
-                <span className="text-white font-bold text-lg">TI</span>
-              </div>
-              <span className="font-bold text-slate-800 text-2xl">Talent Inova</span>
+      <header className="w-full bg-gradient-to-r from-slate-700 to-slate-800 px-8 py-6">
+        <div className="container mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
+              <span className="text-white font-bold text-lg">TI</span>
             </div>
-            <nav className="hidden md:flex items-center gap-8">
-              <a href="#funcionalidades" className="text-slate-600 hover:text-blue-600 font-medium">
-                Funcionalidades
-              </a>
-              <a href="#perfis" className="text-slate-600 hover:text-blue-600 font-medium">
-                Perfis
-              </a>
-              <a href="#diferenciais" className="text-slate-600 hover:text-blue-600 font-medium">
-                Diferenciais
-              </a>
-              <a href="#contato" className="text-slate-600 hover:text-blue-600 font-medium">
-                Contato
-              </a>
-              <Button className="bg-blue-500 hover:bg-blue-600 text-white px-6">Demo Grátis</Button>
-            </nav>
+            <span className="font-bold text-white text-2xl">Talent Inova</span>
           </div>
+          <nav className="hidden md:flex items-center gap-8">
+            <a href="#funcionalidades" className="text-slate-300 hover:text-white font-medium transition-colors">
+              Funcionalidades
+            </a>
+            <a href="#perfis" className="text-slate-300 hover:text-white font-medium transition-colors">
+              Perfis
+            </a>
+            <a href="#diferenciais" className="text-slate-300 hover:text-white font-medium transition-colors">
+              Diferenciais
+            </a>
+            <a href="#contato" className="text-slate-300 hover:text-white font-medium transition-colors">
+              Contato
+            </a>
+            <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 border-0">
+              Demo Grátis
+            </Button>
+          </nav>
         </div>
       </header>
 
-      <div className="flex min-h-screen">
-        {/* Left Side - Hero */}
-        <div className="flex-1 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center p-12">
+      <div className="flex min-h-[80vh]">
+        <div className="flex-1 bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 flex items-center justify-center p-12">
           <div className="max-w-2xl text-center">
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl flex items-center justify-center">
-                <span className="text-white font-bold text-2xl">TI</span>
-              </div>
-              <span className="font-bold text-white text-4xl">Talent Inova</span>
+            <div className="w-32 h-32 bg-gradient-to-r from-slate-600 to-slate-700 rounded-3xl flex items-center justify-center mx-auto mb-12 shadow-2xl">
+              <span className="text-white font-bold text-5xl">TI</span>
             </div>
 
-            <h1 className="text-6xl font-bold text-white mb-4 leading-tight">Revolucione</h1>
-            <h1 className="text-6xl font-bold mb-8 leading-tight">
+            <h1 className="text-5xl font-bold text-white mb-8 leading-tight">Talent Inova</h1>
+
+            <h2 className="text-6xl font-bold text-white mb-4 leading-tight">Revolucione</h2>
+            <h2 className="text-6xl font-bold mb-8 leading-tight">
               sua{" "}
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                Gestão Empresarial
-              </span>
-            </h1>
+              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Gestão</span>
+            </h2>
+            <h2 className="text-6xl font-bold text-blue-300 mb-12 leading-tight">Empresarial</h2>
 
-            <p className="text-xl text-slate-300 mb-12 leading-relaxed">
+            <p className="text-xl text-slate-300 leading-relaxed max-w-3xl">
               Sistema ERP completo com IA integrada, controle de produtividade e gestão inteligente de pessoas.
-              Transforme sua empresa com tecnologia de ponta.
             </p>
-
-            <div className="grid grid-cols-2 gap-8 text-left">
-              <div className="flex items-center gap-3">
-                <CheckCircle className="h-6 w-6 text-cyan-400" />
-                <span className="text-slate-300">ProdutivERP Avançado</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <CheckCircle className="h-6 w-6 text-cyan-400" />
-                <span className="text-slate-300">Assistente IA Integrado</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <CheckCircle className="h-6 w-6 text-cyan-400" />
-                <span className="text-slate-300">Gestão Completa de RH</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <CheckCircle className="h-6 w-6 text-cyan-400" />
-                <span className="text-slate-300">Controle Financeiro</span>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Right Side - Login */}
-        <div className="w-[500px] bg-white flex items-center justify-center p-12">
+        <div className="w-[500px] bg-gradient-to-br from-slate-100 to-white flex items-center justify-center p-12">
           <div className="w-full max-w-md">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-bold text-slate-800 mb-2">Acesse sua conta</h2>
               <p className="text-slate-600">Entre e transforme sua gestão empresarial</p>
             </div>
 
-            <Card className="border-slate-200 shadow-xl">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold text-slate-800 mb-2 text-center">Entrar no Talent Inova</h3>
-                <p className="text-slate-600 text-center mb-8">Acesse sua conta para gerenciar seus processos</p>
+            <div className="bg-white rounded-3xl p-8 shadow-xl border border-slate-200">
+              <h3 className="text-2xl font-bold text-slate-800 mb-2 text-center">Entrar no Talent Inova</h3>
+              <p className="text-slate-600 text-center mb-8">Acesse sua conta para gerenciar seus processos</p>
 
-                <form className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">E-mail</label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
-                      <Input
-                        type="email"
-                        placeholder="seu@email.com"
-                        className="pl-10 h-12 border-slate-300 focus:border-blue-500"
-                      />
-                    </div>
+              <form className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">E-mail</label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <Input
+                      type="email"
+                      placeholder="seu@email.com"
+                      className="pl-10 h-12 border-slate-300 focus:border-blue-500 bg-white"
+                    />
                   </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Senha</label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Digite sua senha"
-                        className="pl-10 pr-10 h-12 border-slate-300 focus:border-blue-500"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                      >
-                        {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                      </button>
-                    </div>
-                  </div>
-
-                  <Button className="w-full h-12 bg-blue-500 hover:bg-blue-600 text-white font-medium text-lg">
-                    Entrar
-                  </Button>
-                </form>
-
-                <div className="text-center mt-6">
-                  <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
-                    Esqueceu sua senha?
-                  </a>
                 </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Senha</label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <Input
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Digite sua senha"
+                      className="pl-10 pr-10 h-12 border-slate-300 focus:border-blue-500 bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    >
+                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <input type="checkbox" id="remember" className="rounded border-slate-300" />
+                  <label htmlFor="remember" className="text-sm text-slate-600">
+                    Lembrar-me
+                  </label>
+                </div>
+
+                <Button className="w-full h-12 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-lg border-0">
+                  Entrar
+                </Button>
+              </form>
+
+              <div className="text-center mt-6">
+                <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                  Esqueceu sua senha?
+                </a>
+              </div>
+
+              <div className="text-center mt-4">
+                <span className="text-slate-600">Não tem uma conta? </span>
+                <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                  Entre em contato
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section className="py-16 px-8 bg-white">
+        <div className="container mx-auto">
+          <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Serviços Disponíveis</h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="border-emerald-200 hover:shadow-xl transition-all duration-300 group">
+              <CardContent className="p-6 text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <Activity className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-800 mb-2">ProdutivERP</h3>
+                <p className="text-slate-600 text-sm">Controle inteligente de produtividade</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-blue-200 hover:shadow-xl transition-all duration-300 group">
+              <CardContent className="p-6 text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <Brain className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-800 mb-2">Assistente IA</h3>
+                <p className="text-slate-600 text-sm">IA integrada e automação</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-purple-200 hover:shadow-xl transition-all duration-300 group">
+              <CardContent className="p-6 text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <Users className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-800 mb-2">Gestão de RH</h3>
+                <p className="text-slate-600 text-sm">Recursos humanos completo</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-teal-200 hover:shadow-xl transition-all duration-300 group">
+              <CardContent className="p-6 text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <PieChart className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-800 mb-2">Controle Financeiro</h3>
+                <p className="text-slate-600 text-sm">Gestão financeira completa</p>
               </CardContent>
             </Card>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* All Features Section */}
       <section id="funcionalidades" className="py-20 px-8 bg-gradient-to-br from-blue-50 via-purple-50 to-cyan-50">
