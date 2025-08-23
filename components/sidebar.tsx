@@ -675,7 +675,7 @@ export function Sidebar() {
             <Zap className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h2 className="font-bold text-slate-800 text-lg">InovaERP</h2>
+            <h2 className="font-bold text-slate-800 text-lg">Talent Inova</h2>
             <p className="text-xs text-blue-600">Sistema Inteligente</p>
             {user?.role === "contractor" && (
               <Badge className="mt-1 text-xs bg-orange-100 text-orange-700 border-orange-200">Prestador PJ</Badge>

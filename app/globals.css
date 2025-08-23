@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Nova paleta de cores InovaERP baseada em azul tecnológico */
+  /* Implementando paleta de cores vivas mas elegantes */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -40,68 +40,68 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* Tema Admin - Vermelho */
+/* Temas por Perfil com cores vivas mas elegantes */
 .theme-admin {
-  --primary: oklch(0.577 0.245 27.325); /* Vermelho */
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.577 0.245 27.325);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.95 0.05 27.325);
-  --accent-foreground: oklch(0.577 0.245 27.325);
+  --primary: #dc2626;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #dc2626;
+  --accent: #fef2f2;
+  --accent-foreground: #dc2626;
+  --ring: #dc2626;
+  --chart-1: #dc2626;
 }
 
-/* Tema Manager - Azul */
 .theme-manager {
-  --primary: oklch(0.488 0.243 264.376); /* Azul */
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.95 0.05 264.376);
-  --accent-foreground: oklch(0.488 0.243 264.376);
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #2563eb;
+  --accent: #dbeafe;
+  --accent-foreground: #2563eb;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
 }
 
-/* Tema Employee - Verde */
 .theme-employee {
-  --primary: oklch(0.646 0.222 142.495); /* Verde */
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.646 0.222 142.495);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.95 0.05 142.495);
-  --accent-foreground: oklch(0.646 0.222 142.495);
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #059669;
+  --accent: #d1fae5;
+  --accent-foreground: #059669;
+  --ring: #059669;
+  --chart-1: #059669;
 }
 
-/* Tema Contractor - Laranja */
 .theme-contractor {
-  --primary: oklch(0.696 0.17 41.116); /* Laranja */
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.696 0.17 41.116);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.95 0.05 41.116);
-  --accent-foreground: oklch(0.696 0.17 41.116);
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #ea580c;
+  --accent: #fed7aa;
+  --accent-foreground: #ea580c;
+  --ring: #ea580c;
+  --chart-1: #ea580c;
 }
 
-/* Tema HR - Roxo */
 .theme-hr {
-  --primary: oklch(0.627 0.265 303.9); /* Roxo */
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.627 0.265 303.9);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.95 0.05 303.9);
-  --accent-foreground: oklch(0.627 0.265 303.9);
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #7c3aed;
+  --accent: #ede9fe;
+  --accent-foreground: #7c3aed;
+  --ring: #7c3aed;
+  --chart-1: #7c3aed;
 }
 
-/* Tema Financial - Teal */
 .theme-financial {
-  --primary: oklch(0.6 0.118 184.704); /* Teal */
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.6 0.118 184.704);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.95 0.05 184.704);
-  --accent-foreground: oklch(0.6 0.118 184.704);
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #0d9488;
+  --accent: #ccfbf1;
+  --accent-foreground: #0d9488;
+  --ring: #0d9488;
+  --chart-1: #0d9488;
 }
 
 .dark {
-  /* Tema escuro com azul tecnológico */
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
@@ -182,6 +182,5 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 }

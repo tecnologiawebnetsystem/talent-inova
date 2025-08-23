@@ -4,10 +4,10 @@ export function CompanyInfo() {
   return (
     <div className="max-w-2xl">
       <div className="mb-8">
-        <h2 className="text-4xl font-bold text-foreground mb-4">Transforme sua gestão empresarial</h2>
+        <h2 className="text-4xl font-bold text-foreground mb-4">Talent Inova - Transforme sua gestão empresarial</h2>
         <p className="text-lg text-muted-foreground leading-relaxed">
-          Sistema ERP completo para serviços, com controle total de processos, gestão de pessoas e monitoramento de
-          produtividade. Aumente a eficiência e performance da sua empresa.
+          Sistema ERP completo e elegante para serviços, com controle total de processos, gestão de pessoas e
+          monitoramento de produtividade. Aumente a eficiência e performance da sua empresa com inovação e sofisticação.
         </p>
       </div>
 
@@ -65,8 +65,8 @@ export function CompanyInfo() {
 
       <div className="relative">
         <img
-          src="/modern-office-workspace.png"
-          alt="Ambiente de trabalho moderno"
+          src="/modern-elegant-office.png"
+          alt="Ambiente de trabalho moderno e elegante"
           className="rounded-lg shadow-lg w-full h-64 object-cover"
         />
       </div>
