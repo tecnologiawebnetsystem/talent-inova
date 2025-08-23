@@ -82,7 +82,7 @@ export default function HomePage() {
 
             <h2 className="text-6xl font-bold text-white mb-4 leading-tight">Revolucione</h2>
             <h2 className="text-6xl font-bold mb-8 leading-tight">
-              sua{" "}
+              <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">sua</span>{" "}
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Gestão</span>
             </h2>
             <h2 className="text-6xl font-bold text-blue-300 mb-12 leading-tight">Empresarial</h2>
