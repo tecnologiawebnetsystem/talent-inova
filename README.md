@@ -76,6 +76,7 @@ O **Talent Inova** é um sistema completo de gestão empresarial que oferece sol
 - **Linguagem**: TypeScript
 - **Estilização**: Tailwind CSS v4
 - **Componentes**: shadcn/ui
+- **Tipografia**: Poppins (Google Fonts)
 - **Autenticação**: Sistema próprio com múltiplos perfis
 - **Deploy**: Vercel
 - **Desenvolvimento**: v0.app
@@ -110,22 +111,6 @@ Acesse `http://localhost:3000` e use uma das credenciais de teste:
 | RH | `rh@servicospro.com` | `rh123` | 🟣 Roxo |
 | Financeiro | `financeiro@servicospro.com` | `financeiro123` | 🟢 Teal |
 
-## 📁 Estrutura do Projeto
-
-\`\`\`
-├── app/                    # Páginas do Next.js (App Router)
-│   ├── admin/             # Páginas administrativas
-│   ├── produtiv-erp/      # Sistema de produtividade
-│   ├── login/             # Autenticação
-│   └── ...                # Outras páginas
-├── components/            # Componentes reutilizáveis
-│   ├── ui/               # Componentes base (shadcn/ui)
-│   └── ...               # Componentes específicos
-├── lib/                  # Utilitários e contextos
-│   ├── auth-context.tsx  # Contexto de autenticação
-│   └── utils.ts          # Funções utilitárias
-└── hooks/                # Custom hooks
-\`\`\`
 
 ## 🎨 Sistema de Cores Dinâmicas
 
@@ -133,6 +118,18 @@ O sistema implementa cores dinâmicas baseadas no perfil do usuário logado:
 - Cada perfil possui sua identidade visual única
 - Cores aplicadas automaticamente no login
 - Consistência visual em todo o sistema
+- Paleta de cores vivas mas elegantes
+
+## 🌟 Página Principal
+
+A página principal do Talent Inova apresenta:
+- **Layout elegante** inspirado em designs modernos
+- **Header full-width** com navegação limpa
+- **Hero section** com logo centralizado e mensagem impactante
+- **Login integrado** à direita sem frames pesados
+- **Demonstrações de perfis** com cores específicas
+- **Seção completa de funcionalidades** e diferenciais
+- **Rodapé corporativo** com informações organizadas
 
 ## 📈 Métricas do Sistema
 
@@ -141,23 +138,6 @@ O sistema implementa cores dinâmicas baseadas no perfil do usuário logado:
 - **Sistema de permissões granular**
 - **Mais de 50 componentes reutilizáveis**
 - **Interface responsiva e acessível**
-
-## 🔧 Deploy
-
-O projeto está configurado para deploy automático na Vercel:
-
-**[https://vercel.com/webnetsystems-projects/v0-project-servicos](https://vercel.com/webnetsystems-projects/v0-project-servicos)**
-
-## 🤝 Desenvolvimento Contínuo
-
-Continue desenvolvendo o projeto em:
-
-**[https://v0.app/chat/projects/xOfP9ouDG4q](https://v0.app/chat/projects/xOfP9ouDG4q)**
-
-## 📄 Licença
-
-Este projeto foi desenvolvido como uma solução empresarial completa, demonstrando as capacidades do v0.app na criação de sistemas complexos e funcionais.
-
----
+- **Tipografia Poppins** para melhor legibilidade
 
 *Desenvolvido com ❤️ usando v0.app - A nova era do desenvolvimento web*
