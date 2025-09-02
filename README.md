@@ -2,9 +2,6 @@
 
 *Sistema ERP completo desenvolvido com Next.js 15 e v0.app*
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/webnetsystems-projects/v0-project-servicos)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/xOfP9ouDG4q)
-
 ## 📋 Visão Geral
 
 O **Talent Inova** é um sistema completo de gestão empresarial que oferece soluções integradas para diferentes tipos de usuários e necessidades corporativas. Desenvolvido com tecnologias modernas, o sistema suporta múltiplos perfis de usuário com funcionalidades específicas e personalizadas.
