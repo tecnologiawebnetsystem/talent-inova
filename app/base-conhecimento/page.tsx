@@ -39,6 +39,7 @@ import {
   AlertCircle,
   CheckCircle,
   Zap,
+  Send,
 } from "lucide-react"
 
 export default function BaseConhecimentoPage() {
