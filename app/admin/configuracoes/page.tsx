@@ -100,7 +100,7 @@ export default function ConfiguracoesPage() {
 
   const [config, setConfig] = useState<SystemConfig>({
     general: {
-      companyName: "InovaERP Ltda",
+      companyName: "Talent Inova Ltda",
       timezone: "America/Sao_Paulo",
       language: "pt-BR",
       currency: "BRL",
@@ -120,11 +120,11 @@ export default function ConfiguracoesPage() {
     email: {
       smtpHost: "smtp.gmail.com",
       smtpPort: 587,
-      smtpUser: "noreply@inovaerp.com",
+      smtpUser: "noreply@talentinova.com",
       smtpPassword: "",
       smtpEncryption: "TLS",
-      fromEmail: "noreply@inovaerp.com",
-      fromName: "InovaERP",
+      fromEmail: "noreply@talentinova.com",
+      fromName: "Talent Inova",
     },
     notifications: {
       emailEnabled: true,

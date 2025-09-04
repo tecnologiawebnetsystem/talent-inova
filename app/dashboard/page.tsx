@@ -27,7 +27,7 @@ import {
   Heart,
   Star,
   Folder,
-  StepForwardIcon as Progress,
+  Cross as Progress,
   Zap,
   TrendingUp,
 } from "lucide-react"
@@ -42,7 +42,7 @@ function EmployeeDashboard() {
             <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Meu Painel
             </h1>
-            <p className="text-muted-foreground">Bem-vindo ao InovaERP - Sua plataforma inteligente</p>
+            <p className="text-muted-foreground">Bem-vindo ao Talent Inova - Sua plataforma inteligente</p>
           </div>
           <Button
             variant="outline"
@@ -382,7 +382,7 @@ export default function DashboardPage() {
             <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Dashboard Executivo
             </h1>
-            <p className="text-muted-foreground">Visão inteligente do seu negócio com InovaERP</p>
+            <p className="text-muted-foreground">Visão inteligente do seu negócio com Talent Inova</p>
           </div>
           <div className="flex items-center gap-2">
             <Badge className="bg-gradient-to-r from-blue-500 to-blue-600 text-white">
@@ -408,7 +408,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* IA Assistant - Takes 2 columns */}
           <div className="lg:col-span-2">
             <IAAssistant />
@@ -423,8 +423,10 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnalyticsWidget />
           <AutomationWidget />
-          <IntegrationsWidget />
         </div>
+
+        {/* Integrations Widget */}
+        <IntegrationsWidget />
 
         {/* Recent Activities */}
         <RecentActivities />

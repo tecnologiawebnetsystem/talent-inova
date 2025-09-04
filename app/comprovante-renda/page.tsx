@@ -29,11 +29,11 @@ export default function ComprovanteRendaPage() {
   }
 
   const dadosEmpresa = {
-    razaoSocial: "InovaERP Tecnologia Ltda",
+    razaoSocial: "Talent Inova Tecnologia Ltda",
     cnpj: "12.345.678/0001-90",
     endereco: "Av. Paulista, 1000 - São Paulo, SP",
     telefone: "(11) 3333-4444",
-    email: "rh@inovaerp.com.br",
+    email: "rh@talentinova.com.br",
   }
 
   const tiposComprovante = [

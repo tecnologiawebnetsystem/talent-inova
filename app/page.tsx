@@ -33,11 +33,23 @@ import {
   Workflow,
   Activity,
 } from "lucide-react"
-import Link from "next/link"
 import { useState } from "react"
+import { useAuth } from "@/lib/auth-context"
+import { useRouter } from "next/navigation"
 
 export default function HomePage() {
   const [showPassword, setShowPassword] = useState(false)
+  const { login } = useAuth()
+  const router = useRouter()
+
+  const handleProfileTest = async (email: string, profileName: string) => {
+    try {
+      await login(email, "demo123")
+      router.push("/dashboard")
+    } catch (error) {
+      console.error(`Erro ao fazer login como ${profileName}:`, error)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -312,12 +324,13 @@ export default function HomePage() {
                 <p className="text-slate-600 mb-6">
                   Acesso completo ao sistema com controle total de usuários e configurações
                 </p>
-                <Link href="/login">
-                  <Button className="w-full bg-red-500 hover:bg-red-600 text-white font-medium h-12">
-                    Testar Admin
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handleProfileTest("admin@servicospro.com", "Administrador")}
+                  className="w-full bg-red-500 hover:bg-red-600 text-white font-medium h-12"
+                >
+                  Testar Admin
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </CardContent>
             </Card>
 
@@ -329,12 +342,13 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-800 mb-3">Gerente</h3>
                 <p className="text-slate-600 mb-6">Gestão operacional, aprovações e relatórios gerenciais avançados</p>
-                <Link href="/login">
-                  <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium h-12">
-                    Testar Gerente
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handleProfileTest("manager@servicospro.com", "Gerente")}
+                  className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium h-12"
+                >
+                  Testar Gerente
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </CardContent>
             </Card>
 
@@ -346,12 +360,13 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-800 mb-3">Funcionário</h3>
                 <p className="text-slate-600 mb-6">Ponto eletrônico, holerite, benefícios e desenvolvimento pessoal</p>
-                <Link href="/login">
-                  <Button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium h-12">
-                    Testar Funcionário
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handleProfileTest("employee@servicospro.com", "Funcionário")}
+                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium h-12"
+                >
+                  Testar Funcionário
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </CardContent>
             </Card>
 
@@ -363,12 +378,13 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-800 mb-3">Prestador PJ</h3>
                 <p className="text-slate-600 mb-6">ProdutivERP, controle de horas, faturamento e gestão de projetos</p>
-                <Link href="/login">
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium h-12">
-                    Testar Prestador
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handleProfileTest("prestador@servicospro.com", "Prestador")}
+                  className="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium h-12"
+                >
+                  Testar Prestador
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </CardContent>
             </Card>
 
@@ -382,12 +398,13 @@ export default function HomePage() {
                 <p className="text-slate-600 mb-6">
                   Gestão completa de pessoas, benefícios, recrutamento e desenvolvimento
                 </p>
-                <Link href="/login">
-                  <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white font-medium h-12">
-                    Testar RH
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handleProfileTest("rh@servicospro.com", "RH")}
+                  className="w-full bg-purple-500 hover:bg-purple-600 text-white font-medium h-12"
+                >
+                  Testar RH
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </CardContent>
             </Card>
 
@@ -399,12 +416,13 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-800 mb-3">Financeiro</h3>
                 <p className="text-slate-600 mb-6">Controle financeiro completo, pagamentos, orçamentos e compliance</p>
-                <Link href="/login">
-                  <Button className="w-full bg-teal-500 hover:bg-teal-600 text-white font-medium h-12">
-                    Testar Financeiro
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
+                <Button
+                  onClick={() => handleProfileTest("financeiro@servicospro.com", "Financeiro")}
+                  className="w-full bg-teal-500 hover:bg-teal-600 text-white font-medium h-12"
+                >
+                  Testar Financeiro
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </CardContent>
             </Card>
           </div>

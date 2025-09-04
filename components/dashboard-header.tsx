@@ -45,7 +45,7 @@ export function DashboardHeader() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
           <Input
-            placeholder="Buscar no InovaERP..."
+            placeholder="Buscar no Talent Inova..."
             className="pl-10 bg-white/50 border-blue-200 focus:border-blue-400 focus:ring-blue-400/20"
           />
         </div>
