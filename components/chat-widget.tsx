@@ -71,12 +71,7 @@ export function ChatWidget({ isOpen, onClose, isMinimized, onToggleMinimize }: C
     { icon: Bot, label: "IA Assistant", action: "ai" },
   ]
 
-  const aiSuggestions = [
-    "Como registrar ponto?",
-    "Política de férias",
-    "Solicitar reembolso",
-    "Configurar VPN",
-  ]
+  const aiSuggestions = ["Como registrar ponto?", "Política de férias", "Solicitar reembolso", "Configurar VPN"]
 
   const handleSendMessage = () => {
     if (!messageInput.trim()) return
@@ -130,12 +125,7 @@ export function ChatWidget({ isOpen, onClose, isMinimized, onToggleMinimize }: C
               >
                 {isMinimized ? <Maximize2 className="h-3 w-3" /> : <Minimize2 className="h-3 w-3" />}
               </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onClose}
-                className="h-6 w-6 p-0 hover:bg-white/20 text-white"
-              >
+              <Button variant="ghost" size="sm" onClick={onClose} className="h-6 w-6 p-0 hover:bg-white/20 text-white">
                 <X className="h-3 w-3" />
               </Button>
             </div>
@@ -258,4 +248,74 @@ export function ChatWidget({ isOpen, onClose, isMinimized, onToggleMinimize }: C
                         <Button
                           key={index}
                           variant="outline"
-                          size\
+                          size="sm"
+                          className="w-full text-xs h-8 justify-start bg-transparent"
+                          onClick={() => setMessageInput(suggestion)}
+                        >
+                          {suggestion}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                </ScrollArea>
+
+                {/* AI Input */}
+                <div className="p-3 border-t">
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      placeholder="Digite sua pergunta..."
+                      value={messageInput}
+                      onChange={(e) => setMessageInput(e.target.value)}
+                      onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
+                      className="flex-1 px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                    />
+                    <Button size="sm" onClick={handleSendMessage} disabled={!messageInput.trim()}>
+                      Enviar
+                    </Button>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="suporte" className="flex-1 flex flex-col mt-0">
+                <div className="p-3 border-b">
+                  <h4 className="text-sm font-medium">Central de Suporte</h4>
+                  <p className="text-xs text-muted-foreground">Precisa de ajuda? Estamos aqui!</p>
+                </div>
+
+                <ScrollArea className="flex-1 p-3">
+                  <div className="space-y-3">
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start h-auto p-3 bg-transparent"
+                      onClick={() => handleQuickAction("chamado")}
+                    >
+                      <div className="text-left">
+                        <div className="font-medium text-sm">Abrir Chamado</div>
+                        <div className="text-xs text-muted-foreground">Reportar problema ou solicitar suporte</div>
+                      </div>
+                    </Button>
+
+                    <Button variant="outline" className="w-full justify-start h-auto p-3 bg-transparent">
+                      <div className="text-left">
+                        <div className="font-medium text-sm">Base de Conhecimento</div>
+                        <div className="text-xs text-muted-foreground">Artigos e tutoriais</div>
+                      </div>
+                    </Button>
+
+                    <Button variant="outline" className="w-full justify-start h-auto p-3 bg-transparent">
+                      <div className="text-left">
+                        <div className="font-medium text-sm">Status do Sistema</div>
+                        <div className="text-xs text-muted-foreground">Verificar disponibilidade dos serviços</div>
+                      </div>
+                    </Button>
+                  </div>
+                </ScrollArea>
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        )}
+      </Card>
+    </div>
+  )
+}

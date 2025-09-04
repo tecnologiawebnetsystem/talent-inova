@@ -146,7 +146,6 @@ export default function OpenBankingPage() {
 
   const handleRefresh = async () => {
     setIsRefreshing(true)
-    // Simular sincronização
     setTimeout(() => {
       setIsRefreshing(false)
     }, 3000)
@@ -279,9 +278,7 @@ export default function OpenBankingPage() {
                     <div key={transacao.id} className="flex items-center justify-between p-3 border rounded-lg">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`p-2 rounded-lg ${
-                            transacao.tipo === "entrada" ? "bg-green-100" : "bg-red-100"
-                          }`}
+                          className={`p-2 rounded-lg ${transacao.tipo === "entrada" ? "bg-green-100" : "bg-red-100"}`}
                         >
                           {transacao.tipo === "entrada" ? (
                             <ArrowUpRight className="h-4 w-4 text-green-600" />
@@ -297,12 +294,9 @@ export default function OpenBankingPage() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p
-                          className={`font-bold ${
-                            transacao.tipo === "entrada" ? "text-green-600" : "text-red-600"
-                          }`}
-                        >
-                          {transacao.tipo === "entrada" ? "+" : "-"}{transacao.valor}
+                        <p className={`font-bold ${transacao.tipo === "entrada" ? "text-green-600" : "text-red-600"}`}>
+                          {transacao.tipo === "entrada" ? "+" : "-"}
+                          {transacao.valor}
                         </p>
                         <div className="flex items-center gap-2">
                           <p className="text-sm text-muted-foreground">{transacao.data}</p>
@@ -327,4 +321,122 @@ export default function OpenBankingPage() {
           <TabsContent value="bancos" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {bancos.map((banco) => (
-                <Card key={banco
+                <Card key={banco.id}>
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl">{banco.logo}</span>
+                        <div>
+                          <h3 className="font-bold">{banco.nome}</h3>
+                          <p className="text-sm text-muted-foreground">{banco.contas} contas conectadas</p>
+                        </div>
+                      </div>
+                      <Badge className={getStatusColor(banco.status)}>{banco.status}</Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-sm text-muted-foreground">Saldo Total</p>
+                          <p className="text-xl font-bold">{banco.saldo}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground">Última Sincronização</p>
+                          <p className="text-sm font-medium">{banco.ultimaSync}</p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-sm text-muted-foreground">Transações</p>
+                          <p className="text-lg font-bold">{banco.transacoes}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground">PIX</p>
+                          <p className="text-lg font-bold">{banco.pix}</p>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" className="flex-1 bg-transparent">
+                          Configurar
+                        </Button>
+                        <Button size="sm" className="flex-1">
+                          Sincronizar
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="transacoes" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Todas as Transações</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {transacoesRecentes.map((transacao) => (
+                    <div key={transacao.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`p-3 rounded-lg ${transacao.tipo === "entrada" ? "bg-green-100" : "bg-red-100"}`}
+                        >
+                          {transacao.tipo === "entrada" ? (
+                            <ArrowUpRight className="h-5 w-5 text-green-600" />
+                          ) : (
+                            <ArrowDownLeft className="h-5 w-5 text-red-600" />
+                          )}
+                        </div>
+                        <div>
+                          <h4 className="font-medium text-lg">{transacao.descricao}</h4>
+                          <p className="text-muted-foreground">
+                            {transacao.banco} • {transacao.categoria} • {transacao.data}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p
+                          className={`text-xl font-bold ${
+                            transacao.tipo === "entrada" ? "text-green-600" : "text-red-600"
+                          }`}
+                        >
+                          {transacao.tipo === "entrada" ? "+" : "-"}
+                          {transacao.valor}
+                        </p>
+                        <Badge
+                          className={
+                            transacao.status === "conciliado"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-yellow-100 text-yellow-800"
+                          }
+                        >
+                          {transacao.status}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="conciliacao" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Conciliação Bancária</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center py-8">
+                  <p className="text-muted-foreground">Funcionalidade de conciliação em desenvolvimento</p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </DashboardLayout>
+  )
+}
