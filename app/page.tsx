@@ -19,8 +19,6 @@ import {
   Brain,
   Clock,
   Zap,
-  Phone,
-  MapPin,
   Linkedin,
   Twitter,
   Facebook,
@@ -43,35 +41,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <header className="w-full bg-gradient-to-r from-slate-700 to-slate-800 px-8 py-6">
-        <div className="container mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg">TI</span>
-            </div>
-            <span className="font-bold text-white text-2xl">Talent Inova</span>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#funcionalidades" className="text-slate-300 hover:text-white font-medium transition-colors">
-              Funcionalidades
-            </a>
-            <a href="#perfis" className="text-slate-300 hover:text-white font-medium transition-colors">
-              Perfis
-            </a>
-            <a href="#diferenciais" className="text-slate-300 hover:text-white font-medium transition-colors">
-              Diferenciais
-            </a>
-            <a href="#contato" className="text-slate-300 hover:text-white font-medium transition-colors">
-              Contato
-            </a>
-            <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 border-0">
-              Demo Grátis
-            </Button>
-          </nav>
-        </div>
-      </header>
-
-      <div className="flex min-h-[80vh]">
+      <div className="flex min-h-screen">
         <div className="flex-1 bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 flex items-center justify-center p-12">
           <div className="max-w-2xl text-center">
             <div className="w-32 h-32 bg-gradient-to-r from-slate-600 to-slate-700 rounded-3xl flex items-center justify-center mx-auto mb-12 shadow-2xl">
@@ -538,9 +508,9 @@ export default function HomePage() {
       {/* Footer */}
       <footer id="contato" className="bg-slate-900 text-slate-300 py-16 px-8">
         <div className="container mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+          <div className="grid md:grid-cols-1 lg:grid-cols-1 gap-12 mb-12">
             {/* Company Info */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-1">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
                   <span className="text-white font-bold text-lg">TI</span>
@@ -577,166 +547,6 @@ export default function HomePage() {
                   <Instagram className="h-5 w-5" />
                 </a>
               </div>
-            </div>
-
-            {/* Funcionalidades */}
-            <div>
-              <h3 className="font-bold text-white text-lg mb-6">Funcionalidades</h3>
-              <ul className="space-y-3">
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    ProdutivERP
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Assistente IA
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Gestão de RH
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Controle Financeiro
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Ponto Eletrônico
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Gestão de Projetos
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Perfis */}
-            <div>
-              <h3 className="font-bold text-white text-lg mb-6">Perfis</h3>
-              <ul className="space-y-3">
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Administrador
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Gerente
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Funcionário
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Prestador PJ
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    RH
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Financeiro
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Suporte */}
-            <div>
-              <h3 className="font-bold text-white text-lg mb-6">Suporte</h3>
-              <ul className="space-y-3">
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Central de Ajuda
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Documentação
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Tutoriais
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    API
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Status do Sistema
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="text-slate-400 hover:text-emerald-400 transition-colors">
-                    Contato
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Contact Info */}
-          <div className="border-t border-slate-800 pt-12 mb-8">
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center">
-                  <Phone className="h-6 w-6 text-blue-400" />
-                </div>
-                <div>
-                  <div className="font-medium text-white">Telefone</div>
-                  <div className="text-slate-400">+55 (11) 9999-9999</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center">
-                  <Mail className="h-6 w-6 text-blue-400" />
-                </div>
-                <div>
-                  <div className="font-medium text-white">E-mail</div>
-                  <div className="text-slate-400">contato@talentinova.com</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center">
-                  <MapPin className="h-6 w-6 text-blue-400" />
-                </div>
-                <div>
-                  <div className="font-medium text-white">Endereço</div>
-                  <div className="text-slate-400">São Paulo, SP - Brasil</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom */}
-          <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-slate-400 mb-4 md:mb-0">© 2025 Talent Inova. Todos os direitos reservados.</p>
-            <div className="flex gap-6">
-              <a href="#" className="text-slate-400 hover:text-blue-400 transition-colors">
-                Política de Privacidade
-              </a>
-              <a href="#" className="text-slate-400 hover:text-blue-400 transition-colors">
-                Termos de Uso
-              </a>
-              <a href="#" className="text-slate-400 hover:text-blue-400 transition-colors">
-                LGPD
-              </a>
             </div>
           </div>
         </div>

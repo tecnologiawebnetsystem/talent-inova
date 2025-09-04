@@ -1,36 +1,23 @@
 import { LoginForm } from "@/components/login-form"
-import { CompanyInfo } from "@/components/company-info"
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header with Logo */}
-      <header className="w-full py-6 px-8 border-b border-border">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-xl">ERP</span>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        {/* Logo centralizado */}
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <span className="text-white font-bold text-2xl">TI</span>
           </div>
-          <div>
-            <h1 className="text-2xl font-bold text-foreground">Talent Inova</h1>
-            <p className="text-sm text-muted-foreground">Sistema Inteligente</p>
-          </div>
+          <h1 className="text-3xl font-bold text-white mb-2">Talent Inova</h1>
+          <p className="text-blue-200">Sistema Inteligente de Gestão</p>
         </div>
-      </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex">
-        <div className="flex-1 flex">
-          {/* Company Info Section */}
-          <div className="flex-1 p-8 flex flex-col justify-center">
-            <CompanyInfo />
-          </div>
-
-          {/* Login Form Section */}
-          <div className="w-96 p-8 flex flex-col justify-center bg-card border-l border-border">
-            <LoginForm />
-          </div>
+        {/* Login Form */}
+        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/20">
+          <LoginForm />
         </div>
-      </main>
+      </div>
     </div>
   )
 }
