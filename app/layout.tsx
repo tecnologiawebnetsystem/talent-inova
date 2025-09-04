@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, Poppins } from "next/font/google"
 import { AuthProvider } from "@/lib/auth-context"
 import "./globals.css"
@@ -22,8 +22,6 @@ export const metadata: Metadata = {
   description: "Plataforma ERP inovadora com IA, analytics avançado e experiência digital revolucionária",
   generator: "v0.app",
   manifest: "/manifest.json",
-  themeColor: "#2563eb",
-  viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -32,6 +30,14 @@ export const metadata: Metadata = {
   icons: {
     apple: "/icon-192x192.png",
   },
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: "#2563eb",
 }
 
 export default function RootLayout({

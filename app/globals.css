@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+/* Removendo importação tw-animate-css que não existe e impede carregamento do CSS */
 
 @custom-variant dark (&:is(.dark *));
 
