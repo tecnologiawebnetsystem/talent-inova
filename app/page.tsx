@@ -4,17 +4,10 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import {
-  Shield,
-  UserCheck,
-  User,
-  Briefcase,
-  HeartHandshake,
-  DollarSign,
   Eye,
   EyeOff,
   Mail,
   Lock,
-  ArrowRight,
   Users,
   Brain,
   Clock,
@@ -32,10 +25,12 @@ import {
   Smartphone,
   Workflow,
   Activity,
+  BookOpen,
 } from "lucide-react"
 import { useState } from "react"
 import { useAuth } from "@/lib/auth-context"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 
 export default function HomePage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -52,11 +47,11 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-50">
       <div className="flex min-h-screen">
-        <div className="flex-1 bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 flex items-center justify-center p-12">
+        <div className="flex-1 bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 flex items-center justify-center p-12">
           <div className="max-w-2xl text-center">
-            <div className="w-32 h-32 bg-gradient-to-r from-slate-600 to-slate-700 rounded-3xl flex items-center justify-center mx-auto mb-12 shadow-2xl">
+            <div className="w-32 h-32 bg-gradient-to-r from-slate-500 to-slate-600 rounded-3xl flex items-center justify-center mx-auto mb-12 shadow-xl">
               <span className="text-white font-bold text-5xl">TI</span>
             </div>
 
@@ -64,10 +59,10 @@ export default function HomePage() {
 
             <h2 className="text-6xl font-bold text-white mb-4 leading-tight">Revolucione</h2>
             <h2 className="text-6xl font-bold mb-8 leading-tight">
-              <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">sua</span>{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Gestão</span>
+              <span className="bg-gradient-to-r from-orange-300 to-yellow-400 bg-clip-text text-transparent">sua</span>{" "}
+              <span className="bg-gradient-to-r from-blue-300 to-purple-400 bg-clip-text text-transparent">Gestão</span>
             </h2>
-            <h2 className="text-6xl font-bold text-blue-300 mb-12 leading-tight">Empresarial</h2>
+            <h2 className="text-6xl font-bold text-blue-200 mb-12 leading-tight">Empresarial</h2>
 
             <p className="text-xl text-slate-300 leading-relaxed max-w-3xl">
               Sistema ERP completo com IA integrada, controle de produtividade e gestão inteligente de pessoas.
@@ -75,38 +70,38 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="w-[500px] bg-gradient-to-br from-slate-100 to-white flex items-center justify-center p-12">
+        <div className="w-[500px] bg-gradient-to-br from-gray-50 to-white flex flex-col justify-center p-12">
           <div className="w-full max-w-md">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-slate-800 mb-2">Acesse sua conta</h2>
-              <p className="text-slate-600">Entre e transforme sua gestão empresarial</p>
+              <h2 className="text-3xl font-bold text-slate-700 mb-2">Acesse sua conta</h2>
+              <p className="text-slate-500">Entre e transforme sua gestão empresarial</p>
             </div>
 
-            <div className="bg-white rounded-3xl p-8 shadow-xl border border-slate-200">
-              <h3 className="text-2xl font-bold text-slate-800 mb-2 text-center">Entrar no Talent Inova</h3>
-              <p className="text-slate-600 text-center mb-8">Acesse sua conta para gerenciar seus processos</p>
+            <div className="bg-white rounded-3xl p-8 shadow-lg border border-slate-100">
+              <h3 className="text-2xl font-bold text-slate-700 mb-2 text-center">Entrar no Talent Inova</h3>
+              <p className="text-slate-500 text-center mb-8">Acesse sua conta para gerenciar seus processos</p>
 
               <form className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">E-mail</label>
+                  <label className="block text-sm font-medium text-slate-600 mb-2">E-mail</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
                     <Input
                       type="email"
                       placeholder="seu@email.com"
-                      className="pl-10 h-12 border-slate-300 focus:border-blue-500 bg-white"
+                      className="pl-10 h-12 border-slate-200 focus:border-blue-400 bg-white"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Senha</label>
+                  <label className="block text-sm font-medium text-slate-600 mb-2">Senha</label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
                     <Input
                       type={showPassword ? "text" : "password"}
                       placeholder="Digite sua senha"
-                      className="pl-10 pr-10 h-12 border-slate-300 focus:border-blue-500 bg-white"
+                      className="pl-10 pr-10 h-12 border-slate-200 focus:border-blue-400 bg-white"
                     />
                     <button
                       type="button"
@@ -120,38 +115,93 @@ export default function HomePage() {
 
                 <div className="flex items-center gap-2">
                   <input type="checkbox" id="remember" className="rounded border-slate-300" />
-                  <label htmlFor="remember" className="text-sm text-slate-600">
+                  <label htmlFor="remember" className="text-sm text-slate-500">
                     Lembrar-me
                   </label>
                 </div>
 
-                <Button className="w-full h-12 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-medium text-lg border-0">
+                <Button className="w-full h-12 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white font-medium text-lg border-0">
                   Entrar
                 </Button>
               </form>
 
               <div className="text-center mt-6">
-                <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                <a href="#" className="text-blue-500 hover:text-blue-600 font-medium">
                   Esqueceu sua senha?
                 </a>
               </div>
 
               <div className="text-center mt-4">
-                <span className="text-slate-600">Não tem uma conta? </span>
-                <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                <span className="text-slate-500">Não tem uma conta? </span>
+                <a href="#" className="text-blue-500 hover:text-blue-600 font-medium">
                   Entre em contato
                 </a>
+              </div>
+
+              <div className="text-center mt-6 pt-6 border-t border-slate-100">
+                <Link
+                  href="/wiki"
+                  className="inline-flex items-center space-x-2 text-slate-600 hover:text-blue-600 font-medium transition-colors"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  <span>📚 Documentação Completa</span>
+                </Link>
+                <p className="text-xs text-slate-400 mt-1">Aprenda tudo sobre o Talent Inova</p>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <div className="bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+                <h3 className="text-lg font-bold text-slate-700 mb-4 text-center">Teste Rápido</h3>
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    onClick={() => handleProfileTest("admin@servicospro.com", "Administrador")}
+                    className="bg-red-100 hover:bg-red-200 text-red-700 border-0 text-sm h-10"
+                  >
+                    Admin
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("manager@servicospro.com", "Gerente")}
+                    className="bg-blue-100 hover:bg-blue-200 text-blue-700 border-0 text-sm h-10"
+                  >
+                    Gerente
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("employee@servicospro.com", "Funcionário")}
+                    className="bg-emerald-100 hover:bg-emerald-200 text-emerald-700 border-0 text-sm h-10"
+                  >
+                    Funcionário
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("prestador@servicospro.com", "Prestador")}
+                    className="bg-orange-100 hover:bg-orange-200 text-orange-700 border-0 text-sm h-10"
+                  >
+                    Prestador
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("rh@servicospro.com", "RH")}
+                    className="bg-purple-100 hover:bg-purple-200 text-purple-700 border-0 text-sm h-10"
+                  >
+                    RH
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("financeiro@servicospro.com", "Financeiro")}
+                    className="bg-teal-100 hover:bg-teal-200 text-teal-700 border-0 text-sm h-10"
+                  >
+                    Financeiro
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <section className="py-16 px-8 bg-white">
+      <section className="py-12 px-8 bg-white">
         <div className="container mx-auto">
-          <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Serviços Disponíveis</h2>
+          <h2 className="text-3xl font-bold text-slate-700 mb-8 text-center">Serviços Disponíveis</h2>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Card className="border-emerald-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -195,18 +245,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* All Features Section */}
-      <section id="funcionalidades" className="py-20 px-8 bg-gradient-to-br from-blue-50 via-purple-50 to-cyan-50">
+      <section id="funcionalidades" className="py-12 px-8 bg-gradient-to-br from-blue-25 via-purple-25 to-cyan-25">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-slate-800 mb-6">Funcionalidades Completas</h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-700 mb-4">Funcionalidades Completas</h2>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto">
               Descubra todas as funcionalidades que fazem do Talent Inova a escolha ideal para sua empresa
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            {/* ProdutivERP */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             <Card className="border-emerald-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -219,7 +267,6 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Assistente IA */}
             <Card className="border-blue-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -232,7 +279,6 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Gestão de RH */}
             <Card className="border-purple-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -245,7 +291,6 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Controle Financeiro */}
             <Card className="border-teal-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -256,7 +301,6 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Ponto Eletrônico */}
             <Card className="border-green-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -267,7 +311,6 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Gestão de Projetos */}
             <Card className="border-indigo-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -278,7 +321,6 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Sistema de Chamados */}
             <Card className="border-orange-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
                 <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -289,10 +331,9 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            {/* Mobile & Digital */}
             <Card className="border-pink-200 hover:shadow-xl transition-all duration-300 group">
               <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <Smartphone className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-800 mb-2">Mobile & Digital</h3>
@@ -303,148 +344,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Demo Profiles Section */}
-      <section id="perfis" className="py-20 px-8 bg-gradient-to-br from-slate-50 to-blue-50">
+      <section id="diferenciais" className="py-16 px-8 bg-white">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-slate-800 mb-4">Teste Todos os Perfis</h2>
-            <p className="text-xl text-slate-600">
-              Cada perfil tem funcionalidades e cores específicas. Experimente agora!
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Admin Profile */}
-            <Card className="border-red-200 hover:shadow-2xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-red-50 to-red-100 group">
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-r from-red-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <Shield className="h-10 w-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">Administrador</h3>
-                <p className="text-slate-600 mb-6">
-                  Acesso completo ao sistema com controle total de usuários e configurações
-                </p>
-                <Button
-                  onClick={() => handleProfileTest("admin@servicospro.com", "Administrador")}
-                  className="w-full bg-red-500 hover:bg-red-600 text-white font-medium h-12"
-                >
-                  Testar Admin
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Manager Profile */}
-            <Card className="border-blue-200 hover:shadow-2xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-blue-50 to-blue-100 group">
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <UserCheck className="h-10 w-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">Gerente</h3>
-                <p className="text-slate-600 mb-6">Gestão operacional, aprovações e relatórios gerenciais avançados</p>
-                <Button
-                  onClick={() => handleProfileTest("manager@servicospro.com", "Gerente")}
-                  className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium h-12"
-                >
-                  Testar Gerente
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Employee Profile */}
-            <Card className="border-emerald-200 hover:shadow-2xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-emerald-50 to-emerald-100 group">
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <User className="h-10 w-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">Funcionário</h3>
-                <p className="text-slate-600 mb-6">Ponto eletrônico, holerite, benefícios e desenvolvimento pessoal</p>
-                <Button
-                  onClick={() => handleProfileTest("employee@servicospro.com", "Funcionário")}
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium h-12"
-                >
-                  Testar Funcionário
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Contractor Profile */}
-            <Card className="border-orange-200 hover:shadow-2xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-orange-50 to-orange-100 group">
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-r from-orange-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <Briefcase className="h-10 w-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">Prestador PJ</h3>
-                <p className="text-slate-600 mb-6">ProdutivERP, controle de horas, faturamento e gestão de projetos</p>
-                <Button
-                  onClick={() => handleProfileTest("prestador@servicospro.com", "Prestador")}
-                  className="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium h-12"
-                >
-                  Testar Prestador
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* HR Profile */}
-            <Card className="border-purple-200 hover:shadow-2xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-purple-50 to-purple-100 group">
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <HeartHandshake className="h-10 w-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">RH</h3>
-                <p className="text-slate-600 mb-6">
-                  Gestão completa de pessoas, benefícios, recrutamento e desenvolvimento
-                </p>
-                <Button
-                  onClick={() => handleProfileTest("rh@servicospro.com", "RH")}
-                  className="w-full bg-purple-500 hover:bg-purple-600 text-white font-medium h-12"
-                >
-                  Testar RH
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Financial Profile */}
-            <Card className="border-teal-200 hover:shadow-2xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-teal-50 to-teal-100 group">
-              <CardContent className="p-8 text-center">
-                <div className="w-20 h-20 bg-gradient-to-r from-teal-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <DollarSign className="h-10 w-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-3">Financeiro</h3>
-                <p className="text-slate-600 mb-6">Controle financeiro completo, pagamentos, orçamentos e compliance</p>
-                <Button
-                  onClick={() => handleProfileTest("financeiro@servicospro.com", "Financeiro")}
-                  className="w-full bg-teal-500 hover:bg-teal-600 text-white font-medium h-12"
-                >
-                  Testar Financeiro
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Talent Inova */}
-      <section id="diferenciais" className="py-20 px-8 bg-white">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-slate-800 mb-6">Por que escolher o Talent Inova?</h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-slate-700 mb-4">Por que escolher o Talent Inova?</h2>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto">
               Descubra os diferenciais que fazem do Talent Inova a melhor escolha para sua empresa
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
             <div className="text-center">
               <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
                 <Zap className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">Tecnologia de Ponta</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-4">Tecnologia de Ponta</h3>
               <p className="text-slate-600">
                 IA integrada, automação inteligente e análises avançadas que revolucionam sua gestão
               </p>
@@ -454,7 +368,7 @@ export default function HomePage() {
               <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
                 <ShieldIcon className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">Segurança Total</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-4">Segurança Total</h3>
               <p className="text-slate-600">
                 Proteção de dados avançada, compliance e backup automático para total tranquilidade
               </p>
@@ -464,7 +378,7 @@ export default function HomePage() {
               <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
                 <Award className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">Qualidade Premium</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-4">Qualidade Premium</h3>
               <p className="text-slate-600">
                 Interface elegante, experiência superior e funcionalidades que superam expectativas
               </p>
@@ -474,7 +388,7 @@ export default function HomePage() {
               <div className="w-20 h-20 bg-gradient-to-r from-orange-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
                 <TrendingUp className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">ROI Comprovado</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-4">ROI Comprovado</h3>
               <p className="text-slate-600">
                 Aumento de produtividade de até 40% e redução de custos operacionais significativa
               </p>
@@ -484,7 +398,7 @@ export default function HomePage() {
               <div className="w-20 h-20 bg-gradient-to-r from-teal-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
                 <Workflow className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">Integração Total</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-4">Integração Total</h3>
               <p className="text-slate-600">
                 Todos os processos integrados em uma única plataforma, eliminando retrabalho
               </p>
@@ -494,40 +408,16 @@ export default function HomePage() {
               <div className="w-20 h-20 bg-gradient-to-r from-pink-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
                 <Headphones className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">Suporte 24/7</h3>
+              <h3 className="text-2xl font-bold text-slate-700 mb-4">Suporte 24/7</h3>
               <p className="text-slate-600">Equipe especializada disponível sempre que precisar, com SLA garantido</p>
-            </div>
-          </div>
-
-          {/* Stats Section */}
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-white">
-            <div className="grid md:grid-cols-4 gap-8 text-center">
-              <div>
-                <div className="text-4xl font-bold mb-2">500+</div>
-                <div className="text-blue-100">Empresas Atendidas</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold mb-2">50k+</div>
-                <div className="text-blue-100">Usuários Ativos</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold mb-2">99.9%</div>
-                <div className="text-blue-100">Uptime Garantido</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold mb-2">40%</div>
-                <div className="text-blue-100">Aumento de Produtividade</div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer id="contato" className="bg-slate-900 text-slate-300 py-16 px-8">
+      <footer id="contato" className="bg-slate-800 text-slate-300 py-12 px-8">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-1 lg:grid-cols-1 gap-12 mb-12">
-            {/* Company Info */}
             <div className="lg:col-span-1">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
