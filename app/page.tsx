@@ -12,10 +12,6 @@ import {
   Brain,
   Clock,
   Zap,
-  Linkedin,
-  Twitter,
-  Facebook,
-  Instagram,
   TrendingUp,
   ShieldIcon,
   Award,
@@ -954,50 +950,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer id="contato" className="bg-gradient-to-r from-orange-100 via-orange-50 to-white text-gray-600 py-12 px-8">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-1 lg:grid-cols-1 gap-12 mb-12">
-            <div className="lg:col-span-1">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-orange-500 rounded-2xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">TI</span>
-                </div>
-                <span className="font-bold text-gray-700 text-2xl">Talent Inova</span>
-              </div>
-              <p className="text-gray-500 mb-6 leading-relaxed">
-                Revolucionando a gestão empresarial com tecnologia de ponta, IA integrada e soluções completas para sua
-                empresa crescer.
-              </p>
-              <div className="flex gap-4">
-                <a
-                  href="#"
-                  className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center hover:bg-orange-200 transition-colors"
-                >
-                  <Linkedin className="h-5 w-5 text-orange-600" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center hover:bg-orange-200 transition-colors"
-                >
-                  <Twitter className="h-5 w-5 text-orange-600" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center hover:bg-orange-200 transition-colors"
-                >
-                  <Facebook className="h-5 w-5 text-orange-600" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center hover:bg-orange-200 transition-colors"
-                >
-                  <Instagram className="h-5 w-5 text-orange-600" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      {/* Seção de contato removida */}
     </div>
   )
 }
