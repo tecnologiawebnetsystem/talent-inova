@@ -51,111 +51,538 @@ export default function HomePage() {
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-25">
       {showWiki && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="bg-white rounded-2xl max-w-6xl max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="sticky top-0 bg-white border-b border-orange-100 p-6 flex justify-between items-center">
-              <h2 className="text-2xl font-bold text-gray-700">📚 Documentação Talent Inova</h2>
+              <h2 className="text-2xl font-bold text-gray-700">📚 Manual Completo - Talent Inova ERP</h2>
               <button onClick={() => setShowWiki(false)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <X className="h-6 w-6 text-gray-500" />
               </button>
             </div>
-            <div className="p-6 space-y-8">
+            <div className="p-8 space-y-12">
               <section>
-                <h3 className="text-xl font-bold text-gray-700 mb-4">🎯 Visão Geral</h3>
-                <p className="text-gray-600 mb-4">
-                  O Talent Inova é um sistema ERP completo que revoluciona a gestão empresarial através de tecnologia
-                  avançada, inteligência artificial e automação inteligente.
-                </p>
-                <div className="bg-orange-50 p-4 rounded-lg">
-                  <h4 className="font-semibold text-gray-700 mb-2">Principais Benefícios:</h4>
-                  <ul className="list-disc list-inside text-gray-600 space-y-1">
-                    <li>Aumento de produtividade de até 40%</li>
-                    <li>Redução de custos operacionais</li>
-                    <li>Automação de processos repetitivos</li>
-                    <li>Insights inteligentes com IA</li>
-                  </ul>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xl font-bold text-gray-700 mb-4">👥 Perfis de Usuário</h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="border border-red-200 p-4 rounded-lg">
-                    <h4 className="font-semibold text-red-600 mb-2">🔴 Administrador</h4>
-                    <p className="text-sm text-gray-600">
-                      Acesso total ao sistema, configurações e relatórios executivos.
-                    </p>
-                  </div>
-                  <div className="border border-blue-200 p-4 rounded-lg">
-                    <h4 className="font-semibold text-blue-600 mb-2">🔵 Gerente</h4>
-                    <p className="text-sm text-gray-600">Gestão de equipes, aprovações e análises departamentais.</p>
-                  </div>
-                  <div className="border border-emerald-200 p-4 rounded-lg">
-                    <h4 className="font-semibold text-emerald-600 mb-2">🟢 Funcionário</h4>
-                    <p className="text-sm text-gray-600">Acesso às funcionalidades do dia a dia e produtividade.</p>
-                  </div>
-                  <div className="border border-orange-200 p-4 rounded-lg">
-                    <h4 className="font-semibold text-orange-600 mb-2">🟠 Prestador</h4>
-                    <p className="text-sm text-gray-600">Controle de horas, projetos e pagamentos.</p>
-                  </div>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xl font-bold text-gray-700 mb-4">⚙️ Funcionalidades Principais</h3>
-                <div className="space-y-4">
-                  <div className="border-l-4 border-emerald-500 pl-4">
-                    <h4 className="font-semibold text-gray-700">ProdutivERP</h4>
-                    <p className="text-sm text-gray-600">
-                      Sistema de monitoramento de produtividade com captura de tela automática, análise de tempo e
-                      relatórios detalhados.
-                    </p>
-                  </div>
-                  <div className="border-l-4 border-blue-500 pl-4">
-                    <h4 className="font-semibold text-gray-700">Assistente IA</h4>
-                    <p className="text-sm text-gray-600">
-                      Inteligência artificial integrada que automatiza processos, gera insights e otimiza operações.
-                    </p>
-                  </div>
-                  <div className="border-l-4 border-purple-500 pl-4">
-                    <h4 className="font-semibold text-gray-700">Gestão de RH</h4>
-                    <p className="text-sm text-gray-600">
-                      Módulo completo para recrutamento, treinamentos, benefícios e desenvolvimento de pessoas.
-                    </p>
-                  </div>
-                  <div className="border-l-4 border-teal-500 pl-4">
-                    <h4 className="font-semibold text-gray-700">Controle Financeiro</h4>
-                    <p className="text-sm text-gray-600">
-                      Gestão financeira completa com fluxo de caixa, orçamentos e compliance fiscal.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xl font-bold text-gray-700 mb-4">🚀 Como Começar</h3>
-                <div className="bg-blue-50 p-4 rounded-lg">
-                  <ol className="list-decimal list-inside text-gray-600 space-y-2">
-                    <li>Use os botões de "Teste Rápido" para explorar diferentes perfis</li>
-                    <li>Navegue pelas funcionalidades do dashboard</li>
-                    <li>Configure sua empresa nas configurações do sistema</li>
-                    <li>Convide sua equipe e defina permissões</li>
-                    <li>Comece a usar as funcionalidades principais</li>
-                  </ol>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xl font-bold text-gray-700 mb-4">📞 Suporte</h3>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="text-gray-600 mb-2">
-                    <strong>Email:</strong> contato@talentinova.com
+                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
+                  🎯 Visão Geral do Sistema
+                </h3>
+                <div className="bg-gradient-to-r from-orange-50 to-orange-25 p-6 rounded-xl mb-6">
+                  <p className="text-gray-700 text-lg leading-relaxed mb-4">
+                    O Talent Inova é um sistema ERP empresarial completo que integra gestão de pessoas, produtividade,
+                    inteligência artificial e automação de processos em uma única plataforma robusta e escalável.
                   </p>
-                  <p className="text-gray-600 mb-2">
-                    <strong>Telefone:</strong> +55 (11) 9999-9999
-                  </p>
-                  <p className="text-gray-600">
-                    <strong>Horário:</strong> Segunda a Sexta, 8h às 18h
-                  </p>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-bold text-gray-700 mb-3">🚀 Benefícios Quantificáveis:</h4>
+                      <ul className="space-y-2 text-gray-600">
+                        <li>• Aumento de produtividade: 35-45%</li>
+                        <li>• Redução de custos operacionais: 25-30%</li>
+                        <li>• Economia de tempo em processos: 60%</li>
+                        <li>• ROI médio em 6-8 meses</li>
+                        <li>• Redução de erros humanos: 80%</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-700 mb-3">🎯 Público-Alvo:</h4>
+                      <ul className="space-y-2 text-gray-600">
+                        <li>• Empresas de 10 a 5000+ funcionários</li>
+                        <li>• Prestadores de serviços</li>
+                        <li>• Consultorias e agências</li>
+                        <li>• Empresas de tecnologia</li>
+                        <li>• Organizações que valorizam produtividade</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
+                  👥 Perfis e Hierarquia de Usuários
+                </h3>
+
+                <div className="space-y-6">
+                  <div className="border-l-4 border-red-500 bg-red-50 p-6 rounded-r-xl">
+                    <h4 className="text-xl font-bold text-red-700 mb-4">🔴 ADMINISTRADOR - Controle Total</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Permissões Exclusivas:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Configuração completa do sistema</li>
+                          <li>• Gestão de usuários e permissões</li>
+                          <li>• Backup e restauração de dados</li>
+                          <li>• Configurações de segurança avançadas</li>
+                          <li>• Relatórios executivos globais</li>
+                          <li>• Integração com sistemas externos</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Único perfil com acesso total irrestrito</li>
+                          <li>• Pode criar/editar/excluir qualquer usuário</li>
+                          <li>• Acesso a logs de auditoria completos</li>
+                          <li>• Configuração de políticas empresariais</li>
+                          <li>• Aprovação de configurações críticas</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-blue-500 bg-blue-50 p-6 rounded-r-xl">
+                    <h4 className="text-xl font-bold text-blue-700 mb-4">🔵 GERENTE - Gestão Departamental</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Permissões Departamentais:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Gestão da equipe direta</li>
+                          <li>• Aprovação de solicitações (férias, horas)</li>
+                          <li>• Relatórios de produtividade da equipe</li>
+                          <li>• Configuração de metas departamentais</li>
+                          <li>• Avaliação de desempenho</li>
+                          <li>• Gestão de projetos da área</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Acesso limitado à sua equipe/departamento</li>
+                          <li>• Não pode alterar configurações globais</li>
+                          <li>• Workflow de aprovações obrigatório</li>
+                          <li>• Relatórios limitados ao escopo gerencial</li>
+                          <li>• Pode delegar tarefas e definir prioridades</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-emerald-500 bg-emerald-50 p-6 rounded-r-xl">
+                    <h4 className="text-xl font-bold text-emerald-700 mb-4">🟢 FUNCIONÁRIO - Operacional</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Funcionalidades Principais:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Registro de ponto eletrônico</li>
+                          <li>• Controle de produtividade pessoal</li>
+                          <li>• Solicitações (férias, atestados)</li>
+                          <li>• Acesso ao chat IA personalizado</li>
+                          <li>• Visualização de tarefas e projetos</li>
+                          <li>• Relatórios pessoais de desempenho</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Acesso apenas aos próprios dados</li>
+                          <li>• Não pode aprovar solicitações</li>
+                          <li>• Monitoramento de produtividade ativo</li>
+                          <li>• Workflow de aprovações para solicitações</li>
+                          <li>• Acesso limitado a relatórios gerenciais</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-orange-500 bg-orange-50 p-6 rounded-r-xl">
+                    <h4 className="text-xl font-bold text-orange-700 mb-4">
+                      🟠 PRESTADOR DE SERVIÇOS - Controle de Projetos
+                    </h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Funcionalidades Específicas:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Controle de horas por projeto</li>
+                          <li>• Gestão de contratos e pagamentos</li>
+                          <li>• Relatórios de faturamento</li>
+                          <li>• Aprovação de horas trabalhadas</li>
+                          <li>• Gestão de múltiplos clientes</li>
+                          <li>• Controle de entregas e milestones</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Horas devem ser aprovadas pelo gestor</li>
+                          <li>• Faturamento baseado em horas aprovadas</li>
+                          <li>• Controle de SLA por projeto</li>
+                          <li>• Relatórios mensais obrigatórios</li>
+                          <li>• Integração com sistema de pagamentos</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-purple-500 bg-purple-50 p-6 rounded-r-xl">
+                    <h4 className="text-xl font-bold text-purple-700 mb-4">🟣 RECURSOS HUMANOS - Gestão de Pessoas</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Módulos Específicos:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Recrutamento e seleção</li>
+                          <li>• Onboarding de funcionários</li>
+                          <li>• Gestão de benefícios</li>
+                          <li>• Treinamentos e desenvolvimento</li>
+                          <li>• Avaliações de desempenho</li>
+                          <li>• Controle de documentos pessoais</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Acesso a dados pessoais de todos funcionários</li>
+                          <li>• Workflow de aprovações para benefícios</li>
+                          <li>• Compliance com LGPD obrigatório</li>
+                          <li>• Relatórios de turnover e satisfação</li>
+                          <li>• Integração com folha de pagamento</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-l-4 border-teal-500 bg-teal-50 p-6 rounded-r-xl">
+                    <h4 className="text-xl font-bold text-teal-700 mb-4">
+                      🔷 FINANCEIRO - Controle Fiscal e Financeiro
+                    </h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Módulos Financeiros:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Contas a pagar e receber</li>
+                          <li>• Fluxo de caixa e projeções</li>
+                          <li>• Controle de orçamentos</li>
+                          <li>• Conciliação bancária</li>
+                          <li>• Relatórios fiscais e contábeis</li>
+                          <li>• Gestão de impostos e tributos</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Aprovação obrigatória para pagamentos</li>
+                          <li>• Segregação de funções (4 olhos)</li>
+                          <li>• Auditoria completa de transações</li>
+                          <li>• Compliance fiscal automatizado</li>
+                          <li>• Relatórios gerenciais em tempo real</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
+                  ⚙️ Regras de Negócio Detalhadas
+                </h3>
+
+                <div className="space-y-8">
+                  <div className="bg-gradient-to-r from-emerald-50 to-emerald-25 p-6 rounded-xl">
+                    <h4 className="text-xl font-bold text-emerald-700 mb-4">
+                      📊 ProdutivERP - Sistema de Produtividade
+                    </h4>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Funcionamento:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>Captura automática:</strong> Screenshots a cada 10 minutos durante horário de
+                            trabalho
+                          </li>
+                          <li>
+                            • <strong>Análise de atividade:</strong> Detecção de mouse/teclado para classificar
+                            produtividade
+                          </li>
+                          <li>
+                            • <strong>Categorização IA:</strong> Classificação automática de atividades
+                            (produtiva/improdutiva)
+                          </li>
+                          <li>
+                            • <strong>Relatórios em tempo real:</strong> Dashboard com métricas atualizadas
+                            instantaneamente
+                          </li>
+                          <li>
+                            • <strong>Alertas inteligentes:</strong> Notificações para períodos de inatividade
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Regras de Compliance:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>LGPD:</strong> Consentimento explícito obrigatório do funcionário
+                          </li>
+                          <li>
+                            • <strong>Privacidade:</strong> Screenshots não capturam dados pessoais/senhas
+                          </li>
+                          <li>
+                            • <strong>Horário de trabalho:</strong> Monitoramento apenas durante expediente
+                          </li>
+                          <li>
+                            • <strong>Transparência:</strong> Funcionário visualiza próprios dados de produtividade
+                          </li>
+                          <li>
+                            • <strong>Retenção:</strong> Dados mantidos por 12 meses, depois automaticamente excluídos
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-blue-50 to-blue-25 p-6 rounded-xl">
+                    <h4 className="text-xl font-bold text-blue-700 mb-4">🤖 Assistente IA - Automação Inteligente</h4>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Capacidades da IA:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>Análise preditiva:</strong> Previsão de tendências e gargalos
+                          </li>
+                          <li>
+                            • <strong>Automação de processos:</strong> Workflows inteligentes baseados em padrões
+                          </li>
+                          <li>
+                            • <strong>Assistente personalizado:</strong> Respostas contextuais por perfil de usuário
+                          </li>
+                          <li>
+                            • <strong>Otimização de recursos:</strong> Sugestões para melhoria de eficiência
+                          </li>
+                          <li>
+                            • <strong>Detecção de anomalias:</strong> Identificação automática de irregularidades
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Regras de Operação:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>Aprendizado contínuo:</strong> IA evolui com uso e feedback dos usuários
+                          </li>
+                          <li>
+                            • <strong>Segurança de dados:</strong> Processamento local, dados não saem da empresa
+                          </li>
+                          <li>
+                            • <strong>Aprovação humana:</strong> Decisões críticas sempre requerem validação
+                          </li>
+                          <li>
+                            • <strong>Auditoria completa:</strong> Log de todas ações e sugestões da IA
+                          </li>
+                          <li>
+                            • <strong>Personalização:</strong> Configuração específica por departamento/função
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-purple-25 p-6 rounded-xl">
+                    <h4 className="text-xl font-bold text-purple-700 mb-4">👥 Gestão de RH - Ciclo Completo</h4>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Processos Automatizados:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>Recrutamento:</strong> Triagem automática de currículos com IA
+                          </li>
+                          <li>
+                            • <strong>Onboarding:</strong> Checklist digital e assinatura eletrônica
+                          </li>
+                          <li>
+                            • <strong>Avaliações:</strong> Ciclos automáticos de feedback 360°
+                          </li>
+                          <li>
+                            • <strong>Treinamentos:</strong> Plataforma LMS integrada com certificações
+                          </li>
+                          <li>
+                            • <strong>Benefícios:</strong> Portal self-service para funcionários
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Compliance e Governança:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>LGPD:</strong> Controle total de dados pessoais e consentimentos
+                          </li>
+                          <li>
+                            • <strong>Trabalhista:</strong> Compliance automático com CLT e convenções
+                          </li>
+                          <li>
+                            • <strong>Auditoria:</strong> Trilha completa de alterações em dados pessoais
+                          </li>
+                          <li>
+                            • <strong>Relatórios legais:</strong> RAIS, CAGED, eSocial automatizados
+                          </li>
+                          <li>
+                            • <strong>Segurança:</strong> Criptografia end-to-end para dados sensíveis
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-teal-50 to-teal-25 p-6 rounded-xl">
+                    <h4 className="text-xl font-bold text-teal-700 mb-4">💰 Controle Financeiro - Gestão Fiscal</h4>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Automação Financeira:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>Conciliação bancária:</strong> Importação automática de extratos (OFX/API)
+                          </li>
+                          <li>
+                            • <strong>Fluxo de caixa:</strong> Projeções inteligentes baseadas em histórico
+                          </li>
+                          <li>
+                            • <strong>Cobrança automática:</strong> Envio de boletos e lembretes por email/WhatsApp
+                          </li>
+                          <li>
+                            • <strong>Impostos:</strong> Cálculo automático de tributos (ICMS, ISS, PIS, COFINS)
+                          </li>
+                          <li>
+                            • <strong>DRE em tempo real:</strong> Demonstrativo atualizado automaticamente
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-gray-700 mb-3">Controles e Aprovações:</h5>
+                        <ul className="text-sm text-gray-600 space-y-2">
+                          <li>
+                            • <strong>Alçadas de aprovação:</strong> Workflow baseado em valores e categorias
+                          </li>
+                          <li>
+                            • <strong>Segregação de funções:</strong> Quem lança não pode aprovar
+                          </li>
+                          <li>
+                            • <strong>Auditoria fiscal:</strong> Rastro completo de todas transações
+                          </li>
+                          <li>
+                            • <strong>Backup automático:</strong> Dados replicados em tempo real
+                          </li>
+                          <li>
+                            • <strong>Relatórios gerenciais:</strong> Dashboards executivos atualizados
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
+                  🔒 Segurança e Compliance
+                </h3>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="bg-red-50 p-6 rounded-xl">
+                    <h4 className="text-lg font-bold text-red-700 mb-4">🛡️ Segurança de Dados</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>
+                        • <strong>Criptografia AES-256:</strong> Dados em repouso e em trânsito
+                      </li>
+                      <li>
+                        • <strong>Autenticação 2FA:</strong> Obrigatória para perfis administrativos
+                      </li>
+                      <li>
+                        • <strong>Backup automático:</strong> 3 cópias (local, nuvem, offsite)
+                      </li>
+                      <li>
+                        • <strong>Logs de auditoria:</strong> Rastreamento completo de ações
+                      </li>
+                      <li>
+                        • <strong>Controle de acesso:</strong> Permissões granulares por funcionalidade
+                      </li>
+                      <li>
+                        • <strong>Sessões seguras:</strong> Timeout automático e controle de IP
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="bg-blue-50 p-6 rounded-xl">
+                    <h4 className="text-lg font-bold text-blue-700 mb-4">📋 Compliance Regulatório</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>
+                        • <strong>LGPD:</strong> Controle total de dados pessoais e consentimentos
+                      </li>
+                      <li>
+                        • <strong>SOX:</strong> Controles internos para empresas de capital aberto
+                      </li>
+                      <li>
+                        • <strong>ISO 27001:</strong> Gestão de segurança da informação
+                      </li>
+                      <li>
+                        • <strong>GDPR:</strong> Compliance para operações internacionais
+                      </li>
+                      <li>
+                        • <strong>Trabalhista:</strong> CLT, convenções coletivas, eSocial
+                      </li>
+                      <li>
+                        • <strong>Fiscal:</strong> SPED, NFe, CTe, MDFe automatizados
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
+                  📞 Suporte e Treinamento
+                </h3>
+                <div className="bg-gradient-to-r from-gray-50 to-gray-25 p-6 rounded-xl">
+                  <div className="grid md:grid-cols-3 gap-6">
+                    <div>
+                      <h4 className="font-bold text-gray-700 mb-3">🎯 Suporte Técnico</h4>
+                      <ul className="text-sm text-gray-600 space-y-1">
+                        <li>
+                          • <strong>24/7:</strong> Suporte crítico
+                        </li>
+                        <li>
+                          • <strong>SLA:</strong> 4h para crítico, 24h para normal
+                        </li>
+                        <li>
+                          • <strong>Canais:</strong> Chat, email, telefone, WhatsApp
+                        </li>
+                        <li>
+                          • <strong>Níveis:</strong> N1, N2, N3 especializados
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-700 mb-3">📚 Treinamento</h4>
+                      <ul className="text-sm text-gray-600 space-y-1">
+                        <li>
+                          • <strong>Onboarding:</strong> 40h de treinamento inicial
+                        </li>
+                        <li>
+                          • <strong>EAD:</strong> Plataforma com 200+ cursos
+                        </li>
+                        <li>
+                          • <strong>Certificação:</strong> Programa oficial Talent Inova
+                        </li>
+                        <li>
+                          • <strong>Webinars:</strong> Semanais sobre novidades
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-700 mb-3">🔧 Implementação</h4>
+                      <ul className="text-sm text-gray-600 space-y-1">
+                        <li>
+                          • <strong>Consultoria:</strong> Especialista dedicado
+                        </li>
+                        <li>
+                          • <strong>Migração:</strong> Dados de sistemas legados
+                        </li>
+                        <li>
+                          • <strong>Customização:</strong> Adaptação aos processos
+                        </li>
+                        <li>
+                          • <strong>Go-live:</strong> Acompanhamento 30 dias
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="mt-6 pt-6 border-t border-gray-200">
+                    <p className="text-gray-600 text-center">
+                      <strong>Contato:</strong> contato@talentinova.com | <strong>Telefone:</strong> +55 (11) 9999-9999
+                      |<strong>Horário:</strong> Segunda a Sexta, 8h às 18h
+                    </p>
+                  </div>
                 </div>
               </section>
             </div>
