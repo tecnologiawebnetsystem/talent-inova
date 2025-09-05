@@ -1,29 +1,29 @@
 @import "tailwindcss";
-/* Removendo importação tw-animate-css que não existe e impede carregamento do CSS */
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Implementando paleta de cores vivas mas elegantes */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Implementando nova paleta suave baseada na inspiração de design */
+  --background: oklch(1 0 0); /* Fundo suave bege claro */
+  --foreground: oklch(0.145 0 0); /* Texto escuro para legibilidade */
+  --card: oklch(1 0 0); /* Fundo de cards */
+  --card-foreground: oklch(0.145 0 0); /* Texto em cards */
+  --popover: oklch(1 0 0); /* Fundo de popovers */
+  --popover-foreground: oklch(0.145 0 0); /* Texto em popovers */
+  --primary: oklch(0.205 0 0); /* Cor primária laranja */
+  --primary-foreground: oklch(0.985 0 0); /* Texto em elementos primários */
+  --secondary: oklch(0.97 0 0); /* Cor secundária */
+  --secondary-foreground: oklch(0.205 0 0); /* Texto em elementos secundários */
+  --muted: oklch(0.97 0 0); /* Fundo suave para elementos menos importantes */
+  --muted-foreground: oklch(0.556 0 0); /* Texto suave */
+  --accent: oklch(0.97 0 0); /* Cor de destaque */
+  --accent-foreground: oklch(0.205 0 0); /* Texto em elementos de destaque */
+  --destructive: oklch(0.577 0.245 27.325); /* Cor para erros */
+  --destructive-foreground: oklch(0.577 0.245 27.325); /* Texto em elementos de erro */
+  --border: oklch(0.922 0 0); /* Bordas suaves */
+  --input: oklch(0.922 0 0); /* Fundo de inputs */
+  --ring: oklch(0.708 0 0); /* Cor do foco */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -38,11 +38,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --font-poppins: "Poppins", sans-serif;
-  --font-inter: "Inter", serif;
 }
 
-/* Temas por Perfil com cores vivas mas elegantes */
+/* Temas por Perfil mantendo as cores vivas */
 .theme-admin {
   --primary: #dc2626;
   --primary-foreground: #ffffff;
@@ -139,10 +137,6 @@
 }
 
 @theme inline {
-  /* Configurando Poppins como fonte principal e Inter como secundária */
-  --font-sans: var(--font-poppins);
-  --font-serif: var(--font-inter);
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
