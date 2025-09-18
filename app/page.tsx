@@ -62,7 +62,7 @@ export default function HomePage() {
                 <div className="bg-gradient-to-r from-orange-50 to-orange-25 p-6 rounded-xl mb-6">
                   <p className="text-gray-700 text-lg leading-relaxed mb-4">
                     O Talent Inova é um sistema ERP empresarial completo que integra gestão de pessoas, produtividade,
-                    inteligência artificial e automação de processos em uma única plataforma robusta e escalável.
+                    inteligência artificial e automação de processos em uma única plataforma.
                   </p>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>

@@ -19,7 +19,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Talent Inova - Sistema Inteligente",
-  description: "Plataforma ERP inovadora com IA, analytics avançado e experiência digital revolucionária",
+  description: "Plataforma ERP inovadora com IA para otimizar a gestão empresarial.",
   generator: "v0.app",
   manifest: "/manifest.json",
   appleWebApp: {
