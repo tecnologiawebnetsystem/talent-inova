@@ -44,7 +44,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-25">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100">
       {showWiki && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-6xl max-h-[90vh] overflow-y-auto shadow-2xl">
@@ -59,7 +59,7 @@ export default function HomePage() {
                 <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
                   🎯 Visão Geral do Sistema
                 </h3>
-                <div className="bg-gradient-to-r from-orange-50 to-orange-25 p-6 rounded-xl mb-6">
+                <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl mb-6">
                   <p className="text-gray-700 text-lg leading-relaxed mb-4">
                     O Talent Inova é um sistema ERP empresarial completo que integra gestão de pessoas, produtividade,
                     inteligência artificial e automação de processos em uma única plataforma.
@@ -269,7 +269,7 @@ export default function HomePage() {
                 </h3>
 
                 <div className="space-y-8">
-                  <div className="bg-gradient-to-r from-emerald-50 to-emerald-25 p-6 rounded-xl">
+                  <div className="bg-gradient-to-r from-emerald-50 to-emerald-100 p-6 rounded-xl">
                     <h4 className="text-xl font-bold text-emerald-700 mb-4">
                       📊 ProdutivERP - Sistema de Produtividade
                     </h4>
@@ -321,7 +321,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="bg-gradient-to-r from-blue-50 to-blue-25 p-6 rounded-xl">
+                  <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl">
                     <h4 className="text-xl font-bold text-blue-700 mb-4">🤖 Assistente IA - Automação Inteligente</h4>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
@@ -367,7 +367,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="bg-gradient-to-r from-purple-50 to-purple-25 p-6 rounded-xl">
+                  <div className="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl">
                     <h4 className="text-xl font-bold text-purple-700 mb-4">👥 Gestão de RH - Ciclo Completo</h4>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
@@ -732,7 +732,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="py-12 px-8 bg-gradient-to-r from-orange-25 to-white">
+      <section className="py-12 px-8 bg-gradient-to-r from-orange-100 to-white">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold text-gray-700 mb-8 text-center">Serviços Disponíveis</h2>
 
@@ -780,7 +780,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="funcionalidades" className="py-12 px-8 bg-gradient-to-br from-orange-25 via-white to-orange-50">
+      <section id="funcionalidades" className="py-12 px-8 bg-gradient-to-br from-orange-100 via-white to-orange-50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-700 mb-4">Funcionalidades Completas</h2>
