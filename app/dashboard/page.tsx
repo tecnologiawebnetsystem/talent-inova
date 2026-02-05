@@ -15,6 +15,7 @@ import { useAuth } from "@/lib/auth-context"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import {
   Clock,
   Calendar,
@@ -30,13 +31,15 @@ import {
   Cross as Progress,
   Zap,
   TrendingUp,
+  ShieldAlert,
 } from "lucide-react"
 
 function EmployeeDashboard() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header do Funcionário */}
+        <AccessDeniedBanner />
+        {/* Header do Funcionario */}
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
@@ -365,6 +368,142 @@ function EmployeeDashboard() {
   )
 }
 
+function AccessDeniedBanner() {
+  if (typeof window === "undefined") return null
+  const params = new URLSearchParams(window.location.search)
+  const denied = params.get("access_denied")
+  const route = params.get("route")
+
+  if (!denied) return null
+
+  return (
+    <Alert variant="destructive" className="mb-6">
+      <ShieldAlert className="h-4 w-4" />
+      <AlertTitle>Acesso Negado</AlertTitle>
+      <AlertDescription>
+        Voce nao tem permissao para acessar a rota <strong>{route}</strong>. Contate o administrador se precisar de acesso.
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+function ContractorDashboard() {
+  return (
+    <DashboardLayout>
+      <div className="space-y-6">
+        <AccessDeniedBanner />
+        <div className="flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-orange-800 bg-clip-text text-transparent">
+              Portal do Prestador
+            </h1>
+            <p className="text-muted-foreground">Gerencie suas atividades e faturamento</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card className="shadow-card border-orange-100">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-orange-900">Horas Registradas</CardTitle>
+              <div className="p-2 bg-orange-100 rounded-lg">
+                <Clock className="h-4 w-4 text-orange-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-orange-800">120h</div>
+              <p className="text-xs text-muted-foreground">Este mes</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-card border-green-100">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-green-900">Faturamento</CardTitle>
+              <div className="p-2 bg-green-100 rounded-lg">
+                <FileText className="h-4 w-4 text-green-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-green-800">R$ 18.000</div>
+              <p className="text-xs text-muted-foreground">Previsto este mes</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-card border-blue-100">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-blue-900">Chamados</CardTitle>
+              <div className="p-2 bg-blue-100 rounded-lg">
+                <MessageSquare className="h-4 w-4 text-blue-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-blue-800">2</div>
+              <p className="text-xs text-muted-foreground">Abertos</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-card border-purple-100">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-purple-900">Contrato</CardTitle>
+              <div className="p-2 bg-purple-100 rounded-lg">
+                <Calendar className="h-4 w-4 text-purple-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-purple-800">Ativo</div>
+              <p className="text-xs text-muted-foreground">Vence em 120 dias</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Acoes Rapidas</CardTitle>
+            <CardDescription>Funcionalidades do portal PJ</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Button
+                variant="outline"
+                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 hover:from-orange-100 hover:to-orange-200"
+                onClick={() => (window.location.href = "/produtiv-erp")}
+              >
+                <Clock className="h-6 w-6 text-orange-600" />
+                <span className="text-sm text-orange-800">Registrar Horas</span>
+              </Button>
+              <Button
+                variant="outline"
+                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-green-50 to-green-100 border-green-200 hover:from-green-100 hover:to-green-200"
+                onClick={() => (window.location.href = "/solicitacoes")}
+              >
+                <FileText className="h-6 w-6 text-green-600" />
+                <span className="text-sm text-green-800">Solicitacoes</span>
+              </Button>
+              <Button
+                variant="outline"
+                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 hover:from-blue-100 hover:to-blue-200"
+                onClick={() => (window.location.href = "/abrir-chamado")}
+              >
+                <MessageSquare className="h-6 w-6 text-blue-600" />
+                <span className="text-sm text-blue-800">Abrir Chamado</span>
+              </Button>
+              <Button
+                variant="outline"
+                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200 hover:from-purple-100 hover:to-purple-200"
+                onClick={() => (window.location.href = "/meus-documentos")}
+              >
+                <Folder className="h-6 w-6 text-purple-600" />
+                <span className="text-sm text-purple-800">Documentos</span>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <ChatWidget />
+      </div>
+    </DashboardLayout>
+  )
+}
+
 export default function DashboardPage() {
   const { user } = useAuth()
 
@@ -372,10 +511,15 @@ export default function DashboardPage() {
     return <EmployeeDashboard />
   }
 
-  // Dashboard padrão para admin, manager, hr, financial
+  if (user?.role === "contractor") {
+    return <ContractorDashboard />
+  }
+
+  // Dashboard padrao para admin, manager, supervisor, hr, financial
   return (
     <DashboardLayout>
       <div className="space-y-6">
+        <AccessDeniedBanner />
         {/* Dashboard Header */}
         <div className="flex justify-between items-start">
           <div>
