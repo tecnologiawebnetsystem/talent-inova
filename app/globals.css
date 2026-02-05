@@ -3,7 +3,6 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Nova paleta: Fundo escuro, Primario vermelho, Secundario azul marinho, Accent laranja */
   --background: #0a0a0a;
   --foreground: #f5f5f5;
   --card: #111111;
@@ -39,7 +38,6 @@
   --sidebar-ring: #dc2626;
 }
 
-/* Temas por Perfil - mantendo identidade de cores por role sobre fundo escuro */
 .theme-admin {
   --primary: #dc2626;
   --primary-foreground: #ffffff;
@@ -150,7 +148,6 @@
   }
 }
 
-/* Utility classes */
 .text-gradient {
   background: linear-gradient(135deg, #dc2626, #c2410c);
   -webkit-background-clip: text;
@@ -177,7 +174,6 @@
   box-shadow: 0 0 20px rgba(30, 58, 95, 0.4), 0 0 60px rgba(30, 58, 95, 0.15);
 }
 
-/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
