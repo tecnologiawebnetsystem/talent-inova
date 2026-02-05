@@ -19,11 +19,8 @@ export function DashboardHeader() {
   const { user, logout } = useAuth()
   const router = useRouter()
 
-  const handleLogout = () => {
-    logout()
-    // Remove auth cookie
-    document.cookie = "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
-    // Redirect to login
+  const handleLogout = async () => {
+    await logout()
     router.push("/")
   }
 
@@ -32,9 +29,10 @@ export function DashboardHeader() {
       admin: "Administrador",
       manager: "Gerente",
       supervisor: "Supervisor",
-      employee: "Funcionário",
+      employee: "Funcionario",
       hr: "RH",
       financial: "Financeiro",
+      contractor: "Prestador PJ",
     }
     return labels[role as keyof typeof labels] || role
   }

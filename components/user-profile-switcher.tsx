@@ -9,22 +9,46 @@ import { Users, Shield, Settings } from "lucide-react"
 
 const mockProfiles = [
   {
-    email: "admin@servicospro.com",
-    name: "Administrador",
+    email: "admin@talentinova.com",
+    name: "Ricardo Mendes",
     role: "admin" as UserRole,
-    description: "Acesso completo ao sistema",
+    description: "Administrador - Acesso completo",
   },
   {
-    email: "manager@servicospro.com",
-    name: "Gerente",
+    email: "gerente@talentinova.com",
+    name: "Patricia Oliveira",
     role: "manager" as UserRole,
-    description: "Gestão operacional e relatórios",
+    description: "Gerente - Gestao operacional",
   },
   {
-    email: "employee@servicospro.com",
-    name: "Funcionário",
+    email: "supervisor@talentinova.com",
+    name: "Marcos Souza",
+    role: "supervisor" as UserRole,
+    description: "Supervisor - Supervisao de equipes",
+  },
+  {
+    email: "funcionario@talentinova.com",
+    name: "Joao Silva",
     role: "employee" as UserRole,
-    description: "Acesso básico e ponto eletrônico",
+    description: "Funcionario - Acesso basico",
+  },
+  {
+    email: "rh@talentinova.com",
+    name: "Maria Santos",
+    role: "hr" as UserRole,
+    description: "RH - Gestao de pessoas",
+  },
+  {
+    email: "financeiro@talentinova.com",
+    name: "Carlos Lima",
+    role: "financial" as UserRole,
+    description: "Financeiro - Gestao financeira",
+  },
+  {
+    email: "prestador@talentinova.com",
+    name: "Tech Solutions LTDA",
+    role: "contractor" as UserRole,
+    description: "Prestador PJ - Acesso restrito",
   },
 ]
 
@@ -32,10 +56,21 @@ export function UserProfileSwitcher() {
   const { user, login } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
 
+  const passwordMap: Record<string, string> = {
+    "admin@talentinova.com": "admin123",
+    "gerente@talentinova.com": "gerente123",
+    "supervisor@talentinova.com": "supervisor123",
+    "funcionario@talentinova.com": "func123",
+    "rh@talentinova.com": "rh123",
+    "financeiro@talentinova.com": "financeiro123",
+    "prestador@talentinova.com": "prestador123",
+  }
+
   const switchProfile = async (email: string) => {
     setIsLoading(true)
     try {
-      await login(email, "demo123")
+      const pwd = passwordMap[email] || "demo123"
+      await login(email, pwd)
     } catch (error) {
       console.error("Erro ao trocar perfil:", error)
     } finally {
@@ -44,22 +79,30 @@ export function UserProfileSwitcher() {
   }
 
   const getRoleIcon = (role: string) => {
-    const icons = {
+    const icons: Record<string, typeof Shield> = {
       admin: Shield,
       manager: Users,
+      supervisor: Users,
       employee: Settings,
+      hr: Users,
+      financial: Settings,
+      contractor: Settings,
     }
-    const Icon = icons[role as keyof typeof icons] || Users
+    const Icon = icons[role] || Users
     return <Icon className="h-4 w-4" />
   }
 
   const getRoleColor = (role: string) => {
-    const colors = {
+    const colors: Record<string, string> = {
       admin: "destructive",
       manager: "default",
+      supervisor: "default",
       employee: "secondary",
+      hr: "default",
+      financial: "secondary",
+      contractor: "outline",
     }
-    return colors[role as keyof typeof colors] || "secondary"
+    return colors[role] || "secondary"
   }
 
   return (

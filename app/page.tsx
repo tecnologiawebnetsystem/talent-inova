@@ -34,9 +34,20 @@ export default function HomePage() {
   const { login } = useAuth()
   const router = useRouter()
 
+  const passwordMap: Record<string, string> = {
+    "admin@talentinova.com": "admin123",
+    "gerente@talentinova.com": "gerente123",
+    "supervisor@talentinova.com": "supervisor123",
+    "funcionario@talentinova.com": "func123",
+    "rh@talentinova.com": "rh123",
+    "financeiro@talentinova.com": "financeiro123",
+    "prestador@talentinova.com": "prestador123",
+  }
+
   const handleProfileTest = async (email: string, profileName: string) => {
     try {
-      await login(email, "demo123")
+      const pwd = passwordMap[email] || "demo123"
+      await login(email, pwd)
       router.push("/dashboard")
     } catch (error) {
       console.error(`Erro ao fazer login como ${profileName}:`, error)
@@ -687,43 +698,49 @@ export default function HomePage() {
 
             <div className="mt-8">
               <div className="bg-white rounded-2xl p-6 shadow-lg border border-orange-100">
-                <h3 className="text-lg font-bold text-gray-700 mb-4 text-center">Teste Rápido</h3>
+                <h3 className="text-lg font-bold text-gray-700 mb-4 text-center">Teste Rapido</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <Button
-                    onClick={() => handleProfileTest("admin@servicospro.com", "Administrador")}
+                    onClick={() => handleProfileTest("admin@talentinova.com", "Administrador")}
                     className="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-sm h-10 rounded-xl"
                   >
                     Admin
                   </Button>
                   <Button
-                    onClick={() => handleProfileTest("manager@servicospro.com", "Gerente")}
+                    onClick={() => handleProfileTest("gerente@talentinova.com", "Gerente")}
                     className="bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 text-sm h-10 rounded-xl"
                   >
                     Gerente
                   </Button>
                   <Button
-                    onClick={() => handleProfileTest("employee@servicospro.com", "Funcionário")}
+                    onClick={() => handleProfileTest("supervisor@talentinova.com", "Supervisor")}
+                    className="bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-200 text-sm h-10 rounded-xl"
+                  >
+                    Supervisor
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("funcionario@talentinova.com", "Funcionario")}
                     className="bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 text-sm h-10 rounded-xl"
                   >
-                    Funcionário
+                    Funcionario
                   </Button>
                   <Button
-                    onClick={() => handleProfileTest("prestador@servicospro.com", "Prestador")}
-                    className="bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 text-sm h-10 rounded-xl"
-                  >
-                    Prestador
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("rh@servicospro.com", "RH")}
+                    onClick={() => handleProfileTest("rh@talentinova.com", "RH")}
                     className="bg-purple-50 hover:bg-purple-100 text-purple-600 border border-purple-200 text-sm h-10 rounded-xl"
                   >
                     RH
                   </Button>
                   <Button
-                    onClick={() => handleProfileTest("financeiro@servicospro.com", "Financeiro")}
+                    onClick={() => handleProfileTest("financeiro@talentinova.com", "Financeiro")}
                     className="bg-teal-50 hover:bg-teal-100 text-teal-600 border border-teal-200 text-sm h-10 rounded-xl"
                   >
                     Financeiro
+                  </Button>
+                  <Button
+                    onClick={() => handleProfileTest("prestador@talentinova.com", "Prestador")}
+                    className="bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 text-sm h-10 rounded-xl"
+                  >
+                    Prestador PJ
                   </Button>
                 </div>
               </div>

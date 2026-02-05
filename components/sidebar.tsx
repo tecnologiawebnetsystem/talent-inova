@@ -661,6 +661,7 @@ export function Sidebar() {
     if (user?.role === "contractor") return contractorMenuItems
     if (user?.role === "hr") return hrMenuItems
     if (user?.role === "financial") return financialMenuItems
+    if (user?.role === "supervisor") return menuItems // Supervisor uses manager menu but permissions filter items
     return menuItems
   }
 
@@ -685,6 +686,15 @@ export function Sidebar() {
             )}
             {user?.role === "financial" && (
               <Badge className="mt-1 text-xs bg-green-100 text-green-700 border-green-200">Financeiro</Badge>
+            )}
+            {user?.role === "supervisor" && (
+              <Badge className="mt-1 text-xs bg-sky-100 text-sky-700 border-sky-200">Supervisor</Badge>
+            )}
+            {user?.role === "admin" && (
+              <Badge className="mt-1 text-xs bg-red-100 text-red-700 border-red-200">Admin</Badge>
+            )}
+            {user?.role === "manager" && (
+              <Badge className="mt-1 text-xs bg-blue-100 text-blue-700 border-blue-200">Gerente</Badge>
             )}
           </div>
         </div>

@@ -28,14 +28,10 @@ export function LoginForm() {
 
     try {
       await login(email, password)
-
-      // Set auth cookie for middleware
-      document.cookie = "auth-token=authenticated; path=/; max-age=86400" // 24 hours
-
-      // Redirect to dashboard
+      // Cookie is now set by the server action
       router.push("/dashboard")
     } catch (error) {
-      setError("Credenciais inválidas. Tente novamente.")
+      setError("Credenciais invalidas. Verifique seu e-mail e senha.")
     } finally {
       setIsLoading(false)
     }
