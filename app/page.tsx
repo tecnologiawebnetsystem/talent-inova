@@ -26,18 +26,21 @@ import {
   X,
   ArrowRight,
   CheckCircle,
-  BarChart3,
-  Globe,
 } from "lucide-react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useAuth } from "@/lib/auth-context"
 import { useRouter } from "next/navigation"
 
 export default function HomePage() {
   const [showPassword, setShowPassword] = useState(false)
   const [showWiki, setShowWiki] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const { login } = useAuth()
   const router = useRouter()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const passwordMap: Record<string, string> = {
     "admin@talentinova.com": "admin123",
@@ -57,6 +60,19 @@ export default function HomePage() {
     } catch (error) {
       console.error(`Erro ao fazer login como ${profileName}:`, error)
     }
+  }
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#0a0a0a" }}>
+        <div className="text-center">
+          <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: "#dc2626" }}>
+            <Zap className="h-8 w-8" style={{ color: "#ffffff" }} />
+          </div>
+          <p style={{ color: "#a1a1aa", fontSize: "14px" }}>Carregando...</p>
+        </div>
+      </div>
+    )
   }
 
   return (

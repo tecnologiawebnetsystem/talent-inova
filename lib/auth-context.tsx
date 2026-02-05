@@ -55,6 +55,7 @@ const applyUserTheme = (role: UserRole) => {
   const themeClasses = [
     "theme-admin",
     "theme-manager",
+    "theme-supervisor",
     "theme-employee",
     "theme-contractor",
     "theme-hr",
@@ -65,7 +66,7 @@ const applyUserTheme = (role: UserRole) => {
   const themeMap: Record<UserRole, string> = {
     admin: "theme-admin",
     manager: "theme-manager",
-    supervisor: "theme-manager",
+    supervisor: "theme-supervisor",
     employee: "theme-employee",
     contractor: "theme-contractor",
     hr: "theme-hr",
@@ -108,6 +109,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const themeClasses = [
           "theme-admin",
           "theme-manager",
+          "theme-supervisor",
           "theme-employee",
           "theme-contractor",
           "theme-hr",
