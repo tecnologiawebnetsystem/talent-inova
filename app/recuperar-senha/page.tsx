@@ -23,6 +23,7 @@ export default function RecuperarSenhaPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
+  const [generatedToken, setGeneratedToken] = useState("")
   const router = useRouter()
 
   const handleSendToken = async (e: React.FormEvent) => {
@@ -35,18 +36,24 @@ export default function RecuperarSenhaPage() {
 
       // Verificar se email existe no sistema
       const validEmails = [
-        "admin@servicospro.com",
-        "manager@servicospro.com",
-        "employee@servicospro.com",
-        "rh@servicospro.com",
-        "financeiro@servicospro.com",
+        "admin@talentinova.com",
+        "gerente@talentinova.com",
+        "supervisor@talentinova.com",
+        "funcionario@talentinova.com",
+        "rh@talentinova.com",
+        "financeiro@talentinova.com",
+        "prestador@talentinova.com",
       ]
 
       if (!validEmails.includes(email)) {
-        throw new Error("Email não encontrado no sistema")
+        throw new Error("Email nao encontrado no sistema")
       }
 
-      setSuccess("Token de recuperação enviado para seu email!")
+      // In production, generate a cryptographically secure random token
+      // and send via email. For demo, we generate a 6-digit code.
+      const generatedToken = String(Math.floor(100000 + Math.random() * 900000))
+      setGeneratedToken(generatedToken)
+      setSuccess(`Token de recuperacao enviado! (Demo: ${generatedToken})`)
       setStep("token")
     } catch (error) {
       setError("Email não encontrado no sistema")
@@ -63,8 +70,8 @@ export default function RecuperarSenhaPage() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500))
 
-      if (token !== "123456") {
-        throw new Error("Token inválido")
+      if (token !== generatedToken) {
+        throw new Error("Token invalido")
       }
 
       setStep("newPassword")

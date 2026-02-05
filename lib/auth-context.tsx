@@ -1,7 +1,8 @@
 "use client"
 
 import type React from "react"
-import { createContext, useContext, useState, useEffect } from "react"
+import { createContext, useContext, useState, useEffect, useCallback } from "react"
+import { loginAction, logoutAction, getSessionAction } from "./actions"
 
 export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial" | "contractor"
 
@@ -22,6 +23,8 @@ export interface User {
   segment: UserSegment
   avatar?: string
   permissions: string[]
+  department?: string
+  position?: string
   contractorInfo?: {
     companyName: string
     consultantName: string
@@ -31,7 +34,7 @@ export interface User {
       bank: string
       agency: string
       account: string
-      cnpj: string
+      pix: string
     }
   }
 }
@@ -49,10 +52,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 const applyUserTheme = (role: UserRole) => {
   if (typeof window === "undefined") return
 
-  // Remove todas as classes de tema existentes
   const themeClasses = [
     "theme-admin",
     "theme-manager",
+    "theme-supervisor",
     "theme-employee",
     "theme-contractor",
     "theme-hr",
@@ -60,11 +63,10 @@ const applyUserTheme = (role: UserRole) => {
   ]
   document.documentElement.classList.remove(...themeClasses)
 
-  // Aplica a classe de tema correspondente ao perfil
   const themeMap: Record<UserRole, string> = {
     admin: "theme-admin",
     manager: "theme-manager",
-    supervisor: "theme-manager", // Supervisor usa tema de manager
+    supervisor: "theme-supervisor",
     employee: "theme-employee",
     contractor: "theme-contractor",
     hr: "theme-hr",
@@ -77,213 +79,37 @@ const applyUserTheme = (role: UserRole) => {
   }
 }
 
-// Mock user data - in real app this would come from API
-const mockUsers: Record<string, User> = {
-  "admin@servicospro.com": {
-    id: "1",
-    name: "Administrador",
-    email: "admin@servicospro.com",
-    role: "admin",
-    segment: "servicos",
-    permissions: ["*"], // Admin has all permissions
-  },
-  "manager@servicospro.com": {
-    id: "2",
-    name: "Gerente",
-    email: "manager@servicospro.com",
-    role: "manager",
-    segment: "servicos",
-    permissions: [
-      "dashboard",
-      "backoffice",
-      "crm",
-      "vendas",
-      "relatorios",
-      "folha",
-      "ponto",
-      "recrutamento",
-      "acesso",
-      "financeiro",
-      "contratos",
-      "projetos",
-      "analytics",
-      "automacao",
-      "desempenho",
-      "fornecedores",
-      "gestao_chamados",
-      "usuarios_avancado",
-      "rh",
-      "beneficios",
-      "compliance",
-      "banking",
-      "marketing",
-      "portal_cliente",
-      "logistica",
-      "wms",
-      "tms",
-      "patio",
-      "fretes",
-      "treinamentos",
-      "comunicacao",
-      "notificacoes",
-      "integracoes",
-      "apis",
-      "seguranca",
-      "riscos",
-      "portarias",
-      "configuracoes",
-    ],
-  },
-  "employee@servicospro.com": {
-    id: "3",
-    name: "João Silva",
-    email: "employee@servicospro.com",
-    role: "employee",
-    segment: "servicos",
-    permissions: [
-      "dashboard",
-      "meu_cadastro",
-      "holerite",
-      "ponto_funcionario",
-      "ponto_manual",
-      "chamados",
-      "beneficios_funcionario",
-      "treinamentos",
-      "comunicacao",
-      "meus_projetos",
-      "solicitacoes",
-      "desenvolvimento",
-      "facilidades",
-      "notificacoes",
-      "produtiv_erp",
-      "ai_assistant",
-      "ai_chat",
-      "personal_analytics",
-      "voice_commands",
-      "mobile_digital",
-      "mobile_app",
-      "geo_point",
-      "digital_signature",
-    ],
-  },
-  "rh@servicospro.com": {
-    id: "4",
-    name: "Maria Santos - RH",
-    email: "rh@servicospro.com",
-    role: "hr",
-    segment: "servicos",
-    permissions: [
-      "dashboard",
-      "rh",
-      "folha",
-      "ponto",
-      "recrutamento",
-      "beneficios",
-      "desempenho",
-      "treinamentos",
-      "comunicacao",
-      "admin", // HR needs admin access for HR modules
-      "relatorios",
-      "usuarios_avancado",
-      "gestao_chamados",
-      "compliance",
-      "backoffice",
-    ],
-  },
-  "financeiro@servicospro.com": {
-    id: "5",
-    name: "Carlos Lima - Financeiro",
-    email: "financeiro@servicospro.com",
-    role: "financial",
-    segment: "servicos",
-    permissions: [
-      "dashboard",
-      "financeiro",
-      "folha",
-      "relatorios",
-      "admin", // Financial needs admin access for financial reports
-      "contratos",
-      "compliance",
-      "banking",
-      "backoffice",
-      "crm",
-      "vendas",
-      "fornecedores",
-    ],
-  },
-  "prestador@servicospro.com": {
-    id: "6",
-    name: "Tech Solutions LTDA",
-    email: "prestador@servicospro.com",
-    role: "contractor",
-    segment: "servicos",
-    permissions: [
-      "dashboard",
-      "produtiv_erp",
-      "contractor_hours",
-      "ai_assistant",
-      "ai_chat_contractor", // IA específica para prestadores
-      "mobile_digital",
-      "mobile_app",
-      "geo_point",
-      "digital_signature",
-      "meu_cadastro_contractor",
-      "solicitacoes_contractor",
-      "chamados",
-      "comunicacao",
-      "contractor_invoicing",
-      "contractor_approval",
-    ],
-    contractorInfo: {
-      companyName: "Tech Solutions LTDA",
-      consultantName: "Ana Costa",
-      hourlyRate: 150,
-      bankInfo: {
-        bank: "Banco do Brasil",
-        agency: "1234-5",
-        account: "12345-6",
-        cnpj: "12.345.678/0001-90",
-      },
-    },
-  },
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
+  // Check session on mount using server action
   useEffect(() => {
-    const checkAuth = () => {
-      if (typeof window === "undefined") {
+    const checkAuth = async () => {
+      try {
+        const result = await getSessionAction()
+        if (result.user) {
+          setUser(result.user as User)
+        }
+      } catch (error) {
+        console.error("Error checking session:", error)
+      } finally {
         setIsLoading(false)
-        return
       }
-
-      const authCookie = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("auth-token="))
-        ?.split("=")[1]
-
-      if (authCookie === "authenticated") {
-        // In a real app, you'd validate the token with your API
-        // For demo, we'll set a default admin user
-        setUser(mockUsers["admin@servicospro.com"])
-      }
-      setIsLoading(false)
     }
-
     checkAuth()
   }, [])
 
+  // Apply theme when user changes
   useEffect(() => {
     if (user) {
       applyUserTheme(user.role)
     } else {
-      // Remove tema quando não há usuário logado
       if (typeof window !== "undefined") {
         const themeClasses = [
           "theme-admin",
           "theme-manager",
+          "theme-supervisor",
           "theme-employee",
           "theme-contractor",
           "theme-hr",
@@ -294,34 +120,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user])
 
-  const login = async (email: string, password: string) => {
-    // Mock login - in real app this would call API
-    const foundUser = mockUsers[email]
-    if (foundUser && password === "demo123") {
-      setUser(foundUser)
-      if (typeof window !== "undefined") {
-        document.cookie = "auth-token=authenticated; path=/; max-age=86400" // 24 hours
-      }
-    } else {
-      throw new Error("Credenciais inválidas")
-    }
-  }
+  const login = useCallback(async (email: string, password: string) => {
+    const result = await loginAction(email, password)
 
-  const logout = () => {
+    if (!result.success || !result.user) {
+      throw new Error(result.error || "Credenciais invalidas")
+    }
+
+    setUser(result.user as User)
+  }, [])
+
+  const logout = useCallback(async () => {
+    await logoutAction()
     setUser(null)
-    if (typeof window !== "undefined") {
-      document.cookie = "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
-    }
-  }
+    // auth-token is now httpOnly, so it's deleted server-side in logoutAction
+  }, [])
 
-  const hasPermission = (permission: string) => {
+  const hasPermission = useCallback((permission: string) => {
     if (!user) return false
     if (user.permissions.includes("*")) return true
     return user.permissions.includes(permission)
-  }
+  }, [user])
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, hasPermission, isLoading }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, login, logout, hasPermission, isLoading }}>
+      {children}
+    </AuthContext.Provider>
   )
 }
 

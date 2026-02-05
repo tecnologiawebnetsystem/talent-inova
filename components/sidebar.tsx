@@ -661,6 +661,7 @@ export function Sidebar() {
     if (user?.role === "contractor") return contractorMenuItems
     if (user?.role === "hr") return hrMenuItems
     if (user?.role === "financial") return financialMenuItems
+    if (user?.role === "supervisor") return menuItems // Supervisor uses manager menu but permissions filter items
     return menuItems
   }
 
@@ -668,23 +669,35 @@ export function Sidebar() {
   const filteredMenuItems = currentMenuItems.filter((item) => hasPermission(item.permission))
 
   return (
-    <div className="w-64 bg-gradient-to-b from-slate-50 to-blue-50 border-r border-slate-200 shadow-lg">
-      <div className="p-6 border-b border-slate-200">
+    <div className="w-64 bg-sidebar border-r border-sidebar-border">
+      <div className="p-6 border-b border-sidebar-border">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-md">
-            <Zap className="h-6 w-6 text-white" />
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center glow-red">
+            <Zap className="h-6 w-6 text-primary-foreground" />
           </div>
           <div>
-            <h2 className="font-bold text-slate-800 text-lg">Talent Inova</h2>
-            <p className="text-xs text-blue-600">Sistema Inteligente</p>
+            <h2 className="font-bold font-heading text-sidebar-foreground text-lg">Talent Inova</h2>
+            <p className="text-xs text-primary">Sistema Inteligente</p>
             {user?.role === "contractor" && (
-              <Badge className="mt-1 text-xs bg-orange-100 text-orange-700 border-orange-200">Prestador PJ</Badge>
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Prestador PJ</Badge>
             )}
             {user?.role === "hr" && (
-              <Badge className="mt-1 text-xs bg-purple-100 text-purple-700 border-purple-200">RH</Badge>
+              <Badge className="mt-1 text-xs bg-violet-600/15 text-violet-400 border-violet-600/30">RH</Badge>
             )}
             {user?.role === "financial" && (
-              <Badge className="mt-1 text-xs bg-green-100 text-green-700 border-green-200">Financeiro</Badge>
+              <Badge className="mt-1 text-xs bg-teal-600/15 text-teal-400 border-teal-600/30">Financeiro</Badge>
+            )}
+            {user?.role === "supervisor" && (
+              <Badge className="mt-1 text-xs bg-sky-500/15 text-sky-400 border-sky-500/30">Supervisor</Badge>
+            )}
+            {user?.role === "admin" && (
+              <Badge className="mt-1 text-xs bg-red-600/15 text-red-400 border-red-600/30">Admin</Badge>
+            )}
+            {user?.role === "manager" && (
+              <Badge className="mt-1 text-xs bg-blue-600/15 text-blue-400 border-blue-600/30">Gerente</Badge>
+            )}
+            {user?.role === "employee" && (
+              <Badge className="mt-1 text-xs bg-emerald-600/15 text-emerald-400 border-emerald-600/30">Funcionario</Badge>
             )}
           </div>
         </div>
@@ -698,7 +711,7 @@ export function Sidebar() {
                 <div>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start text-slate-700 hover:bg-blue-100 hover:text-blue-800 transition-all duration-200"
+                    className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-primary transition-all duration-200"
                     onClick={() => toggleExpanded(item.title)}
                   >
                     <item.icon className="mr-3 h-4 w-4" />
@@ -710,7 +723,7 @@ export function Sidebar() {
                     )}
                   </Button>
                   {expandedItems.includes(item.title) && (
-                    <div className="ml-6 mt-1 space-y-1">
+                    <div className="ml-6 mt-1 space-y-0.5 border-l border-border pl-2">
                       {item.children
                         .filter((child) => hasPermission(child.permission))
                         .map((child) => (
@@ -718,14 +731,14 @@ export function Sidebar() {
                             key={child.title}
                             variant="ghost"
                             size="sm"
-                            className="w-full justify-start text-slate-600 hover:bg-blue-50 hover:text-blue-700 transition-all duration-200"
+                            className="w-full justify-start text-muted-foreground hover:bg-sidebar-accent hover:text-primary transition-all duration-200"
                             onClick={() => handleNavigation(child.href)}
                           >
                             <span className="flex-1 text-left">{child.title}</span>
                             {child.badge && (
                               <Badge
                                 variant="secondary"
-                                className="ml-2 text-xs bg-blue-100 text-blue-700 border-blue-200"
+                                className="ml-2 text-xs bg-primary/10 text-primary border-primary/20"
                               >
                                 {child.badge}
                               </Badge>
@@ -739,12 +752,12 @@ export function Sidebar() {
                             key={child.title}
                             variant="ghost"
                             size="sm"
-                            className="w-full justify-start text-slate-400 cursor-not-allowed"
+                            className="w-full justify-start text-muted-foreground/40 cursor-not-allowed"
                             disabled
                           >
                             <Lock className="mr-2 h-3 w-3" />
                             <span className="flex-1 text-left">{child.title}</span>
-                            <Badge variant="outline" className="ml-2 text-xs border-slate-300 text-slate-400">
+                            <Badge variant="outline" className="ml-2 text-xs border-border text-muted-foreground/40">
                               Sem acesso
                             </Badge>
                           </Button>
@@ -755,7 +768,7 @@ export function Sidebar() {
               ) : (
                 <Button
                   variant="ghost"
-                  className="w-full justify-start text-slate-700 hover:bg-blue-100 hover:text-blue-800 transition-all duration-200"
+                  className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-primary transition-all duration-200"
                   onClick={() => item.href && handleNavigation(item.href)}
                 >
                   <item.icon className="mr-3 h-4 w-4" />

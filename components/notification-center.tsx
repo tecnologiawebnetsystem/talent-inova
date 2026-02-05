@@ -64,13 +64,13 @@ export function NotificationCenter() {
   const getNotificationColor = (type: string) => {
     switch (type) {
       case "success":
-        return "border-l-green-500 bg-green-50"
+        return "border-l-green-500 bg-green-600/10"
       case "warning":
-        return "border-l-yellow-500 bg-yellow-50"
+        return "border-l-yellow-500 bg-yellow-600/10"
       case "error":
-        return "border-l-red-500 bg-red-50"
+        return "border-l-red-500 bg-red-600/10"
       default:
-        return "border-l-blue-500 bg-blue-50"
+        return "border-l-blue-500 bg-blue-600/10"
     }
   }
 
@@ -89,8 +89,8 @@ export function NotificationCenter() {
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-0" align="end">
-        <div className="p-4 border-b">
+      <PopoverContent className="w-80 p-0 bg-card border-border" align="end">
+        <div className="p-4 border-b border-border">
           <div className="flex items-center justify-between">
             <h4 className="font-medium">Notificações</h4>
             <Badge variant="secondary">{unreadCount} novas</Badge>
@@ -110,9 +110,9 @@ export function NotificationCenter() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 mb-1">
                       <p className="text-sm font-medium truncate">{notification.title}</p>
-                      {!notification.read && <div className="w-2 h-2 bg-blue-600 rounded-full"></div>}
+                      {!notification.read && <div className="w-2 h-2 bg-primary rounded-full"></div>}
                     </div>
-                    <p className="text-xs text-gray-600 mb-1">{notification.message}</p>
+                    <p className="text-xs text-muted-foreground mb-1">{notification.message}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">
                         {new Date(notification.timestamp).toLocaleTimeString("pt-BR", {
@@ -133,9 +133,9 @@ export function NotificationCenter() {
             ))}
           </div>
         </ScrollArea>
-        <div className="p-3 border-t">
-          <Button variant="outline" className="w-full bg-transparent" size="sm">
-            Ver todas as notificações
+        <div className="p-3 border-t border-border">
+          <Button variant="outline" className="w-full bg-transparent border-border text-foreground" size="sm">
+            Ver todas as notificacoes
           </Button>
         </div>
       </PopoverContent>
