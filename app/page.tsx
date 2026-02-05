@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { TalentInovaLogo } from "@/components/talent-inova-logo"
 import {
   Eye,
   EyeOff,
@@ -23,6 +24,10 @@ import {
   Activity,
   BookOpen,
   X,
+  ArrowRight,
+  CheckCircle,
+  BarChart3,
+  Globe,
 } from "lucide-react"
 import { useState } from "react"
 import { useAuth } from "@/lib/auth-context"
@@ -55,539 +60,142 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100">
+    <div className="min-h-screen bg-background">
+      {/* Wiki Modal */}
       {showWiki && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-6xl max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="sticky top-0 bg-white border-b border-orange-100 p-6 flex justify-between items-center">
-              <h2 className="text-2xl font-bold text-gray-700">📚 Manual Completo - Talent Inova ERP</h2>
-              <button onClick={() => setShowWiki(false)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <X className="h-6 w-6 text-gray-500" />
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-card rounded-2xl max-w-6xl max-h-[90vh] overflow-y-auto border border-border">
+            <div className="sticky top-0 bg-card border-b border-border p-6 flex justify-between items-center">
+              <h2 className="text-2xl font-bold font-heading text-foreground">Manual Completo - Talent Inova ERP</h2>
+              <button onClick={() => setShowWiki(false)} className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <X className="h-6 w-6 text-muted-foreground" />
               </button>
             </div>
             <div className="p-8 space-y-12">
+              {/* Visao Geral */}
               <section>
-                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
-                  🎯 Visão Geral do Sistema
+                <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
+                  Visao Geral do Sistema
                 </h3>
-                <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl mb-6">
-                  <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                    O Talent Inova é um sistema ERP empresarial completo que integra gestão de pessoas, produtividade,
-                    inteligência artificial e automação de processos em uma única plataforma.
+                <div className="bg-muted p-6 rounded-xl mb-6">
+                  <p className="text-muted-foreground text-lg leading-relaxed mb-4">
+                    O Talent Inova e um sistema ERP empresarial completo que integra gestao de pessoas, produtividade,
+                    inteligencia artificial e automacao de processos em uma unica plataforma.
                   </p>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-bold text-gray-700 mb-3">🚀 Benefícios Quantificáveis:</h4>
-                      <ul className="space-y-2 text-gray-600">
-                        <li>• Aumento de produtividade: 35-45%</li>
-                        <li>• Redução de custos operacionais: 25-30%</li>
-                        <li>• Economia de tempo em processos: 60%</li>
-                        <li>• ROI médio em 6-8 meses</li>
-                        <li>• Redução de erros humanos: 80%</li>
+                      <h4 className="font-bold text-foreground mb-3">Beneficios Quantificaveis:</h4>
+                      <ul className="space-y-2 text-muted-foreground">
+                        <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0" /> Aumento de produtividade: 35-45%</li>
+                        <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0" /> Reducao de custos operacionais: 25-30%</li>
+                        <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0" /> Economia de tempo em processos: 60%</li>
+                        <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0" /> ROI medio em 6-8 meses</li>
+                        <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0" /> Reducao de erros humanos: 80%</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-bold text-gray-700 mb-3">🎯 Público-Alvo:</h4>
-                      <ul className="space-y-2 text-gray-600">
-                        <li>• Empresas de 10 a 5000+ funcionários</li>
-                        <li>• Prestadores de serviços</li>
-                        <li>• Consultorias e agências</li>
-                        <li>• Empresas de tecnologia</li>
-                        <li>• Organizações que valorizam produtividade</li>
+                      <h4 className="font-bold text-foreground mb-3">Publico-Alvo:</h4>
+                      <ul className="space-y-2 text-muted-foreground">
+                        <li className="flex items-center gap-2"><ArrowRight className="h-4 w-4 text-accent shrink-0" /> Empresas de 10 a 5000+ funcionarios</li>
+                        <li className="flex items-center gap-2"><ArrowRight className="h-4 w-4 text-accent shrink-0" /> Prestadores de servicos</li>
+                        <li className="flex items-center gap-2"><ArrowRight className="h-4 w-4 text-accent shrink-0" /> Consultorias e agencias</li>
+                        <li className="flex items-center gap-2"><ArrowRight className="h-4 w-4 text-accent shrink-0" /> Empresas de tecnologia</li>
                       </ul>
                     </div>
                   </div>
                 </div>
               </section>
 
+              {/* Perfis */}
               <section>
-                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
-                  👥 Perfis e Hierarquia de Usuários
+                <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
+                  Perfis e Hierarquia de Usuarios
                 </h3>
-
-                <div className="space-y-6">
-                  <div className="border-l-4 border-red-500 bg-red-50 p-6 rounded-r-xl">
-                    <h4 className="text-xl font-bold text-red-700 mb-4">🔴 ADMINISTRADOR - Controle Total</h4>
-                    <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  {[
+                    { role: "Administrador", color: "#dc2626", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
+                    { role: "Gerente", color: "#2563eb", desc: "Gestao departamental, aprovacoes, metas OKRs, avaliacao de desempenho e relatorios de equipe." },
+                    { role: "Supervisor", color: "#0ea5e9", desc: "Supervisao operacional de equipes, monitoramento de produtividade e gestao de chamados." },
+                    { role: "RH", color: "#7c3aed", desc: "Gestao de pessoas completa: recrutamento, onboarding, beneficios, treinamentos, compliance trabalhista." },
+                    { role: "Financeiro", color: "#0d9488", desc: "Contas a pagar/receber, fluxo de caixa, conciliacao bancaria, impostos, DRE e compliance fiscal." },
+                    { role: "Funcionario", color: "#16a34a", desc: "Ponto eletronico, solicitacoes, holerite, treinamentos, chamados e produtividade pessoal." },
+                    { role: "Prestador PJ", color: "#ea580c", desc: "Controle de horas, faturamento, contratos, chamados e gestao de projetos PJ." },
+                  ].map(p => (
+                    <div key={p.role} className="flex gap-4 p-4 rounded-xl bg-muted border border-border">
+                      <div className="w-1.5 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
                       <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Permissões Exclusivas:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Configuração completa do sistema</li>
-                          <li>• Gestão de usuários e permissões</li>
-                          <li>• Backup e restauração de dados</li>
-                          <li>• Configurações de segurança avançadas</li>
-                          <li>• Relatórios executivos globais</li>
-                          <li>• Integração com sistemas externos</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Único perfil com acesso total irrestrito</li>
-                          <li>• Pode criar/editar/excluir qualquer usuário</li>
-                          <li>• Acesso a logs de auditoria completos</li>
-                          <li>• Configuração de políticas empresariais</li>
-                          <li>• Aprovação de configurações críticas</li>
-                        </ul>
+                        <h4 className="font-bold text-foreground" style={{ color: p.color }}>{p.role}</h4>
+                        <p className="text-sm text-muted-foreground mt-1">{p.desc}</p>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="border-l-4 border-blue-500 bg-blue-50 p-6 rounded-r-xl">
-                    <h4 className="text-xl font-bold text-blue-700 mb-4">🔵 GERENTE - Gestão Departamental</h4>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Permissões Departamentais:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Gestão da equipe direta</li>
-                          <li>• Aprovação de solicitações (férias, horas)</li>
-                          <li>• Relatórios de produtividade da equipe</li>
-                          <li>• Configuração de metas departamentais</li>
-                          <li>• Avaliação de desempenho</li>
-                          <li>• Gestão de projetos da área</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Acesso limitado à sua equipe/departamento</li>
-                          <li>• Não pode alterar configurações globais</li>
-                          <li>• Workflow de aprovações obrigatório</li>
-                          <li>• Relatórios limitados ao escopo gerencial</li>
-                          <li>• Pode delegar tarefas e definir prioridades</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-l-4 border-emerald-500 bg-emerald-50 p-6 rounded-r-xl">
-                    <h4 className="text-xl font-bold text-emerald-700 mb-4">🟢 FUNCIONÁRIO - Operacional</h4>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Funcionalidades Principais:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Registro de ponto eletrônico</li>
-                          <li>• Controle de produtividade pessoal</li>
-                          <li>• Solicitações (férias, atestados)</li>
-                          <li>• Acesso ao chat IA personalizado</li>
-                          <li>• Visualização de tarefas e projetos</li>
-                          <li>• Relatórios pessoais de desempenho</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Acesso apenas aos próprios dados</li>
-                          <li>• Não pode aprovar solicitações</li>
-                          <li>• Monitoramento de produtividade ativo</li>
-                          <li>• Workflow de aprovações para solicitações</li>
-                          <li>• Acesso limitado a relatórios gerenciais</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-l-4 border-orange-500 bg-orange-50 p-6 rounded-r-xl">
-                    <h4 className="text-xl font-bold text-orange-700 mb-4">
-                      🟠 PRESTADOR DE SERVIÇOS - Controle de Projetos
-                    </h4>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Funcionalidades Específicas:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Controle de horas por projeto</li>
-                          <li>• Gestão de contratos e pagamentos</li>
-                          <li>• Relatórios de faturamento</li>
-                          <li>• Aprovação de horas trabalhadas</li>
-                          <li>• Gestão de múltiplos clientes</li>
-                          <li>• Controle de entregas e milestones</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Horas devem ser aprovadas pelo gestor</li>
-                          <li>• Faturamento baseado em horas aprovadas</li>
-                          <li>• Controle de SLA por projeto</li>
-                          <li>• Relatórios mensais obrigatórios</li>
-                          <li>• Integração com sistema de pagamentos</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-l-4 border-purple-500 bg-purple-50 p-6 rounded-r-xl">
-                    <h4 className="text-xl font-bold text-purple-700 mb-4">🟣 RECURSOS HUMANOS - Gestão de Pessoas</h4>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Módulos Específicos:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Recrutamento e seleção</li>
-                          <li>• Onboarding de funcionários</li>
-                          <li>• Gestão de benefícios</li>
-                          <li>• Treinamentos e desenvolvimento</li>
-                          <li>• Avaliações de desempenho</li>
-                          <li>• Controle de documentos pessoais</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Acesso a dados pessoais de todos funcionários</li>
-                          <li>• Workflow de aprovações para benefícios</li>
-                          <li>• Compliance com LGPD obrigatório</li>
-                          <li>• Relatórios de turnover e satisfação</li>
-                          <li>• Integração com folha de pagamento</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-l-4 border-teal-500 bg-teal-50 p-6 rounded-r-xl">
-                    <h4 className="text-xl font-bold text-teal-700 mb-4">
-                      🔷 FINANCEIRO - Controle Fiscal e Financeiro
-                    </h4>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Módulos Financeiros:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Contas a pagar e receber</li>
-                          <li>• Fluxo de caixa e projeções</li>
-                          <li>• Controle de orçamentos</li>
-                          <li>• Conciliação bancária</li>
-                          <li>• Relatórios fiscais e contábeis</li>
-                          <li>• Gestão de impostos e tributos</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-2">Regras de Negócio:</h5>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          <li>• Aprovação obrigatória para pagamentos</li>
-                          <li>• Segregação de funções (4 olhos)</li>
-                          <li>• Auditoria completa de transações</li>
-                          <li>• Compliance fiscal automatizado</li>
-                          <li>• Relatórios gerenciais em tempo real</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </section>
 
+              {/* Seguranca */}
               <section>
-                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
-                  ⚙️ Regras de Negócio Detalhadas
+                <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
+                  Seguranca e Compliance
                 </h3>
-
-                <div className="space-y-8">
-                  <div className="bg-gradient-to-r from-emerald-50 to-emerald-100 p-6 rounded-xl">
-                    <h4 className="text-xl font-bold text-emerald-700 mb-4">
-                      📊 ProdutivERP - Sistema de Produtividade
-                    </h4>
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Funcionamento:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>Captura automática:</strong> Screenshots a cada 10 minutos durante horário de
-                            trabalho
-                          </li>
-                          <li>
-                            • <strong>Análise de atividade:</strong> Detecção de mouse/teclado para classificar
-                            produtividade
-                          </li>
-                          <li>
-                            • <strong>Categorização IA:</strong> Classificação automática de atividades
-                            (produtiva/improdutiva)
-                          </li>
-                          <li>
-                            • <strong>Relatórios em tempo real:</strong> Dashboard com métricas atualizadas
-                            instantaneamente
-                          </li>
-                          <li>
-                            • <strong>Alertas inteligentes:</strong> Notificações para períodos de inatividade
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Regras de Compliance:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>LGPD:</strong> Consentimento explícito obrigatório do funcionário
-                          </li>
-                          <li>
-                            • <strong>Privacidade:</strong> Screenshots não capturam dados pessoais/senhas
-                          </li>
-                          <li>
-                            • <strong>Horário de trabalho:</strong> Monitoramento apenas durante expediente
-                          </li>
-                          <li>
-                            • <strong>Transparência:</strong> Funcionário visualiza próprios dados de produtividade
-                          </li>
-                          <li>
-                            • <strong>Retenção:</strong> Dados mantidos por 12 meses, depois automaticamente excluídos
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl">
-                    <h4 className="text-xl font-bold text-blue-700 mb-4">🤖 Assistente IA - Automação Inteligente</h4>
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Capacidades da IA:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>Análise preditiva:</strong> Previsão de tendências e gargalos
-                          </li>
-                          <li>
-                            • <strong>Automação de processos:</strong> Workflows inteligentes baseados em padrões
-                          </li>
-                          <li>
-                            • <strong>Assistente personalizado:</strong> Respostas contextuais por perfil de usuário
-                          </li>
-                          <li>
-                            • <strong>Otimização de recursos:</strong> Sugestões para melhoria de eficiência
-                          </li>
-                          <li>
-                            • <strong>Detecção de anomalias:</strong> Identificação automática de irregularidades
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Regras de Operação:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>Aprendizado contínuo:</strong> IA evolui com uso e feedback dos usuários
-                          </li>
-                          <li>
-                            • <strong>Segurança de dados:</strong> Processamento local, dados não saem da empresa
-                          </li>
-                          <li>
-                            • <strong>Aprovação humana:</strong> Decisões críticas sempre requerem validação
-                          </li>
-                          <li>
-                            • <strong>Auditoria completa:</strong> Log de todas ações e sugestões da IA
-                          </li>
-                          <li>
-                            • <strong>Personalização:</strong> Configuração específica por departamento/função
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl">
-                    <h4 className="text-xl font-bold text-purple-700 mb-4">👥 Gestão de RH - Ciclo Completo</h4>
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Processos Automatizados:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>Recrutamento:</strong> Triagem automática de currículos com IA
-                          </li>
-                          <li>
-                            • <strong>Onboarding:</strong> Checklist digital e assinatura eletrônica
-                          </li>
-                          <li>
-                            • <strong>Avaliações:</strong> Ciclos automáticos de feedback 360°
-                          </li>
-                          <li>
-                            • <strong>Treinamentos:</strong> Plataforma LMS integrada com certificações
-                          </li>
-                          <li>
-                            • <strong>Benefícios:</strong> Portal self-service para funcionários
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Compliance e Governança:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>LGPD:</strong> Controle total de dados pessoais e consentimentos
-                          </li>
-                          <li>
-                            • <strong>Trabalhista:</strong> Compliance automático com CLT e convenções
-                          </li>
-                          <li>
-                            • <strong>Auditoria:</strong> Trilha completa de alterações em dados pessoais
-                          </li>
-                          <li>
-                            • <strong>Relatórios legais:</strong> RAIS, CAGED, eSocial automatizados
-                          </li>
-                          <li>
-                            • <strong>Segurança:</strong> Criptografia end-to-end para dados sensíveis
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-teal-50 to-teal-25 p-6 rounded-xl">
-                    <h4 className="text-xl font-bold text-teal-700 mb-4">💰 Controle Financeiro - Gestão Fiscal</h4>
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Automação Financeira:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>Conciliação bancária:</strong> Importação automática de extratos (OFX/API)
-                          </li>
-                          <li>
-                            • <strong>Fluxo de caixa:</strong> Projeções inteligentes baseadas em histórico
-                          </li>
-                          <li>
-                            • <strong>Cobrança automática:</strong> Envio de boletos e lembretes por email/WhatsApp
-                          </li>
-                          <li>
-                            • <strong>Impostos:</strong> Cálculo automático de tributos (ICMS, ISS, PIS, COFINS)
-                          </li>
-                          <li>
-                            • <strong>DRE em tempo real:</strong> Demonstrativo atualizado automaticamente
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-gray-700 mb-3">Controles e Aprovações:</h5>
-                        <ul className="text-sm text-gray-600 space-y-2">
-                          <li>
-                            • <strong>Alçadas de aprovação:</strong> Workflow baseado em valores e categorias
-                          </li>
-                          <li>
-                            • <strong>Segregação de funções:</strong> Quem lança não pode aprovar
-                          </li>
-                          <li>
-                            • <strong>Auditoria fiscal:</strong> Rastro completo de todas transações
-                          </li>
-                          <li>
-                            • <strong>Backup automático:</strong> Dados replicados em tempo real
-                          </li>
-                          <li>
-                            • <strong>Relatórios gerenciais:</strong> Dashboards executivos atualizados
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
-                  🔒 Segurança e Compliance
-                </h3>
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="bg-red-50 p-6 rounded-xl">
-                    <h4 className="text-lg font-bold text-red-700 mb-4">🛡️ Segurança de Dados</h4>
-                    <ul className="text-sm text-gray-600 space-y-2">
-                      <li>
-                        • <strong>Criptografia AES-256:</strong> Dados em repouso e em trânsito
-                      </li>
-                      <li>
-                        • <strong>Autenticação 2FA:</strong> Obrigatória para perfis administrativos
-                      </li>
-                      <li>
-                        • <strong>Backup automático:</strong> 3 cópias (local, nuvem, offsite)
-                      </li>
-                      <li>
-                        • <strong>Logs de auditoria:</strong> Rastreamento completo de ações
-                      </li>
-                      <li>
-                        • <strong>Controle de acesso:</strong> Permissões granulares por funcionalidade
-                      </li>
-                      <li>
-                        • <strong>Sessões seguras:</strong> Timeout automático e controle de IP
-                      </li>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-muted p-6 rounded-xl border border-border">
+                    <h4 className="text-lg font-bold text-primary mb-4">Seguranca de Dados</h4>
+                    <ul className="text-sm text-muted-foreground space-y-2">
+                      <li><strong className="text-foreground">Criptografia AES-256:</strong> Dados em repouso e em transito</li>
+                      <li><strong className="text-foreground">Autenticacao 2FA:</strong> Obrigatoria para perfis administrativos</li>
+                      <li><strong className="text-foreground">Backup automatico:</strong> 3 copias (local, nuvem, offsite)</li>
+                      <li><strong className="text-foreground">Logs de auditoria:</strong> Rastreamento completo de acoes</li>
+                      <li><strong className="text-foreground">Controle de acesso:</strong> Permissoes granulares por funcionalidade</li>
                     </ul>
                   </div>
-                  <div className="bg-blue-50 p-6 rounded-xl">
-                    <h4 className="text-lg font-bold text-blue-700 mb-4">📋 Compliance Regulatório</h4>
-                    <ul className="text-sm text-gray-600 space-y-2">
-                      <li>
-                        • <strong>LGPD:</strong> Controle total de dados pessoais e consentimentos
-                      </li>
-                      <li>
-                        • <strong>SOX:</strong> Controles internos para empresas de capital aberto
-                      </li>
-                      <li>
-                        • <strong>ISO 27001:</strong> Gestão de segurança da informação
-                      </li>
-                      <li>
-                        • <strong>GDPR:</strong> Compliance para operações internacionais
-                      </li>
-                      <li>
-                        • <strong>Trabalhista:</strong> CLT, convenções coletivas, eSocial
-                      </li>
-                      <li>
-                        • <strong>Fiscal:</strong> SPED, NFe, CTe, MDFe automatizados
-                      </li>
+                  <div className="bg-muted p-6 rounded-xl border border-border">
+                    <h4 className="text-lg font-bold text-secondary-foreground mb-4">Compliance Regulatorio</h4>
+                    <ul className="text-sm text-muted-foreground space-y-2">
+                      <li><strong className="text-foreground">LGPD:</strong> Controle total de dados pessoais</li>
+                      <li><strong className="text-foreground">SOX:</strong> Controles internos para empresas de capital aberto</li>
+                      <li><strong className="text-foreground">ISO 27001:</strong> Gestao de seguranca da informacao</li>
+                      <li><strong className="text-foreground">Trabalhista:</strong> CLT, convencoes coletivas, eSocial</li>
+                      <li><strong className="text-foreground">Fiscal:</strong> SPED, NFe, CTe, MDFe automatizados</li>
                     </ul>
                   </div>
                 </div>
               </section>
 
+              {/* Suporte */}
               <section>
-                <h3 className="text-2xl font-bold text-gray-700 mb-6 border-b-2 border-orange-200 pb-2">
-                  📞 Suporte e Treinamento
+                <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
+                  Suporte e Treinamento
                 </h3>
-                <div className="bg-gradient-to-r from-gray-50 to-gray-25 p-6 rounded-xl">
+                <div className="bg-muted p-6 rounded-xl border border-border">
                   <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <h4 className="font-bold text-gray-700 mb-3">🎯 Suporte Técnico</h4>
-                      <ul className="text-sm text-gray-600 space-y-1">
-                        <li>
-                          • <strong>24/7:</strong> Suporte crítico
-                        </li>
-                        <li>
-                          • <strong>SLA:</strong> 4h para crítico, 24h para normal
-                        </li>
-                        <li>
-                          • <strong>Canais:</strong> Chat, email, telefone, WhatsApp
-                        </li>
-                        <li>
-                          • <strong>Níveis:</strong> N1, N2, N3 especializados
-                        </li>
+                      <h4 className="font-bold text-foreground mb-3">Suporte Tecnico</h4>
+                      <ul className="text-sm text-muted-foreground space-y-1">
+                        <li><strong className="text-foreground">24/7:</strong> Suporte critico</li>
+                        <li><strong className="text-foreground">SLA:</strong> 4h para critico, 24h para normal</li>
+                        <li><strong className="text-foreground">Canais:</strong> Chat, email, telefone, WhatsApp</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-bold text-gray-700 mb-3">📚 Treinamento</h4>
-                      <ul className="text-sm text-gray-600 space-y-1">
-                        <li>
-                          • <strong>Onboarding:</strong> 40h de treinamento inicial
-                        </li>
-                        <li>
-                          • <strong>EAD:</strong> Plataforma com 200+ cursos
-                        </li>
-                        <li>
-                          • <strong>Certificação:</strong> Programa oficial Talent Inova
-                        </li>
-                        <li>
-                          • <strong>Webinars:</strong> Semanais sobre novidades
-                        </li>
+                      <h4 className="font-bold text-foreground mb-3">Treinamento</h4>
+                      <ul className="text-sm text-muted-foreground space-y-1">
+                        <li><strong className="text-foreground">Onboarding:</strong> 40h de treinamento inicial</li>
+                        <li><strong className="text-foreground">EAD:</strong> Plataforma com 200+ cursos</li>
+                        <li><strong className="text-foreground">Certificacao:</strong> Programa oficial Talent Inova</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-bold text-gray-700 mb-3">🔧 Implementação</h4>
-                      <ul className="text-sm text-gray-600 space-y-1">
-                        <li>
-                          • <strong>Consultoria:</strong> Especialista dedicado
-                        </li>
-                        <li>
-                          • <strong>Migração:</strong> Dados de sistemas legados
-                        </li>
-                        <li>
-                          • <strong>Customização:</strong> Adaptação aos processos
-                        </li>
-                        <li>
-                          • <strong>Go-live:</strong> Acompanhamento 30 dias
-                        </li>
+                      <h4 className="font-bold text-foreground mb-3">Implementacao</h4>
+                      <ul className="text-sm text-muted-foreground space-y-1">
+                        <li><strong className="text-foreground">Consultoria:</strong> Especialista dedicado</li>
+                        <li><strong className="text-foreground">Migracao:</strong> Dados de sistemas legados</li>
+                        <li><strong className="text-foreground">Go-live:</strong> Acompanhamento 30 dias</li>
                       </ul>
                     </div>
                   </div>
-                  <div className="mt-6 pt-6 border-t border-gray-200">
-                    <p className="text-gray-600 text-center">
-                      <strong>Contato:</strong> contato@talentinova.com | <strong>Telefone:</strong> +55 (11) 9999-9999
-                      |<strong>Horário:</strong> Segunda a Sexta, 8h às 18h
+                  <div className="mt-6 pt-6 border-t border-border">
+                    <p className="text-muted-foreground text-center text-sm">
+                      <strong className="text-foreground">Contato:</strong> contato@talentinova.com | <strong className="text-foreground">Telefone:</strong> +55 (11) 9999-9999
                     </p>
                   </div>
                 </div>
@@ -597,151 +205,152 @@ export default function HomePage() {
         </div>
       )}
 
+      {/* Hero Section - Login */}
       <div className="flex min-h-screen">
-        <div className="flex-1 bg-gradient-to-br from-orange-100 via-orange-50 to-white flex items-center justify-center p-12">
-          <div className="max-w-2xl text-center">
-            <div className="w-32 h-32 bg-gradient-to-r from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-12 shadow-2xl border border-orange-200">
-              <span className="text-white font-bold text-5xl">TI</span>
+        {/* Left Side - Branding */}
+        <div className="flex-1 bg-background flex items-center justify-center p-12 relative overflow-hidden">
+          {/* Background decorative elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+            <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl" />
+            {/* Grid pattern */}
+            <div className="absolute inset-0 opacity-[0.03]" style={{
+              backgroundImage: 'linear-gradient(rgba(220, 38, 38, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(220, 38, 38, 0.3) 1px, transparent 1px)',
+              backgroundSize: '60px 60px',
+            }} />
+          </div>
+
+          <div className="max-w-2xl text-center relative z-10">
+            <div className="flex justify-center mb-12">
+              <TalentInovaLogo variant="icon" size="xl" glow />
             </div>
 
-            <h1 className="text-5xl font-bold text-gray-700 mb-8 leading-tight">Talent Inova</h1>
+            <h1 className="text-5xl font-bold font-heading text-foreground mb-4 leading-tight text-balance">
+              Talent Inova
+            </h1>
 
-            <h2 className="text-6xl font-bold text-gray-600 mb-4 leading-tight">Revolucione</h2>
-            <h2 className="text-6xl font-bold mb-8 leading-tight">
-              <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">sua</span>{" "}
-              <span className="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">
-                Gestão
-              </span>
+            <h2 className="text-6xl font-bold font-heading mb-4 leading-tight">
+              <span className="text-muted-foreground">Revolucione</span>
             </h2>
-            <h2 className="text-6xl font-bold text-gray-500 mb-12 leading-tight">Empresarial</h2>
+            <h2 className="text-6xl font-bold font-heading mb-4 leading-tight">
+              <span className="text-gradient">sua Gestao</span>
+            </h2>
+            <h2 className="text-6xl font-bold font-heading mb-12 leading-tight">
+              <span className="text-muted-foreground">Empresarial</span>
+            </h2>
 
-            <p className="text-xl text-gray-500 leading-relaxed max-w-3xl">
-              Sistema ERP completo com IA integrada, controle de produtividade e gestão inteligente de pessoas.
+            <p className="text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto">
+              Sistema ERP completo com IA integrada, controle de produtividade e gestao inteligente de pessoas.
             </p>
+
+            {/* Stats */}
+            <div className="flex gap-8 mt-12 justify-center">
+              <div className="text-center">
+                <div className="text-3xl font-bold font-heading text-primary">+40%</div>
+                <div className="text-xs text-muted-foreground mt-1">Produtividade</div>
+              </div>
+              <div className="w-px bg-border" />
+              <div className="text-center">
+                <div className="text-3xl font-bold font-heading text-accent">-30%</div>
+                <div className="text-xs text-muted-foreground mt-1">Custos</div>
+              </div>
+              <div className="w-px bg-border" />
+              <div className="text-center">
+                <div className="text-3xl font-bold font-heading text-secondary-foreground">99.9%</div>
+                <div className="text-xs text-muted-foreground mt-1">Uptime</div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="w-[500px] bg-white flex flex-col justify-center p-12 shadow-xl">
-          <div className="w-full max-w-md">
-            <div className="bg-white rounded-2xl p-8 shadow-lg border border-orange-100">
-              <h3 className="text-2xl font-bold text-gray-700 mb-2 text-center">Entrar no Talent Inova</h3>
-              <p className="text-gray-500 text-center mb-8">Acesse sua conta para gerenciar seus processos</p>
+        {/* Right Side - Login Panel */}
+        <div className="w-[500px] bg-card border-l border-border flex flex-col justify-center p-12">
+          <div className="w-full max-w-md mx-auto">
+            {/* Login Form */}
+            <div className="bg-muted/50 rounded-2xl p-8 border border-border">
+              <h3 className="text-2xl font-bold font-heading text-foreground mb-2 text-center">Acessar Plataforma</h3>
+              <p className="text-muted-foreground text-center mb-8 text-sm">Entre com suas credenciais para continuar</p>
 
-              <form className="space-y-6">
+              <form className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-600 mb-2">E-mail</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">E-mail</label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       type="email"
                       placeholder="seu@email.com"
-                      className="pl-10 h-12 border-orange-200 focus:border-orange-400 bg-white rounded-xl"
+                      className="pl-10 h-11 bg-background border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-primary focus:ring-primary/20"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-600 mb-2">Senha</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Senha</label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       type={showPassword ? "text" : "password"}
                       placeholder="Digite sua senha"
-                      className="pl-10 pr-10 h-12 border-orange-200 focus:border-orange-400 bg-white rounded-xl"
+                      className="pl-10 pr-10 h-11 bg-background border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-primary focus:ring-primary/20"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     >
-                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <input type="checkbox" id="remember" className="rounded border-orange-300" />
-                  <label htmlFor="remember" className="text-sm text-gray-500">
-                    Lembrar-me
-                  </label>
+                  <input type="checkbox" id="remember" className="rounded border-border bg-background" />
+                  <label htmlFor="remember" className="text-sm text-muted-foreground">Lembrar-me</label>
                 </div>
 
-                <Button className="w-full h-12 bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-medium text-lg border-0 rounded-xl shadow-lg">
+                <Button className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm border-0 rounded-xl glow-red">
                   Entrar
                 </Button>
               </form>
 
-              <div className="text-center mt-6">
-                <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">
-                  Esqueceu sua senha?
-                </a>
+              <div className="text-center mt-5">
+                <a href="#" className="text-primary hover:text-primary/80 font-medium text-sm">Esqueceu sua senha?</a>
               </div>
 
-              <div className="text-center mt-4">
-                <span className="text-gray-500">Não tem uma conta? </span>
-                <a href="#" className="text-orange-500 hover:text-orange-600 font-medium">
-                  Entre em contato
-                </a>
-              </div>
-
-              <div className="text-center mt-6 pt-6 border-t border-orange-100">
+              <div className="text-center mt-5 pt-5 border-t border-border">
                 <button
                   onClick={() => setShowWiki(true)}
-                  className="inline-flex items-center space-x-2 text-gray-600 hover:text-orange-600 font-medium transition-colors"
+                  className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary font-medium transition-colors text-sm"
                 >
                   <BookOpen className="h-4 w-4" />
-                  <span>📚 Documentação Completa</span>
+                  <span>Documentacao Completa</span>
                 </button>
-                <p className="text-xs text-gray-400 mt-1">Aprenda tudo sobre o Talent Inova</p>
               </div>
             </div>
 
-            <div className="mt-8">
-              <div className="bg-white rounded-2xl p-6 shadow-lg border border-orange-100">
-                <h3 className="text-lg font-bold text-gray-700 mb-4 text-center">Teste Rapido</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
-                    onClick={() => handleProfileTest("admin@talentinova.com", "Administrador")}
-                    className="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-sm h-10 rounded-xl"
-                  >
-                    Admin
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("gerente@talentinova.com", "Gerente")}
-                    className="bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 text-sm h-10 rounded-xl"
-                  >
-                    Gerente
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("supervisor@talentinova.com", "Supervisor")}
-                    className="bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-200 text-sm h-10 rounded-xl"
-                  >
-                    Supervisor
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("funcionario@talentinova.com", "Funcionario")}
-                    className="bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 text-sm h-10 rounded-xl"
-                  >
-                    Funcionario
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("rh@talentinova.com", "RH")}
-                    className="bg-purple-50 hover:bg-purple-100 text-purple-600 border border-purple-200 text-sm h-10 rounded-xl"
-                  >
-                    RH
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("financeiro@talentinova.com", "Financeiro")}
-                    className="bg-teal-50 hover:bg-teal-100 text-teal-600 border border-teal-200 text-sm h-10 rounded-xl"
-                  >
-                    Financeiro
-                  </Button>
-                  <Button
-                    onClick={() => handleProfileTest("prestador@talentinova.com", "Prestador")}
-                    className="bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 text-sm h-10 rounded-xl"
-                  >
-                    Prestador PJ
-                  </Button>
+            {/* Quick Test Buttons */}
+            <div className="mt-6">
+              <div className="bg-muted/50 rounded-2xl p-5 border border-border">
+                <h3 className="text-sm font-bold font-heading text-foreground mb-3 text-center">Teste Rapido por Perfil</h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { email: "admin@talentinova.com", label: "Admin", color: "bg-red-600/10 hover:bg-red-600/20 text-red-500 border-red-600/20" },
+                    { email: "gerente@talentinova.com", label: "Gerente", color: "bg-blue-600/10 hover:bg-blue-600/20 text-blue-500 border-blue-600/20" },
+                    { email: "supervisor@talentinova.com", label: "Supervisor", color: "bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border-sky-500/20" },
+                    { email: "funcionario@talentinova.com", label: "Funcionario", color: "bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-500 border-emerald-600/20" },
+                    { email: "rh@talentinova.com", label: "RH", color: "bg-violet-600/10 hover:bg-violet-600/20 text-violet-400 border-violet-600/20" },
+                    { email: "financeiro@talentinova.com", label: "Financeiro", color: "bg-teal-600/10 hover:bg-teal-600/20 text-teal-400 border-teal-600/20" },
+                    { email: "prestador@talentinova.com", label: "Prestador PJ", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
+                  ].map(p => (
+                    <Button
+                      key={p.email}
+                      onClick={() => handleProfileTest(p.email, p.label)}
+                      className={`${p.color} border text-xs h-9 rounded-lg`}
+                    >
+                      {p.label}
+                    </Button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -749,225 +358,107 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="py-12 px-8 bg-gradient-to-r from-orange-100 to-white">
+      {/* Servicos Section */}
+      <section className="py-20 px-8 bg-card border-t border-border">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-gray-700 mb-8 text-center">Serviços Disponíveis</h2>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold font-heading text-foreground mb-4 text-balance">Plataforma Completa</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Tudo que sua empresa precisa em um unico sistema integrado
+            </p>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="border-emerald-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Activity className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">ProdutivERP</h3>
-                <p className="text-gray-600 text-sm">Controle inteligente de produtividade</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-blue-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Brain className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Assistente IA</h3>
-                <p className="text-gray-600 text-sm">IA integrada e automação</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Users className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Gestão de RH</h3>
-                <p className="text-gray-600 text-sm">Recursos humanos completo</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-teal-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <PieChart className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Controle Financeiro</h3>
-                <p className="text-gray-600 text-sm">Gestão financeira completa</p>
-              </CardContent>
-            </Card>
+            {[
+              { icon: Activity, title: "ProdutivERP", desc: "Controle inteligente de produtividade com captura de tela e analise de tempo", color: "#16a34a" },
+              { icon: Brain, title: "Assistente IA", desc: "IA integrada que automatiza processos e gera insights inteligentes", color: "#dc2626" },
+              { icon: Users, title: "Gestao de RH", desc: "Recrutamento, beneficios, treinamentos e desenvolvimento completo", color: "#7c3aed" },
+              { icon: PieChart, title: "Financeiro", desc: "Fluxo de caixa, orcamentos, pagamentos e compliance fiscal", color: "#0d9488" },
+              { icon: Clock, title: "Ponto Eletronico", desc: "Registro de ponto com geolocalizacao e relatorios avancados", color: "#2563eb" },
+              { icon: Target, title: "Gestao de Projetos", desc: "OKRs, metas, acompanhamento e relatorios de performance", color: "#c2410c" },
+              { icon: Headphones, title: "Sistema de Chamados", desc: "Suporte integrado com workflow de aprovacoes e SLA", color: "#ea580c" },
+              { icon: Smartphone, title: "Mobile & Digital", desc: "Aplicativo movel PWA e transformacao digital completa", color: "#0ea5e9" },
+            ].map(s => (
+              <Card key={s.title} className="bg-muted border-border hover:border-primary/30 transition-all duration-300 group">
+                <CardContent className="p-6 text-center">
+                  <div
+                    className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+                    style={{ backgroundColor: `${s.color}15` }}
+                  >
+                    <s.icon className="h-7 w-7" style={{ color: s.color }} />
+                  </div>
+                  <h3 className="text-lg font-bold font-heading text-foreground mb-2">{s.title}</h3>
+                  <p className="text-muted-foreground text-sm">{s.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="funcionalidades" className="py-12 px-8 bg-gradient-to-br from-orange-100 via-white to-orange-50">
+      {/* Funcionalidades Section */}
+      <section className="py-20 px-8 bg-background border-t border-border">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-700 mb-4">Funcionalidades Completas</h2>
-            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-              Descubra todas as funcionalidades que fazem do Talent Inova a escolha ideal para sua empresa
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold font-heading text-foreground mb-4 text-balance">Por que escolher o Talent Inova?</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Diferenciais que fazem do Talent Inova a melhor escolha para sua empresa
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <Card className="border-emerald-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Activity className="h-8 w-8 text-white" />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+            {[
+              { icon: Zap, title: "Tecnologia de Ponta", desc: "IA integrada, automacao inteligente e analises avancadas que revolucionam sua gestao", color: "#dc2626" },
+              { icon: ShieldIcon, title: "Seguranca Total", desc: "Protecao de dados avancada, compliance e backup automatico para total tranquilidade", color: "#1e3a5f" },
+              { icon: Award, title: "Qualidade Premium", desc: "Interface elegante, experiencia superior e funcionalidades que superam expectativas", color: "#c2410c" },
+              { icon: TrendingUp, title: "ROI Comprovado", desc: "Aumento de produtividade de ate 40% e reducao de custos operacionais significativa", color: "#16a34a" },
+              { icon: Workflow, title: "Integracao Total", desc: "Todos os processos integrados em uma unica plataforma, eliminando retrabalho", color: "#0ea5e9" },
+              { icon: Headphones, title: "Suporte 24/7", desc: "Equipe especializada disponivel sempre que precisar, com SLA garantido", color: "#7c3aed" },
+            ].map(d => (
+              <div key={d.title} className="text-center group">
+                <div
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"
+                  style={{ backgroundColor: `${d.color}15` }}
+                >
+                  <d.icon className="h-8 w-8" style={{ color: d.color }} />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">ProdutivERP</h3>
-                <p className="text-gray-600 text-sm">
-                  Controle inteligente de produtividade com captura de tela e análise de tempo
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-blue-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Brain className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Assistente IA</h3>
-                <p className="text-gray-600 text-sm">
-                  IA integrada que automatiza processos e gera insights inteligentes
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-purple-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Users className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Gestão de RH</h3>
-                <p className="text-gray-600 text-sm">
-                  Recrutamento, benefícios, treinamentos e desenvolvimento completo
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-teal-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <PieChart className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Controle Financeiro</h3>
-                <p className="text-gray-600 text-sm">Fluxo de caixa, orçamentos, pagamentos e compliance fiscal</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-green-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-3xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Clock className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Ponto Eletrônico</h3>
-                <p className="text-gray-600 text-sm">Registro de ponto com geolocalização e relatórios avançados</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-indigo-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Target className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Gestão de Projetos</h3>
-                <p className="text-gray-600 text-sm">OKRs, metas, acompanhamento e relatórios de performance</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-orange-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Headphones className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Sistema de Chamados</h3>
-                <p className="text-gray-600 text-sm">Suporte integrado com workflow de aprovações e SLA</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-pink-200 hover:shadow-xl transition-all duration-300 group">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <Smartphone className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Mobile & Digital</h3>
-                <p className="text-gray-600 text-sm">Aplicativo móvel e transformação digital completa</p>
-              </CardContent>
-            </Card>
+                <h3 className="text-xl font-bold font-heading text-foreground mb-3">{d.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{d.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="diferenciais" className="py-16 px-8 bg-white">
+      {/* Numbers Section */}
+      <section className="py-16 px-8 bg-card border-t border-border">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-700 mb-4">Por que escolher o Talent Inova?</h2>
-            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-              Descubra os diferenciais que fazem do Talent Inova a melhor escolha para sua empresa
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <Zap className="h-10 w-10 text-white" />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { value: "500+", label: "Empresas Ativas", color: "#dc2626" },
+              { value: "50k+", label: "Usuarios Ativos", color: "#c2410c" },
+              { value: "99.9%", label: "Uptime Garantido", color: "#1e3a5f" },
+              { value: "24/7", label: "Suporte Premium", color: "#0ea5e9" },
+            ].map(n => (
+              <div key={n.label}>
+                <div className="text-4xl font-bold font-heading mb-2" style={{ color: n.color }}>{n.value}</div>
+                <div className="text-sm text-muted-foreground">{n.label}</div>
               </div>
-              <h3 className="text-2xl font-bold text-gray-700 mb-4">Tecnologia de Ponta</h3>
-              <p className="text-gray-600">
-                IA integrada, automação inteligente e análises avançadas que revolucionam sua gestão
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <ShieldIcon className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-700 mb-4">Segurança Total</h3>
-              <p className="text-gray-600">
-                Proteção de dados avançada, compliance e backup automático para total tranquilidade
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <Award className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-700 mb-4">Qualidade Premium</h3>
-              <p className="text-gray-600">
-                Interface elegante, experiência superior e funcionalidades que superam expectativas
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-r from-orange-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <TrendingUp className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-700 mb-4">ROI Comprovado</h3>
-              <p className="text-gray-600">
-                Aumento de produtividade de até 40% e redução de custos operacionais significativa
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-r from-teal-500 to-teal-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <Workflow className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-700 mb-4">Integração Total</h3>
-              <p className="text-gray-600">
-                Todos os processos integrados em uma única plataforma, eliminando retrabalho
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-r from-pink-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <Headphones className="h-10 w-10 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-700 mb-4">Suporte 24/7</h3>
-              <p className="text-gray-600">Equipe especializada disponível sempre que precisar, com SLA garantido</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Seção de contato removida */}
+      {/* Footer */}
+      <footer className="py-8 px-8 bg-background border-t border-border">
+        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <TalentInovaLogo variant="minimal" size="sm" />
+          <p className="text-sm text-muted-foreground">
+            Talent Inova - Sistema Inteligente de Gestao Empresarial
+          </p>
+          <p className="text-xs text-muted-foreground">contato@talentinova.com</p>
+        </div>
+      </footer>
     </div>
   )
 }

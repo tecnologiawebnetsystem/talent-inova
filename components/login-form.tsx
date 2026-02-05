@@ -28,7 +28,6 @@ export function LoginForm() {
 
     try {
       await login(email, password)
-      // Cookie is now set by the server action
       router.push("/dashboard")
     } catch (error) {
       setError("Credenciais invalidas. Verifique seu e-mail e senha.")
@@ -40,8 +39,8 @@ export function LoginForm() {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-white mb-2">Acesso ao Sistema</h2>
-        <p className="text-blue-200">Entre com suas credenciais</p>
+        <h2 className="text-2xl font-bold font-heading text-foreground mb-2">Acesso ao Sistema</h2>
+        <p className="text-muted-foreground">Entre com suas credenciais</p>
       </div>
 
       {error && (
@@ -53,7 +52,7 @@ export function LoginForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-white">
+          <Label htmlFor="email" className="text-foreground">
             E-mail
           </Label>
           <Input
@@ -64,12 +63,12 @@ export function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             disabled={isLoading}
-            className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
+            className="bg-muted border-border text-foreground placeholder:text-muted-foreground focus:border-primary"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password" className="text-white">
+          <Label htmlFor="password" className="text-foreground">
             Senha
           </Label>
           <div className="relative">
@@ -81,13 +80,13 @@ export function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               required
               disabled={isLoading}
-              className="bg-white/10 border-white/20 text-white placeholder:text-white/60 pr-10"
+              className="bg-muted border-border text-foreground placeholder:text-muted-foreground pr-10 focus:border-primary"
             />
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent text-white/60 hover:text-white"
+              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent text-muted-foreground hover:text-foreground"
               onClick={() => setShowPassword(!showPassword)}
               disabled={isLoading}
             >
@@ -98,13 +97,13 @@ export function LoginForm() {
 
         <Button
           type="submit"
-          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground glow-red"
           size="lg"
           disabled={isLoading}
         >
           {isLoading ? (
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
               Entrando...
             </div>
           ) : (
@@ -117,7 +116,7 @@ export function LoginForm() {
       </form>
 
       <div className="text-center">
-        <Link href="/recuperar-senha" className="text-sm text-blue-200 hover:text-white transition-colors">
+        <Link href="/recuperar-senha" className="text-sm text-muted-foreground hover:text-primary transition-colors">
           Esqueceu sua senha?
         </Link>
       </div>

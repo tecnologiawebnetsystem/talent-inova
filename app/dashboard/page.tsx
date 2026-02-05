@@ -42,34 +42,34 @@ function EmployeeDashboard() {
         {/* Header do Funcionario */}
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold font-heading text-gradient">
               Meu Painel
             </h1>
             <p className="text-muted-foreground">Bem-vindo ao Talent Inova - Sua plataforma inteligente</p>
           </div>
           <Button
             variant="outline"
-            className="gap-2 bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200 hover:from-blue-100 hover:to-blue-200"
+            className="gap-2 border-border text-foreground hover:bg-muted"
           >
-            <User className="h-4 w-4 text-blue-600" />
+            <User className="h-4 w-4 text-primary" />
             Meu Perfil
           </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          <Card className="shadow-card border-blue-100 hover:shadow-tech transition-all duration-300">
+          <Card className="bg-card border-border hover:border-blue-600/30 transition-all duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-blue-900">Horas Trabalhadas</CardTitle>
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Clock className="h-4 w-4 text-blue-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Horas Trabalhadas</CardTitle>
+              <div className="p-2 bg-blue-600/10 rounded-lg">
+                <Clock className="h-4 w-4 text-blue-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-800">168h</div>
-              <p className="text-xs text-muted-foreground">Este mês • Meta: 176h</p>
-              <div className="w-full bg-blue-100 rounded-full h-2 mt-2">
+              <div className="text-2xl font-bold text-blue-400">168h</div>
+              <p className="text-xs text-muted-foreground">Este mes - Meta: 176h</p>
+              <div className="w-full bg-muted rounded-full h-2 mt-2">
                 <div
-                  className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full"
+                  className="bg-blue-500 h-2 rounded-full"
                   style={{ width: "95%" }}
                 ></div>
               </div>
@@ -394,7 +394,7 @@ function ContractorDashboard() {
         <AccessDeniedBanner />
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-orange-800 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold font-heading text-gradient">
               Portal do Prestador
             </h1>
             <p className="text-muted-foreground">Gerencie suas atividades e faturamento</p>
@@ -402,97 +402,97 @@ function ContractorDashboard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="shadow-card border-orange-100">
+          <Card className="bg-card border-border hover:border-orange-600/30 transition-all">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-orange-900">Horas Registradas</CardTitle>
-              <div className="p-2 bg-orange-100 rounded-lg">
-                <Clock className="h-4 w-4 text-orange-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Horas Registradas</CardTitle>
+              <div className="p-2 bg-orange-600/10 rounded-lg">
+                <Clock className="h-4 w-4 text-orange-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-orange-800">120h</div>
+              <div className="text-2xl font-bold text-orange-400">120h</div>
               <p className="text-xs text-muted-foreground">Este mes</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-green-100">
+          <Card className="bg-card border-border hover:border-emerald-600/30 transition-all">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-green-900">Faturamento</CardTitle>
-              <div className="p-2 bg-green-100 rounded-lg">
-                <FileText className="h-4 w-4 text-green-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Faturamento</CardTitle>
+              <div className="p-2 bg-emerald-600/10 rounded-lg">
+                <FileText className="h-4 w-4 text-emerald-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-800">R$ 18.000</div>
+              <div className="text-2xl font-bold text-emerald-400">R$ 18.000</div>
               <p className="text-xs text-muted-foreground">Previsto este mes</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-blue-100">
+          <Card className="bg-card border-border hover:border-blue-600/30 transition-all">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-blue-900">Chamados</CardTitle>
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <MessageSquare className="h-4 w-4 text-blue-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Chamados</CardTitle>
+              <div className="p-2 bg-blue-600/10 rounded-lg">
+                <MessageSquare className="h-4 w-4 text-blue-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-800">2</div>
+              <div className="text-2xl font-bold text-blue-400">2</div>
               <p className="text-xs text-muted-foreground">Abertos</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-purple-100">
+          <Card className="bg-card border-border hover:border-violet-600/30 transition-all">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-purple-900">Contrato</CardTitle>
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Calendar className="h-4 w-4 text-purple-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Contrato</CardTitle>
+              <div className="p-2 bg-violet-600/10 rounded-lg">
+                <Calendar className="h-4 w-4 text-violet-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-800">Ativo</div>
+              <div className="text-2xl font-bold text-violet-400">Ativo</div>
               <p className="text-xs text-muted-foreground">Vence em 120 dias</p>
             </CardContent>
           </Card>
         </div>
 
-        <Card>
+        <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle>Acoes Rapidas</CardTitle>
-            <CardDescription>Funcionalidades do portal PJ</CardDescription>
+            <CardTitle className="text-foreground font-heading">Acoes Rapidas</CardTitle>
+            <CardDescription className="text-muted-foreground">Funcionalidades do portal PJ</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 hover:from-orange-100 hover:to-orange-200"
+                className="h-20 flex flex-col gap-2 bg-orange-600/5 border-orange-600/20 hover:bg-orange-600/10 text-foreground"
                 onClick={() => (window.location.href = "/produtiv-erp")}
               >
-                <Clock className="h-6 w-6 text-orange-600" />
-                <span className="text-sm text-orange-800">Registrar Horas</span>
+                <Clock className="h-6 w-6 text-orange-400" />
+                <span className="text-sm text-orange-400">Registrar Horas</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-green-50 to-green-100 border-green-200 hover:from-green-100 hover:to-green-200"
+                className="h-20 flex flex-col gap-2 bg-emerald-600/5 border-emerald-600/20 hover:bg-emerald-600/10 text-foreground"
                 onClick={() => (window.location.href = "/solicitacoes")}
               >
-                <FileText className="h-6 w-6 text-green-600" />
-                <span className="text-sm text-green-800">Solicitacoes</span>
+                <FileText className="h-6 w-6 text-emerald-400" />
+                <span className="text-sm text-emerald-400">Solicitacoes</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 hover:from-blue-100 hover:to-blue-200"
+                className="h-20 flex flex-col gap-2 bg-blue-600/5 border-blue-600/20 hover:bg-blue-600/10 text-foreground"
                 onClick={() => (window.location.href = "/abrir-chamado")}
               >
-                <MessageSquare className="h-6 w-6 text-blue-600" />
-                <span className="text-sm text-blue-800">Abrir Chamado</span>
+                <MessageSquare className="h-6 w-6 text-blue-400" />
+                <span className="text-sm text-blue-400">Abrir Chamado</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200 hover:from-purple-100 hover:to-purple-200"
+                className="h-20 flex flex-col gap-2 bg-violet-600/5 border-violet-600/20 hover:bg-violet-600/10 text-foreground"
                 onClick={() => (window.location.href = "/meus-documentos")}
               >
-                <Folder className="h-6 w-6 text-purple-600" />
-                <span className="text-sm text-purple-800">Documentos</span>
+                <Folder className="h-6 w-6 text-violet-400" />
+                <span className="text-sm text-violet-400">Documentos</span>
               </Button>
             </div>
           </CardContent>

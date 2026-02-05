@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Construction, Home, ArrowLeft, type LucideIcon } from "lucide-react"
+import { Construction, Home, ArrowLeft, ShieldAlert, type LucideIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { DashboardLayout } from "@/components/dashboard-layout"
 import { useAuth } from "@/lib/auth-context"
@@ -39,7 +39,7 @@ export function ModulePage({
     return (
       <DashboardLayout>
         <div className="flex items-center justify-center min-h-[60vh]">
-          <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       </DashboardLayout>
     )
@@ -49,24 +49,24 @@ export function ModulePage({
     return (
       <DashboardLayout>
         <div className="flex items-center justify-center min-h-[60vh]">
-          <Card className="max-w-md w-full">
+          <Card className="max-w-md w-full bg-card border-border">
             <CardContent className="pt-6 text-center space-y-4">
-              <div className="mx-auto w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
-                <Construction className="h-8 w-8 text-red-600" />
+              <div className="mx-auto w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center">
+                <ShieldAlert className="h-8 w-8 text-destructive" />
               </div>
-              <h2 className="text-xl font-bold text-foreground">Acesso Negado</h2>
+              <h2 className="text-xl font-bold font-heading text-foreground">Acesso Negado</h2>
               <p className="text-muted-foreground">
-                Voce nao tem permissao para acessar o modulo <strong>{title}</strong>.
+                Voce nao tem permissao para acessar o modulo <strong className="text-foreground">{title}</strong>.
               </p>
               <p className="text-sm text-muted-foreground">
-                Perfil atual: <Badge variant="outline">{user?.role}</Badge>
+                Perfil atual: <Badge variant="outline" className="border-border text-muted-foreground">{user?.role}</Badge>
               </p>
               <div className="flex gap-3 justify-center">
-                <Button onClick={() => router.back()} variant="outline">
+                <Button onClick={() => router.back()} variant="outline" className="border-border text-foreground hover:bg-muted">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Voltar
                 </Button>
-                <Button onClick={() => router.push("/dashboard")}>
+                <Button onClick={() => router.push("/dashboard")} className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <Home className="h-4 w-4 mr-2" />
                   Dashboard
                 </Button>
@@ -84,32 +84,37 @@ export function ModulePage({
         <div className="space-y-6">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">{title}</h1>
+              <h1 className="text-3xl font-bold font-heading text-foreground">{title}</h1>
               <p className="text-muted-foreground">{description}</p>
             </div>
-            <Badge variant={status === "development" ? "default" : "secondary"}>
+            <Badge
+              className={status === "development"
+                ? "bg-accent/15 text-accent border-accent/30"
+                : "bg-secondary/15 text-secondary-foreground border-secondary/30"
+              }
+            >
               {status === "development" ? "Em Desenvolvimento" : "Planejado"}
             </Badge>
           </div>
 
-          <Card>
+          <Card className="bg-card border-border">
             <CardHeader className="text-center">
-              <div className="mx-auto w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                {Icon ? <Icon className="h-10 w-10 text-blue-600" /> : <Construction className="h-10 w-10 text-blue-600" />}
+              <div className="mx-auto w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                {Icon ? <Icon className="h-10 w-10 text-primary" /> : <Construction className="h-10 w-10 text-primary" />}
               </div>
-              <CardTitle>{title}</CardTitle>
-              <CardDescription>{description}</CardDescription>
+              <CardTitle className="font-heading text-foreground">{title}</CardTitle>
+              <CardDescription className="text-muted-foreground">{description}</CardDescription>
             </CardHeader>
             <CardContent className="text-center space-y-4">
               <p className="text-muted-foreground">
                 Este modulo esta sendo desenvolvido e estara disponivel em breve.
               </p>
               <div className="flex gap-3 justify-center">
-                <Button onClick={() => router.back()} variant="outline">
+                <Button onClick={() => router.back()} variant="outline" className="border-border text-foreground hover:bg-muted">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Voltar
                 </Button>
-                <Button onClick={() => router.push("/dashboard")}>
+                <Button onClick={() => router.push("/dashboard")} className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <Home className="h-4 w-4 mr-2" />
                   Dashboard
                 </Button>
@@ -121,13 +126,12 @@ export function ModulePage({
     )
   }
 
-  // Active page - render children
   return (
     <DashboardLayout>
       <div className="space-y-6">
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">{title}</h1>
+            <h1 className="text-3xl font-bold font-heading text-foreground">{title}</h1>
             <p className="text-muted-foreground">{description}</p>
           </div>
         </div>

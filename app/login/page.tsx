@@ -1,20 +1,27 @@
 import { LoginForm } from "@/components/login-form"
+import { TalentInovaLogo } from "@/components/talent-inova-logo"
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Logo centralizado */}
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
+        {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <span className="text-white font-bold text-2xl">TI</span>
+          <div className="flex justify-center mb-4">
+            <TalentInovaLogo variant="icon" size="lg" glow />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-2">Talent Inova</h1>
-          <p className="text-blue-200">Sistema Inteligente de Gestão</p>
+          <h1 className="text-3xl font-bold font-heading text-foreground mb-2">Talent Inova</h1>
+          <p className="text-muted-foreground">Sistema Inteligente de Gestao</p>
         </div>
 
         {/* Login Form */}
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/20">
+        <div className="bg-card backdrop-blur-md rounded-2xl p-8 border border-border">
           <LoginForm />
         </div>
       </div>
