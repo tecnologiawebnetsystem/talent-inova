@@ -1,3 +1,5 @@
+"use client"
+
 import { ModulePage } from "@/components/module-page"
 import { Brain } from "lucide-react"
 

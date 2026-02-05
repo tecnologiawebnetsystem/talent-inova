@@ -1,3 +1,5 @@
+"use client"
+
 import { ModulePage } from "@/components/module-page"
 import { Shield } from "lucide-react"
 

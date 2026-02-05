@@ -1,3 +1,5 @@
+"use client"
+
 import { ModulePage } from "@/components/module-page"
 import { Globe } from "lucide-react"
 
