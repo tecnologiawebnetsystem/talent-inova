@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { DashboardLayout } from "@/components/dashboard-layout"
 import { DashboardStats } from "@/components/dashboard-stats"
 import { RecentActivities } from "@/components/recent-activities"
@@ -369,19 +370,25 @@ function EmployeeDashboard() {
 }
 
 function AccessDeniedBanner() {
-  if (typeof window === "undefined") return null
-  const params = new URLSearchParams(window.location.search)
-  const denied = params.get("access_denied")
-  const route = params.get("route")
+  const [info, setInfo] = useState<{ denied: boolean; route: string | null }>({ denied: false, route: null })
 
-  if (!denied) return null
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const denied = params.get("access_denied")
+    const route = params.get("route")
+    if (denied) {
+      setInfo({ denied: true, route })
+    }
+  }, [])
+
+  if (!info.denied) return null
 
   return (
     <Alert variant="destructive" className="mb-6">
       <ShieldAlert className="h-4 w-4" />
       <AlertTitle>Acesso Negado</AlertTitle>
       <AlertDescription>
-        Voce nao tem permissao para acessar a rota <strong>{route}</strong>. Contate o administrador se precisar de acesso.
+        Voce nao tem permissao para acessar a rota <strong>{info.route}</strong>. Contate o administrador se precisar de acesso.
       </AlertDescription>
     </Alert>
   )

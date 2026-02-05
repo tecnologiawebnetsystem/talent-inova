@@ -1,5 +1,7 @@
 "use client"
 
+import { useId } from "react"
+
 interface TalentInovaLogoProps {
   variant?: "full" | "icon" | "text" | "minimal"
   size?: "sm" | "md" | "lg" | "xl"
@@ -15,7 +17,10 @@ const sizeMap = {
 }
 
 export function TalentInovaLogo({ variant = "full", size = "md", glow = false, className = "" }: TalentInovaLogoProps) {
+  const uid = useId()
   const s = sizeMap[size]
+  const hexId = `hexGrad-${uid}`
+  const dotId = `dotGrad-${uid}`
 
   const LogoIcon = () => (
     <svg
@@ -27,11 +32,11 @@ export function TalentInovaLogo({ variant = "full", size = "md", glow = false, c
       className={glow ? "glow-red" : ""}
     >
       <defs>
-        <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={hexId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#dc2626" />
           <stop offset="100%" stopColor="#c2410c" />
         </linearGradient>
-        <linearGradient id="dotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={dotId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#1e3a5f" />
           <stop offset="100%" stopColor="#0ea5e9" />
         </linearGradient>
@@ -39,7 +44,7 @@ export function TalentInovaLogo({ variant = "full", size = "md", glow = false, c
       {/* Hexagon shape */}
       <path
         d="M40 4L72.5 22.75V60.25L40 79L7.5 60.25V22.75L40 4Z"
-        fill="url(#hexGrad)"
+        fill={`url(#${hexId})`}
         stroke="#0a0a0a"
         strokeWidth="1"
       />
@@ -49,13 +54,13 @@ export function TalentInovaLogo({ variant = "full", size = "md", glow = false, c
         fill="#ffffff"
       />
       {/* Connection dots - Inova concept */}
-      <circle cx="14" cy="14" r="4" fill="url(#dotGrad)" />
-      <circle cx="66" cy="14" r="4" fill="url(#dotGrad)" />
-      <circle cx="14" cy="66" r="3" fill="url(#dotGrad)" opacity="0.7" />
-      <circle cx="66" cy="66" r="3" fill="url(#dotGrad)" opacity="0.7" />
+      <circle cx="14" cy="14" r="4" fill={`url(#${dotId})`} />
+      <circle cx="66" cy="14" r="4" fill={`url(#${dotId})`} />
+      <circle cx="14" cy="66" r="3" fill={`url(#${dotId})`} opacity="0.7" />
+      <circle cx="66" cy="66" r="3" fill={`url(#${dotId})`} opacity="0.7" />
       {/* Connection lines */}
-      <line x1="18" y1="14" x2="24" y2="24" stroke="url(#dotGrad)" strokeWidth="1" opacity="0.5" />
-      <line x1="62" y1="14" x2="56" y2="24" stroke="url(#dotGrad)" strokeWidth="1" opacity="0.5" />
+      <line x1="18" y1="14" x2="24" y2="24" stroke={`url(#${dotId})`} strokeWidth="1" opacity="0.5" />
+      <line x1="62" y1="14" x2="56" y2="24" stroke={`url(#${dotId})`} strokeWidth="1" opacity="0.5" />
     </svg>
   )
 
