@@ -63,8 +63,9 @@ export async function loginAction(email: string, password: string) {
   })
 
   // Also set a simple auth-token for middleware check
+  // httpOnly: true to prevent client-side JS from reading/stealing the token
   cookieStore.set("auth-token", "authenticated", {
-    httpOnly: false,
+    httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 86400,
@@ -490,11 +491,27 @@ export async function getUserProfileAction(userId: string) {
 // ============================================
 
 export async function getAllUsersAction() {
+  // Verify caller is admin via session
+  const cookieStore = await cookies()
+  const sessionCookie = cookieStore.get("auth-session")
+  if (sessionCookie) {
+    try {
+      const sessionData = JSON.parse(Buffer.from(sessionCookie.value, "base64").toString())
+      if (sessionData.role !== "admin") {
+        return { error: "Acesso negado: apenas administradores podem listar usuarios" }
+      }
+    } catch {
+      return { error: "Sessao invalida" }
+    }
+  } else {
+    return { error: "Nao autenticado" }
+  }
+
+  // NEVER expose passwords - return only safe fields
   return employees.map((e) => ({
     id: e.id,
     name: e.name,
     email: e.email,
-    password: e.password,
     role: e.role,
     department: e.department,
     position: e.position,

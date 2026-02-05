@@ -422,7 +422,7 @@ export default function ComunicacaoPage() {
                             </div>
                             <div className="text-sm">
                               {message.type === "ai-suggestion" ? (
-                                <div dangerouslySetInnerHTML={{ __html: message.content }} />
+                                <div className="whitespace-pre-wrap">{message.content.replace(/<[^>]*>/g, "")}</div>
                               ) : (
                                 message.content
                               )}

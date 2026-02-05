@@ -133,10 +133,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(async () => {
     await logoutAction()
     setUser(null)
-    if (typeof window !== "undefined") {
-      // Also clear client-side cookie for middleware
-      document.cookie = "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
-    }
+    // auth-token is now httpOnly, so it's deleted server-side in logoutAction
   }, [])
 
   const hasPermission = useCallback((permission: string) => {
