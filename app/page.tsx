@@ -26,6 +26,7 @@ import {
   X,
   ArrowRight,
   CheckCircle,
+  Shield,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { useAuth } from "@/lib/auth-context"
@@ -35,6 +36,10 @@ export default function HomePage() {
   const [showPassword, setShowPassword] = useState(false)
   const [showWiki, setShowWiki] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [loginError, setLoginError] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
   const { login } = useAuth()
   const router = useRouter()
 
@@ -60,6 +65,24 @@ export default function HomePage() {
     } catch (error) {
       console.error(`Erro ao fazer login como ${profileName}:`, error)
     }
+  }
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoading(true)
+    setLoginError("")
+    try {
+      await login(email, password)
+      router.push("/dashboard")
+    } catch {
+      setLoginError("Credenciais invalidas. Verifique seu e-mail e senha.")
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
   }
 
   if (!mounted) {
@@ -88,7 +111,6 @@ export default function HomePage() {
               </button>
             </div>
             <div className="p-8 space-y-12">
-              {/* Visao Geral */}
               <section>
                 <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
                   Visao Geral do Sistema
@@ -122,7 +144,6 @@ export default function HomePage() {
                 </div>
               </section>
 
-              {/* Perfis */}
               <section>
                 <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
                   Perfis e Hierarquia de Usuarios
@@ -148,7 +169,6 @@ export default function HomePage() {
                 </div>
               </section>
 
-              {/* Seguranca */}
               <section>
                 <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
                   Seguranca e Compliance
@@ -177,7 +197,6 @@ export default function HomePage() {
                 </div>
               </section>
 
-              {/* Suporte */}
               <section>
                 <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
                   Suporte e Treinamento
@@ -221,82 +240,115 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Hero Section - Login */}
-      <div className="flex min-h-screen">
-        {/* Left Side - Branding */}
-        <div className="flex-1 bg-background flex items-center justify-center p-12 relative overflow-hidden">
-          {/* Background decorative elements */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-            <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl" />
-            {/* Grid pattern */}
-            <div className="absolute inset-0 opacity-[0.03]" style={{
-              backgroundImage: 'linear-gradient(rgba(220, 38, 38, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(220, 38, 38, 0.3) 1px, transparent 1px)',
-              backgroundSize: '60px 60px',
-            }} />
-          </div>
+      {/* ========== TOP NAV BAR ========== */}
+      <header className="fixed top-0 left-0 right-0 z-40 border-b border-border/50 bg-background/80 backdrop-blur-md">
+        <div className="container mx-auto flex items-center justify-between h-16 px-6">
+          <TalentInovaLogo variant="full" size="sm" />
+          <nav className="hidden md:flex items-center gap-8">
+            <button onClick={() => scrollTo("funcionalidades")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Funcionalidades</button>
+            <button onClick={() => scrollTo("ia")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">IA</button>
+            <button onClick={() => scrollTo("resultados")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Resultados</button>
+            <button onClick={() => scrollTo("blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</button>
+            <button onClick={() => setShowWiki(true)} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Wiki</button>
+          </nav>
+        </div>
+      </header>
 
-          <div className="max-w-2xl text-center relative z-10">
-            <div className="flex justify-center mb-12">
-              <TalentInovaLogo variant="icon" size="xl" glow />
-            </div>
-
-            <h1 className="text-5xl font-bold font-heading text-foreground mb-4 leading-tight text-balance">
-              Talent Inova
-            </h1>
-
-            <h2 className="text-6xl font-bold font-heading mb-4 leading-tight">
-              <span className="text-muted-foreground">Revolucione</span>
-            </h2>
-            <h2 className="text-6xl font-bold font-heading mb-4 leading-tight">
-              <span className="text-gradient">sua Gestao</span>
-            </h2>
-            <h2 className="text-6xl font-bold font-heading mb-12 leading-tight">
-              <span className="text-muted-foreground">Empresarial</span>
-            </h2>
-
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto">
-              Sistema ERP completo com IA integrada, controle de produtividade e gestao inteligente de pessoas.
-            </p>
-
-            {/* Stats */}
-            <div className="flex gap-8 mt-12 justify-center">
-              <div className="text-center">
-                <div className="text-3xl font-bold font-heading text-primary">+40%</div>
-                <div className="text-xs text-muted-foreground mt-1">Produtividade</div>
-              </div>
-              <div className="w-px bg-border" />
-              <div className="text-center">
-                <div className="text-3xl font-bold font-heading text-accent">-30%</div>
-                <div className="text-xs text-muted-foreground mt-1">Custos</div>
-              </div>
-              <div className="w-px bg-border" />
-              <div className="text-center">
-                <div className="text-3xl font-bold font-heading text-secondary-foreground">99.9%</div>
-                <div className="text-xs text-muted-foreground mt-1">Uptime</div>
-              </div>
-            </div>
-          </div>
+      {/* ========== HERO SECTION ========== */}
+      <section className="min-h-screen pt-16 relative overflow-hidden">
+        {/* Background decorative */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-secondary/8 rounded-full blur-[120px]" />
+          {/* Grid pattern like the reference */}
+          <div className="absolute inset-0 opacity-[0.04]" style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)',
+            backgroundSize: '50px 50px',
+          }} />
+          {/* Subtle red glow line at top */}
+          <div className="absolute top-16 left-0 right-0 h-px bg-primary/20" />
         </div>
 
-        {/* Right Side - Login Panel */}
-        <div className="w-[500px] bg-card border-l border-border flex flex-col justify-center p-12">
-          <div className="w-full max-w-md mx-auto">
-            {/* Login Form */}
-            <div className="bg-muted/50 rounded-2xl p-8 border border-border">
-              <h3 className="text-2xl font-bold font-heading text-foreground mb-2 text-center">Acessar Plataforma</h3>
-              <p className="text-muted-foreground text-center mb-8 text-sm">Entre com suas credenciais para continuar</p>
+        <div className="container mx-auto flex flex-col lg:flex-row items-center min-h-[calc(100vh-4rem)] px-6 gap-12 lg:gap-20">
+          {/* Left - Branding & Headline */}
+          <div className="flex-1 py-16 lg:py-0 relative z-10">
+            <div className="flex items-center gap-3 mb-10">
+              <TalentInovaLogo variant="icon" size="lg" glow />
+              <span className="text-2xl font-bold font-heading">
+                <span className="text-foreground">Talent</span>
+                <span className="text-primary">Inova</span>
+              </span>
+            </div>
 
-              <form className="space-y-5">
+            <h1 className="text-5xl lg:text-6xl font-bold font-heading text-foreground leading-tight mb-2 text-balance">
+              Revolucione seu
+            </h1>
+            <h1 className="text-5xl lg:text-6xl font-bold font-heading text-primary leading-tight mb-8">
+              Recrutamento
+            </h1>
+
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mb-10 text-pretty">
+              A plataforma inteligente que transforma processos de
+              R&S com tecnologia avancada, IA e automacao completa
+              para o mercado brasileiro.
+            </p>
+
+            {/* Feature badges - like reference */}
+            <div className="flex flex-wrap gap-4">
+              <div className="flex items-center gap-3 bg-card border border-border rounded-xl px-5 py-3">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Zap className="h-5 w-5 text-primary" />
+                </div>
+                <span className="text-sm font-medium text-foreground">IA Avancada</span>
+              </div>
+              <div className="flex items-center gap-3 bg-card border border-border rounded-xl px-5 py-3">
+                <div className="w-10 h-10 rounded-lg bg-secondary/15 flex items-center justify-center">
+                  <Shield className="h-5 w-5 text-secondary-foreground" />
+                </div>
+                <span className="text-sm font-medium text-foreground">LGPD Compliant</span>
+              </div>
+              <div className="flex items-center gap-3 bg-card border border-border rounded-xl px-5 py-3">
+                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <Activity className="h-5 w-5 text-accent" />
+                </div>
+                <span className="text-sm font-medium text-foreground">ERP Completo</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right - Login Card */}
+          <div className="w-full lg:w-[440px] shrink-0 relative z-10 pb-16 lg:pb-0">
+            <div className="bg-card border border-border rounded-2xl p-8">
+              {/* Card header with logo */}
+              <div className="flex flex-col items-center mb-6">
+                <TalentInovaLogo variant="icon" size="md" glow />
+                <h2 className="text-xl font-bold font-heading text-foreground mt-4">
+                  Bem-vindo ao <span className="text-primary">TalentInova</span>
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">Acesse sua conta para gerenciar seus processos seletivos</p>
+              </div>
+
+              {/* Login error */}
+              {loginError && (
+                <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
+                  {loginError}
+                </div>
+              )}
+
+              {/* Login Form */}
+              <form onSubmit={handleLogin} className="space-y-5">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">E-mail</label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       type="email"
                       placeholder="seu@email.com"
-                      className="pl-10 h-11 bg-background border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-primary focus:ring-primary/20"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      disabled={isLoading}
+                      className="pl-10 h-11 bg-muted border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-primary"
                     />
                   </div>
                 </div>
@@ -304,51 +356,63 @@ export default function HomePage() {
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Senha</label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       type={showPassword ? "text" : "password"}
                       placeholder="Digite sua senha"
-                      className="pl-10 pr-10 h-11 bg-background border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-primary focus:ring-primary/20"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      disabled={isLoading}
+                      className="pl-10 pr-10 h-11 bg-muted border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-primary"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <input type="checkbox" id="remember" className="rounded border-border bg-background" />
-                  <label htmlFor="remember" className="text-sm text-muted-foreground">Lembrar-me</label>
-                </div>
-
-                <Button className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm border-0 rounded-xl glow-red">
-                  Entrar
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base rounded-xl glow-red"
+                >
+                  {isLoading ? (
+                    <span className="flex items-center gap-2">
+                      <span className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
+                      Entrando...
+                    </span>
+                  ) : (
+                    "Entrar"
+                  )}
                 </Button>
               </form>
 
               <div className="text-center mt-5">
-                <a href="#" className="text-primary hover:text-primary/80 font-medium text-sm">Esqueceu sua senha?</a>
+                <a href="/recuperar-senha" className="text-sm text-primary hover:text-primary/80 font-medium transition-colors">
+                  Esqueceu sua senha?
+                </a>
               </div>
 
-              <div className="text-center mt-5 pt-5 border-t border-border">
+              <div className="flex items-center gap-3 mt-5 pt-5 border-t border-border justify-center">
                 <button
                   onClick={() => setShowWiki(true)}
-                  className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary font-medium transition-colors text-sm"
+                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   <BookOpen className="h-4 w-4" />
-                  <span>Documentacao Completa</span>
+                  <span>Documentacao</span>
                 </button>
               </div>
             </div>
 
             {/* Quick Test Buttons */}
-            <div className="mt-6">
-              <div className="bg-muted/50 rounded-2xl p-5 border border-border">
-                <h3 className="text-sm font-bold font-heading text-foreground mb-3 text-center">Teste Rapido por Perfil</h3>
+            <div className="mt-4">
+              <div className="bg-card border border-border rounded-2xl p-5">
+                <h3 className="text-xs font-bold font-heading text-muted-foreground mb-3 text-center uppercase tracking-wider">Teste Rapido por Perfil</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { email: "admin@talentinova.com", label: "Admin", color: "bg-red-600/10 hover:bg-red-600/20 text-red-500 border-red-600/20" },
@@ -372,10 +436,10 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Servicos Section */}
-      <section className="py-20 px-8 bg-card border-t border-border">
+      {/* ========== FUNCIONALIDADES ========== */}
+      <section id="funcionalidades" className="py-20 px-6 bg-card border-t border-border">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold font-heading text-foreground mb-4 text-balance">Plataforma Completa</h2>
@@ -412,8 +476,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Funcionalidades Section */}
-      <section className="py-20 px-8 bg-background border-t border-border">
+      {/* ========== IA ========== */}
+      <section id="ia" className="py-20 px-6 bg-background border-t border-border">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold font-heading text-foreground mb-4 text-balance">Por que escolher o Talent Inova?</h2>
@@ -446,8 +510,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Numbers Section */}
-      <section className="py-16 px-8 bg-card border-t border-border">
+      {/* ========== RESULTADOS ========== */}
+      <section id="resultados" className="py-16 px-6 bg-card border-t border-border">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
@@ -465,8 +529,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 px-8 bg-background border-t border-border">
+      {/* ========== BLOG ========== */}
+      <section id="blog" className="py-20 px-6 bg-background border-t border-border">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold font-heading text-foreground mb-4">Ultimas do Blog</h2>
+            <p className="text-lg text-muted-foreground">Novidades e insights sobre gestao empresarial</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { title: "Como a IA esta revolucionando o RH", date: "05 Fev 2026", tag: "IA" },
+              { title: "5 estrategias para aumentar produtividade", date: "28 Jan 2026", tag: "Produtividade" },
+              { title: "Compliance LGPD: guia completo para empresas", date: "15 Jan 2026", tag: "Compliance" },
+            ].map(post => (
+              <Card key={post.title} className="bg-card border-border hover:border-primary/30 transition-all">
+                <CardContent className="p-6">
+                  <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded-md">{post.tag}</span>
+                  <h3 className="text-lg font-bold font-heading text-foreground mt-3 mb-2">{post.title}</h3>
+                  <p className="text-sm text-muted-foreground">{post.date}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========== FOOTER ========== */}
+      <footer className="py-8 px-6 bg-card border-t border-border">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <TalentInovaLogo variant="minimal" size="sm" />
           <p className="text-sm text-muted-foreground">
