@@ -14,9 +14,12 @@ import {
   Star,
   Quote,
   ChevronLeft,
+  Menu,
+  X,
 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { useState } from "react"
 
 const stats = [
   {
@@ -91,8 +94,28 @@ const testimonials = [
 ]
 
 export default function SobreNosPage() {
+  const [showMobileMenu, setShowMobileMenu] = useState(false)
+
   return (
     <div className="min-h-screen bg-background">
+      {/* ========== MOBILE MENU ========== */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 md:hidden">
+          <div className="bg-card h-full w-72 border-r border-border p-6 flex flex-col">
+            <div className="flex items-center justify-between mb-8">
+              <TalentInovaLogo variant="full" size="sm" />
+              <button onClick={() => setShowMobileMenu(false)} className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <X className="h-5 w-5 text-muted-foreground" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-2 flex-1">
+              <Link href="/" className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">Inicio</Link>
+              <span className="text-left text-sm text-foreground font-medium bg-primary/10 px-4 py-3 rounded-lg">Sobre Nos</span>
+            </nav>
+          </div>
+        </div>
+      )}
+
       {/* ========== TOP NAV BAR ========== */}
       <header className="fixed top-0 left-0 right-0 z-40 border-b border-border/50 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto flex items-center justify-between h-16 px-6">
@@ -110,13 +133,9 @@ export default function SobreNosPage() {
               Sobre Nos
             </span>
           </nav>
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors md:hidden"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            Voltar
-          </Link>
+          <button onClick={() => setShowMobileMenu(true)} className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors">
+            <Menu className="h-5 w-5 text-muted-foreground" />
+          </button>
         </div>
       </header>
 

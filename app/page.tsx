@@ -27,14 +27,17 @@ import {
   ArrowRight,
   CheckCircle,
   Shield,
+  Menu,
 } from "lucide-react"
 import { useState } from "react"
 import { useAuth } from "@/lib/auth-context"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 
 export default function HomePage() {
   const [showPassword, setShowPassword] = useState(false)
   const [showWiki, setShowWiki] = useState(false)
+  const [showMobileMenu, setShowMobileMenu] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [loginError, setLoginError] = useState("")
@@ -86,11 +89,51 @@ export default function HomePage() {
       {showWiki && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-card rounded-2xl max-w-6xl max-h-[90vh] overflow-y-auto border border-border">
-            <div className="sticky top-0 bg-card border-b border-border p-6 flex justify-between items-center">
-              <h2 className="text-2xl font-bold font-heading text-foreground">Manual Completo - Talent Inova ERP</h2>
-              <button onClick={() => setShowWiki(false)} className="p-2 hover:bg-muted rounded-lg transition-colors">
-                <X className="h-6 w-6 text-muted-foreground" />
-              </button>
+            <div className="sticky top-0 bg-card border-b border-border p-6 space-y-4 z-10">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold font-heading text-foreground">Manual Completo - Talent Inova ERP</h2>
+                <button onClick={() => setShowWiki(false)} className="p-2 hover:bg-muted rounded-lg transition-colors">
+                  <X className="h-6 w-6 text-muted-foreground" />
+                </button>
+              </div>
+              <nav className="flex items-center gap-4 flex-wrap">
+                <button
+                  onClick={() => { setShowWiki(false); }}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Inicio
+                </button>
+                <button
+                  onClick={() => { setShowWiki(false); scrollTo("funcionalidades"); }}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Funcionalidades
+                </button>
+                <button
+                  onClick={() => { setShowWiki(false); scrollTo("ia"); }}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  IA
+                </button>
+                <button
+                  onClick={() => { setShowWiki(false); scrollTo("resultados"); }}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Resultados
+                </button>
+                <button
+                  onClick={() => { setShowWiki(false); scrollTo("blog"); }}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Blog
+                </button>
+                <Link
+                  href="/sobre-nos"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Sobre Nos
+                </Link>
+              </nav>
             </div>
             <div className="p-8 space-y-12">
               <section>
@@ -222,6 +265,28 @@ export default function HomePage() {
         </div>
       )}
 
+      {/* ========== MOBILE MENU ========== */}
+      {showMobileMenu && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 md:hidden">
+          <div className="bg-card h-full w-72 border-r border-border p-6 flex flex-col">
+            <div className="flex items-center justify-between mb-8">
+              <TalentInovaLogo variant="full" size="sm" />
+              <button onClick={() => setShowMobileMenu(false)} className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <X className="h-5 w-5 text-muted-foreground" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-2 flex-1">
+              <button onClick={() => { setShowMobileMenu(false); scrollTo("funcionalidades"); }} className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">Funcionalidades</button>
+              <button onClick={() => { setShowMobileMenu(false); scrollTo("ia"); }} className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">IA</button>
+              <button onClick={() => { setShowMobileMenu(false); scrollTo("resultados"); }} className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">Resultados</button>
+              <button onClick={() => { setShowMobileMenu(false); scrollTo("blog"); }} className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">Blog</button>
+              <button onClick={() => { setShowMobileMenu(false); setShowWiki(true); }} className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">Wiki</button>
+              <Link href="/sobre-nos" onClick={() => setShowMobileMenu(false)} className="text-left text-sm text-muted-foreground hover:text-foreground hover:bg-muted px-4 py-3 rounded-lg transition-colors">Sobre Nos</Link>
+            </nav>
+          </div>
+        </div>
+      )}
+
       {/* ========== TOP NAV BAR ========== */}
       <header className="fixed top-0 left-0 right-0 z-40 border-b border-border/50 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto flex items-center justify-between h-16 px-6">
@@ -232,8 +297,11 @@ export default function HomePage() {
             <button onClick={() => scrollTo("resultados")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Resultados</button>
             <button onClick={() => scrollTo("blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</button>
             <button onClick={() => setShowWiki(true)} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Wiki</button>
-            <a href="/sobre-nos" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Sobre Nos</a>
+            <Link href="/sobre-nos" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Sobre Nos</Link>
           </nav>
+          <button onClick={() => setShowMobileMenu(true)} className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors">
+            <Menu className="h-5 w-5 text-muted-foreground" />
+          </button>
         </div>
       </header>
 
