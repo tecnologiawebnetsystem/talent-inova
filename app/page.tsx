@@ -232,6 +232,7 @@ export default function HomePage() {
             <button onClick={() => scrollTo("resultados")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Resultados</button>
             <button onClick={() => scrollTo("blog")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</button>
             <button onClick={() => setShowWiki(true)} className="text-sm text-muted-foreground hover:text-foreground transition-colors">Wiki</button>
+            <a href="/sobre-nos" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Sobre Nos</a>
           </nav>
         </div>
       </header>

@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: "Talent Inova - Sistema Inteligente de Gestao Empresarial",
   description:
     "Plataforma ERP inovadora com IA para otimizar a gestao empresarial. Controle de produtividade, RH, financeiro e muito mais.",
+  icons: {
+    icon: "/favicon.ico",
+  },
 }
 
 export const viewport: Viewport = {
