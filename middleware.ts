@@ -150,15 +150,18 @@ export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname
 
   // Define public paths that don't require authentication
-  const publicPaths = ["/", "/login", "/recuperar-senha"]
+  const publicPaths = ["/", "/login", "/recuperar-senha", "/sobre-nos"]
   const isPublicPath = publicPaths.some((pp) => path === pp)
 
   // Get auth tokens
   const authToken = request.cookies.get("auth-token")?.value || ""
   const sessionCookie = request.cookies.get("auth-session")?.value || ""
 
-  // If user is on public path and authenticated, redirect to dashboard
-  if (isPublicPath && authToken) {
+  // If user is on login/home path and authenticated, redirect to dashboard
+  // (but not for content pages like /sobre-nos)
+  const loginPaths = ["/", "/login"]
+  const isLoginPath = loginPaths.some((pp) => path === pp)
+  if (isLoginPath && authToken) {
     return NextResponse.redirect(new URL("/dashboard", request.nextUrl))
   }
 
