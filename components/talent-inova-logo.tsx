@@ -33,8 +33,8 @@ export function TalentInovaLogo({ variant = "full", size = "md", glow = false, c
     >
       <defs>
         <linearGradient id={hexId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#dc2626" />
-          <stop offset="100%" stopColor="#c2410c" />
+          <stop offset="0%" stopColor="#1e3a5f" />
+          <stop offset="100%" stopColor="#2563eb" />
         </linearGradient>
         <linearGradient id={dotId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#1e3a5f" />

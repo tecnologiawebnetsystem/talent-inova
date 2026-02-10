@@ -39,7 +39,7 @@ export function DashboardHeader() {
 
   const getRoleColor = (role: string) => {
     const colors: Record<string, string> = {
-      admin: "#dc2626",
+      admin: "#1e3a5f",
       manager: "#2563eb",
       supervisor: "#0ea5e9",
       employee: "#16a34a",
@@ -47,7 +47,7 @@ export function DashboardHeader() {
       financial: "#0d9488",
       contractor: "#ea580c",
     }
-    return colors[role] || "#dc2626"
+    return colors[role] || "#1e3a5f"
   }
 
   const roleColor = getRoleColor(user?.role || "")
