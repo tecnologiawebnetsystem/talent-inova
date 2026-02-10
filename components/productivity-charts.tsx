@@ -22,7 +22,7 @@ interface ProductivityChartsProps {
   type: "weekly" | "activity" | "trend"
 }
 
-const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#f97316", "#ef4444"]
+const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#f97316", "#1e3a5f"]
 
 export function ProductivityCharts({ title, data, type }: ProductivityChartsProps) {
   const renderWeeklyChart = () => (

@@ -175,7 +175,7 @@ export default function HomePage() {
                 </h3>
                 <div className="space-y-4">
                   {[
-                    { role: "Administrador", color: "#dc2626", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
+                    { role: "Administrador", color: "#1e3a5f", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
                     { role: "Gerente", color: "#2563eb", desc: "Gestao departamental, aprovacoes, metas OKRs, avaliacao de desempenho e relatorios de equipe." },
                     { role: "Supervisor", color: "#0ea5e9", desc: "Supervisao operacional de equipes, monitoramento de produtividade e gestao de chamados." },
                     { role: "RH", color: "#7c3aed", desc: "Gestao de pessoas completa: recrutamento, onboarding, beneficios, treinamentos, compliance trabalhista." },
@@ -466,7 +466,7 @@ export default function HomePage() {
                 <h3 className="text-xs font-bold font-heading text-muted-foreground mb-3 text-center uppercase tracking-wider">Teste Rapido por Perfil</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { email: "admin@talentinova.com", label: "Admin", color: "bg-red-600/10 hover:bg-red-600/20 text-red-500 border-red-600/20" },
+                    { email: "admin@talentinova.com", label: "Admin", color: "bg-blue-900/10 hover:bg-blue-900/20 text-blue-300 border-blue-900/20" },
                     { email: "gerente@talentinova.com", label: "Gerente", color: "bg-blue-600/10 hover:bg-blue-600/20 text-blue-500 border-blue-600/20" },
                     { email: "supervisor@talentinova.com", label: "Supervisor", color: "bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border-sky-500/20" },
                     { email: "funcionario@talentinova.com", label: "Funcionario", color: "bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-500 border-emerald-600/20" },
@@ -502,11 +502,11 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: Activity, title: "ProdutivERP", desc: "Controle inteligente de produtividade com captura de tela e analise de tempo", color: "#16a34a" },
-              { icon: Brain, title: "Assistente IA", desc: "IA integrada que automatiza processos e gera insights inteligentes", color: "#dc2626" },
+              { icon: Brain, title: "Assistente IA", desc: "IA integrada que automatiza processos e gera insights inteligentes", color: "#1e3a5f" },
               { icon: Users, title: "Gestao de RH", desc: "Recrutamento, beneficios, treinamentos e desenvolvimento completo", color: "#7c3aed" },
               { icon: PieChart, title: "Financeiro", desc: "Fluxo de caixa, orcamentos, pagamentos e compliance fiscal", color: "#0d9488" },
               { icon: Clock, title: "Ponto Eletronico", desc: "Registro de ponto com geolocalizacao e relatorios avancados", color: "#2563eb" },
-              { icon: Target, title: "Gestao de Projetos", desc: "OKRs, metas, acompanhamento e relatorios de performance", color: "#c2410c" },
+              { icon: Target, title: "Gestao de Projetos", desc: "OKRs, metas, acompanhamento e relatorios de performance", color: "#2563eb" },
               { icon: Headphones, title: "Sistema de Chamados", desc: "Suporte integrado com workflow de aprovacoes e SLA", color: "#ea580c" },
               { icon: Smartphone, title: "Mobile & Digital", desc: "Aplicativo movel PWA e transformacao digital completa", color: "#0ea5e9" },
             ].map(s => (
@@ -539,9 +539,9 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
             {[
-              { icon: Zap, title: "Tecnologia de Ponta", desc: "IA integrada, automacao inteligente e analises avancadas que revolucionam sua gestao", color: "#dc2626" },
+              { icon: Zap, title: "Tecnologia de Ponta", desc: "IA integrada, automacao inteligente e analises avancadas que revolucionam sua gestao", color: "#1e3a5f" },
               { icon: ShieldIcon, title: "Seguranca Total", desc: "Protecao de dados avancada, compliance e backup automatico para total tranquilidade", color: "#1e3a5f" },
-              { icon: Award, title: "Qualidade Premium", desc: "Interface elegante, experiencia superior e funcionalidades que superam expectativas", color: "#c2410c" },
+              { icon: Award, title: "Qualidade Premium", desc: "Interface elegante, experiencia superior e funcionalidades que superam expectativas", color: "#2563eb" },
               { icon: TrendingUp, title: "ROI Comprovado", desc: "Aumento de produtividade de ate 40% e reducao de custos operacionais significativa", color: "#16a34a" },
               { icon: Workflow, title: "Integracao Total", desc: "Todos os processos integrados em uma unica plataforma, eliminando retrabalho", color: "#0ea5e9" },
               { icon: Headphones, title: "Suporte 24/7", desc: "Equipe especializada disponivel sempre que precisar, com SLA garantido", color: "#7c3aed" },
@@ -566,8 +566,8 @@ export default function HomePage() {
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: "500+", label: "Empresas Ativas", color: "#dc2626" },
-              { value: "50k+", label: "Usuarios Ativos", color: "#c2410c" },
+              { value: "500+", label: "Empresas Ativas", color: "#1e3a5f" },
+              { value: "50k+", label: "Usuarios Ativos", color: "#2563eb" },
               { value: "99.9%", label: "Uptime Garantido", color: "#1e3a5f" },
               { value: "24/7", label: "Suporte Premium", color: "#0ea5e9" },
             ].map(n => (

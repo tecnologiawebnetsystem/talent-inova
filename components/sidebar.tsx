@@ -691,7 +691,7 @@ export function Sidebar() {
               <Badge className="mt-1 text-xs bg-sky-500/15 text-sky-400 border-sky-500/30">Supervisor</Badge>
             )}
             {user?.role === "admin" && (
-              <Badge className="mt-1 text-xs bg-red-600/15 text-red-400 border-red-600/30">Admin</Badge>
+              <Badge className="mt-1 text-xs bg-blue-900/15 text-blue-300 border-blue-900/30">Admin</Badge>
             )}
             {user?.role === "manager" && (
               <Badge className="mt-1 text-xs bg-blue-600/15 text-blue-400 border-blue-600/30">Gerente</Badge>
