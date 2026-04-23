@@ -172,18 +172,18 @@ export default function HomePage() {
 
               <section>
                 <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
-                  Perfis e Hierarquia de Usuarios
+                  Perfis e Hierarquia de Usuários
                 </h3>
                 <div className="space-y-4">
                   {[
-                    { role: "Administrador", color: "#F26522", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
-                    { role: "Gerente", color: "#4A4A4A", desc: "Gestao departamental, aprovacoes, metas OKRs, avaliacao de desempenho e relatorios de equipe." },
-                    { role: "Supervisor", color: "#FF8C4B", desc: "Supervisao operacional de equipes, monitoramento de produtividade e gestao de chamados." },
-                    { role: "RH", color: "#F26522", desc: "Gestao de pessoas completa: recrutamento, onboarding, beneficios, treinamentos, compliance trabalhista." },
-                    { role: "Financeiro", color: "#4A4A4A", desc: "Contas a pagar/receber, fluxo de caixa, conciliacao bancaria, impostos, DRE e compliance fiscal." },
-                    { role: "Funcionario", color: "#FF8C4B", desc: "Ponto eletronico, solicitacoes, holerite, treinamentos, chamados e produtividade pessoal." },
-                    { role: "Prestador PJ", color: "#F26522", desc: "Controle de horas, faturamento, contratos, chamados e gestao de projetos PJ." },
-                    { role: "Gestao de Projetos", color: "#F26522", desc: "Acesso completo a projetos, PJs, CLTs, contratos, orcamentos e analytics de projetos." },
+                    { role: "Administrador", color: "#F26522", desc: "Controle total do sistema, usuários, permissões, backup e configurações globais." },
+                    { role: "Gerente", color: "#4A4A4A", desc: "Gestão departamental, aprovações, metas OKRs, avaliação de desempenho e relatórios de equipe." },
+                    { role: "Supervisor", color: "#FF8C4B", desc: "Supervisão operacional de equipes, monitoramento de produtividade e gestão de chamados." },
+                    { role: "RH", color: "#F26522", desc: "Gestão de pessoas completa: recrutamento, onboarding, benefícios, treinamentos, compliance trabalhista." },
+                    { role: "Financeiro", color: "#4A4A4A", desc: "Contas a pagar/receber, fluxo de caixa, conciliação bancária, impostos, DRE e compliance fiscal." },
+                    { role: "Funcionário", color: "#FF8C4B", desc: "Ponto eletrônico, solicitações, holerite, treinamentos, chamados e produtividade pessoal." },
+                    { role: "Prestador PJ", color: "#F26522", desc: "Controle de horas, faturamento, contratos, chamados e gestão de projetos PJ." },
+                    { role: "Gestão de Projetos", color: "#F26522", desc: "Acesso completo a projetos, PJs, CLTs, contratos, orçamentos e analytics de projetos." },
                   ].map(p => (
                     <div key={p.role} className="flex gap-4 p-4 rounded-xl bg-muted border border-border">
                       <div className="w-1.5 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
@@ -465,17 +465,17 @@ export default function HomePage() {
             {/* Quick Test Buttons */}
             <div className="mt-4">
               <div className="bg-card border border-border rounded-2xl p-5">
-                <h3 className="text-xs font-bold font-heading text-muted-foreground mb-3 text-center uppercase tracking-wider">Teste Rapido por Perfil</h3>
+                <h3 className="text-xs font-bold font-heading text-muted-foreground mb-3 text-center uppercase tracking-wider">Teste Rápido por Perfil</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { email: "admin@talentinova.com", label: "Admin", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
                     { email: "gerente@talentinova.com", label: "Gerente", color: "bg-gray-600/10 hover:bg-gray-600/20 text-gray-400 border-gray-600/20" },
                     { email: "supervisor@talentinova.com", label: "Supervisor", color: "bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border-orange-500/20" },
-                    { email: "funcionario@talentinova.com", label: "Funcionario", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
+                    { email: "funcionario@talentinova.com", label: "Funcionário", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
                     { email: "rh@talentinova.com", label: "RH", color: "bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border-orange-500/20" },
                     { email: "financeiro@talentinova.com", label: "Financeiro", color: "bg-gray-600/10 hover:bg-gray-600/20 text-gray-400 border-gray-600/20" },
                     { email: "prestador@talentinova.com", label: "Prestador PJ", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
-                    { email: "projetos@talentinova.com", label: "Gestao Projetos", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
+                    { email: "projetos@talentinova.com", label: "Gestão Projetos", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
                   ].map(p => (
                     <Button
                       key={p.email}
@@ -498,7 +498,7 @@ export default function HomePage() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold font-heading text-foreground mb-4 text-balance">Plataforma Completa</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Tudo que sua empresa precisa em um unico sistema integrado
+              Tudo que sua empresa precisa em um único sistema integrado
             </p>
           </div>
 

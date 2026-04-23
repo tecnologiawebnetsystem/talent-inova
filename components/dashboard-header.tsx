@@ -29,11 +29,11 @@ export function DashboardHeader() {
       admin: "Administrador",
       manager: "Gerente",
       supervisor: "Supervisor",
-      employee: "Funcionario",
+      employee: "Funcionário",
       hr: "RH",
       financial: "Financeiro",
       contractor: "Prestador PJ",
-      project_manager: "Gestao de Projetos",
+      project_manager: "Gestão de Projetos",
     }
     return labels[role] || role
   }

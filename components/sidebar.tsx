@@ -819,22 +819,22 @@ export function Sidebar() {
               <Badge className="mt-1 text-xs bg-violet-600/15 text-violet-400 border-violet-600/30">RH</Badge>
             )}
             {user?.role === "financial" && (
-              <Badge className="mt-1 text-xs bg-teal-600/15 text-teal-400 border-teal-600/30">Financeiro</Badge>
+              <Badge className="mt-1 text-xs bg-gray-600/15 text-gray-400 border-gray-600/30">Financeiro</Badge>
             )}
             {user?.role === "supervisor" && (
-              <Badge className="mt-1 text-xs bg-sky-500/15 text-sky-400 border-sky-500/30">Supervisor</Badge>
+              <Badge className="mt-1 text-xs bg-orange-500/15 text-orange-400 border-orange-500/30">Supervisor</Badge>
             )}
             {user?.role === "admin" && (
-              <Badge className="mt-1 text-xs bg-blue-900/15 text-blue-300 border-blue-900/30">Admin</Badge>
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Admin</Badge>
             )}
             {user?.role === "manager" && (
-              <Badge className="mt-1 text-xs bg-blue-600/15 text-blue-400 border-blue-600/30">Gerente</Badge>
+              <Badge className="mt-1 text-xs bg-gray-600/15 text-gray-400 border-gray-600/30">Gerente</Badge>
             )}
             {user?.role === "employee" && (
-              <Badge className="mt-1 text-xs bg-emerald-600/15 text-emerald-400 border-emerald-600/30">Funcionario</Badge>
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Funcionário</Badge>
             )}
             {user?.role === "project_manager" && (
-              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Gestao de Projetos</Badge>
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Gestão de Projetos</Badge>
             )}
           </div>
         </div>
