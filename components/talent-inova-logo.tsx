@@ -33,19 +33,19 @@ export function TalentInovaLogo({ variant = "full", size = "md", glow = false, c
     >
       <defs>
         <linearGradient id={hexId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1e3a5f" />
-          <stop offset="100%" stopColor="#2563eb" />
+          <stop offset="0%" stopColor="#F26522" />
+          <stop offset="100%" stopColor="#FF8C4B" />
         </linearGradient>
         <linearGradient id={dotId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1e3a5f" />
-          <stop offset="100%" stopColor="#0ea5e9" />
+          <stop offset="0%" stopColor="#F26522" />
+          <stop offset="100%" stopColor="#F9A825" />
         </linearGradient>
       </defs>
       {/* Hexagon shape */}
       <path
         d="M40 4L72.5 22.75V60.25L40 79L7.5 60.25V22.75L40 4Z"
         fill={`url(#${hexId})`}
-        stroke="#0a0a0a"
+        stroke="#4A4A4A"
         strokeWidth="1"
       />
       {/* T letter */}
@@ -66,10 +66,10 @@ export function TalentInovaLogo({ variant = "full", size = "md", glow = false, c
 
   const LogoText = () => (
     <div className="flex flex-col">
-      <span className={`${s.text} font-bold tracking-tight leading-none font-heading text-gradient`}>
+      <span className={`${s.text} font-bold tracking-tight leading-none font-heading text-foreground`}>
         Talent
       </span>
-      <span className={`${s.text} font-bold tracking-tight leading-none font-heading text-gradient-blue`}>
+      <span className={`${s.text} font-bold tracking-tight leading-none font-heading text-primary`}>
         Inova
       </span>
     </div>

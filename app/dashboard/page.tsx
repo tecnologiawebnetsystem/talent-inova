@@ -58,83 +58,83 @@ function EmployeeDashboard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          <Card className="bg-card border-border hover:border-blue-600/30 transition-all duration-300">
+          <Card className="bg-card border-border hover:border-primary/30 transition-all duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-foreground">Horas Trabalhadas</CardTitle>
-              <div className="p-2 bg-blue-600/10 rounded-lg">
-                <Clock className="h-4 w-4 text-blue-400" />
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Clock className="h-4 w-4 text-primary" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-400">168h</div>
+              <div className="text-2xl font-bold text-primary">168h</div>
               <p className="text-xs text-muted-foreground">Este mes - Meta: 176h</p>
               <div className="w-full bg-muted rounded-full h-2 mt-2">
                 <div
-                  className="bg-blue-500 h-2 rounded-full"
+                  className="bg-primary h-2 rounded-full"
                   style={{ width: "95%" }}
                 ></div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-green-100 hover:shadow-tech transition-all duration-300">
+          <Card className="bg-card border-border hover:border-primary/30 transition-all duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-green-900">Férias Disponíveis</CardTitle>
-              <div className="p-2 bg-green-100 rounded-lg">
-                <Calendar className="h-4 w-4 text-green-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Ferias Disponiveis</CardTitle>
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Calendar className="h-4 w-4 text-primary" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-800">22 dias</div>
-              <p className="text-xs text-muted-foreground">Período 2024/2025</p>
+              <div className="text-2xl font-bold text-foreground">22 dias</div>
+              <p className="text-xs text-muted-foreground">Periodo 2024/2025</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-purple-100 hover:shadow-tech transition-all duration-300">
+          <Card className="bg-card border-border hover:border-primary/30 transition-all duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-purple-900">Benefícios</CardTitle>
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Heart className="h-4 w-4 text-purple-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Beneficios</CardTitle>
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Heart className="h-4 w-4 text-primary" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-800">R$ 1.130</div>
+              <div className="text-2xl font-bold text-foreground">R$ 1.130</div>
               <p className="text-xs text-muted-foreground">Valor mensal</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-orange-100 hover:shadow-tech transition-all duration-300">
+          <Card className="bg-card border-border hover:border-primary/30 transition-all duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-orange-900">Treinamentos</CardTitle>
-              <div className="p-2 bg-orange-100 rounded-lg">
-                <BookOpen className="h-4 w-4 text-orange-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Treinamentos</CardTitle>
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <BookOpen className="h-4 w-4 text-primary" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-orange-800">3</div>
+              <div className="text-2xl font-bold text-primary">3</div>
               <p className="text-xs text-muted-foreground">Pendentes</p>
             </CardContent>
           </Card>
 
-          <Card className="shadow-card border-yellow-100 hover:shadow-tech transition-all duration-300">
+          <Card className="bg-card border-border hover:border-primary/30 transition-all duration-300">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-yellow-900">Avaliação</CardTitle>
-              <div className="p-2 bg-yellow-100 rounded-lg">
-                <Star className="h-4 w-4 text-yellow-600" />
+              <CardTitle className="text-sm font-medium text-foreground">Avaliacao</CardTitle>
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Star className="h-4 w-4 text-primary" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-yellow-800">4.8</div>
-              <p className="text-xs text-muted-foreground">Última avaliação</p>
+              <div className="text-2xl font-bold text-foreground">4.8</div>
+              <p className="text-xs text-muted-foreground">Ultima avaliacao</p>
             </CardContent>
           </Card>
         </div>
 
-        <Card className="shadow-card border-blue-100">
+        <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-blue-900">
-              <Zap className="h-5 w-5 text-blue-600" />
-              Ações Rápidas
+            <CardTitle className="flex items-center gap-2 text-foreground">
+              <Zap className="h-5 w-5 text-primary" />
+              Acoes Rapidas
             </CardTitle>
             <CardDescription>Acesse rapidamente as funcionalidades mais utilizadas</CardDescription>
           </CardHeader>
@@ -142,51 +142,51 @@ function EmployeeDashboard() {
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 hover:from-blue-100 hover:to-blue-200 hover:shadow-tech transition-all duration-300"
+                className="h-20 flex flex-col gap-2 bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
                 onClick={() => (window.location.href = "/ponto")}
               >
-                <Clock className="h-6 w-6 text-blue-600" />
-                <span className="text-sm text-blue-800">Registrar Ponto</span>
+                <Clock className="h-6 w-6 text-primary" />
+                <span className="text-sm text-foreground">Registrar Ponto</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-green-50 to-green-100 border-green-200 hover:from-green-100 hover:to-green-200 hover:shadow-tech transition-all duration-300"
+                className="h-20 flex flex-col gap-2 bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
                 onClick={() => (window.location.href = "/holerite")}
               >
-                <FileText className="h-6 w-6 text-green-600" />
-                <span className="text-sm text-green-800">Ver Holerite</span>
+                <FileText className="h-6 w-6 text-primary" />
+                <span className="text-sm text-foreground">Ver Holerite</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200 hover:from-purple-100 hover:to-purple-200 hover:shadow-tech transition-all duration-300"
+                className="h-20 flex flex-col gap-2 bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
                 onClick={() => (window.location.href = "/solicitacoes")}
               >
-                <Calendar className="h-6 w-6 text-purple-600" />
-                <span className="text-sm text-purple-800">Solicitar Férias</span>
+                <Calendar className="h-6 w-6 text-primary" />
+                <span className="text-sm text-foreground">Solicitar Ferias</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 hover:from-orange-100 hover:to-orange-200 hover:shadow-tech transition-all duration-300"
+                className="h-20 flex flex-col gap-2 bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
                 onClick={() => (window.location.href = "/abrir-chamado")}
               >
-                <MessageSquare className="h-6 w-6 text-orange-600" />
-                <span className="text-sm text-orange-800">Abrir Chamado</span>
+                <MessageSquare className="h-6 w-6 text-primary" />
+                <span className="text-sm text-foreground">Abrir Chamado</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-pink-50 to-pink-100 border-pink-200 hover:from-pink-100 hover:to-pink-200 hover:shadow-tech transition-all duration-300"
+                className="h-20 flex flex-col gap-2 bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
                 onClick={() => (window.location.href = "/beneficios")}
               >
-                <Heart className="h-6 w-6 text-pink-600" />
-                <span className="text-sm text-pink-800">Meus Benefícios</span>
+                <Heart className="h-6 w-6 text-primary" />
+                <span className="text-sm text-foreground">Meus Beneficios</span>
               </Button>
               <Button
                 variant="outline"
-                className="h-20 flex flex-col gap-2 bg-gradient-to-br from-indigo-50 to-indigo-100 border-indigo-200 hover:from-indigo-100 hover:to-indigo-200 hover:shadow-tech transition-all duration-300"
+                className="h-20 flex flex-col gap-2 bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
                 onClick={() => (window.location.href = "/meus-documentos")}
               >
-                <Folder className="h-6 w-6 text-indigo-600" />
-                <span className="text-sm text-indigo-800">Documentos</span>
+                <Folder className="h-6 w-6 text-primary" />
+                <span className="text-sm text-foreground">Documentos</span>
               </Button>
             </div>
           </CardContent>

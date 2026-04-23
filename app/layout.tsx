@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+    <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-background`}>
       <body className="overflow-x-hidden font-sans">
         <AuthProvider>{children}</AuthProvider>
       </body>

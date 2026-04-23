@@ -53,6 +53,7 @@ export default function HomePage() {
     "rh@talentinova.com": "rh123",
     "financeiro@talentinova.com": "financeiro123",
     "prestador@talentinova.com": "prestador123",
+    "projetos@talentinova.com": "projetos123",
   }
 
   const handleProfileTest = async (email: string, profileName: string) => {
@@ -175,13 +176,14 @@ export default function HomePage() {
                 </h3>
                 <div className="space-y-4">
                   {[
-                    { role: "Administrador", color: "#1e3a5f", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
-                    { role: "Gerente", color: "#2563eb", desc: "Gestao departamental, aprovacoes, metas OKRs, avaliacao de desempenho e relatorios de equipe." },
-                    { role: "Supervisor", color: "#0ea5e9", desc: "Supervisao operacional de equipes, monitoramento de produtividade e gestao de chamados." },
-                    { role: "RH", color: "#7c3aed", desc: "Gestao de pessoas completa: recrutamento, onboarding, beneficios, treinamentos, compliance trabalhista." },
-                    { role: "Financeiro", color: "#0d9488", desc: "Contas a pagar/receber, fluxo de caixa, conciliacao bancaria, impostos, DRE e compliance fiscal." },
-                    { role: "Funcionario", color: "#16a34a", desc: "Ponto eletronico, solicitacoes, holerite, treinamentos, chamados e produtividade pessoal." },
-                    { role: "Prestador PJ", color: "#ea580c", desc: "Controle de horas, faturamento, contratos, chamados e gestao de projetos PJ." },
+                    { role: "Administrador", color: "#F26522", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
+                    { role: "Gerente", color: "#4A4A4A", desc: "Gestao departamental, aprovacoes, metas OKRs, avaliacao de desempenho e relatorios de equipe." },
+                    { role: "Supervisor", color: "#FF8C4B", desc: "Supervisao operacional de equipes, monitoramento de produtividade e gestao de chamados." },
+                    { role: "RH", color: "#F26522", desc: "Gestao de pessoas completa: recrutamento, onboarding, beneficios, treinamentos, compliance trabalhista." },
+                    { role: "Financeiro", color: "#4A4A4A", desc: "Contas a pagar/receber, fluxo de caixa, conciliacao bancaria, impostos, DRE e compliance fiscal." },
+                    { role: "Funcionario", color: "#FF8C4B", desc: "Ponto eletronico, solicitacoes, holerite, treinamentos, chamados e produtividade pessoal." },
+                    { role: "Prestador PJ", color: "#F26522", desc: "Controle de horas, faturamento, contratos, chamados e gestao de projetos PJ." },
+                    { role: "Gestao de Projetos", color: "#F26522", desc: "Acesso completo a projetos, PJs, CLTs, contratos, orcamentos e analytics de projetos." },
                   ].map(p => (
                     <div key={p.role} className="flex gap-4 p-4 rounded-xl bg-muted border border-border">
                       <div className="w-1.5 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
