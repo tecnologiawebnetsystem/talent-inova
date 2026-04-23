@@ -22,6 +22,7 @@ import {
   Smartphone,
   Globe,
   Zap,
+  BookOpen,
 } from "lucide-react"
 
 interface MenuItem {
@@ -236,6 +237,12 @@ const menuItems: MenuItem[] = [
       { title: "Cyber Defense", href: "/cyber-defense", permission: "cyber_defense", badge: "Cyber" },
     ],
   },
+  {
+    title: "Wiki",
+    icon: BookOpen,
+    href: "/wiki",
+    permission: "dashboard",
+  },
 ]
 
 const employeeMenuItems: MenuItem[] = [
@@ -365,6 +372,12 @@ const employeeMenuItems: MenuItem[] = [
     href: "/meus-projetos",
     permission: "meus_projetos",
   },
+  {
+    title: "Wiki",
+    icon: BookOpen,
+    href: "/wiki",
+    permission: "dashboard",
+  },
 ]
 
 const contractorMenuItems: MenuItem[] = [
@@ -443,6 +456,12 @@ const contractorMenuItems: MenuItem[] = [
     icon: Users,
     href: "/comunicacao",
     permission: "comunicacao",
+  },
+  {
+    title: "Wiki",
+    icon: BookOpen,
+    href: "/wiki",
+    permission: "dashboard",
   },
 ]
 
@@ -532,6 +551,114 @@ const hrMenuItems: MenuItem[] = [
     icon: Settings,
     href: "/configuracoes",
     permission: "configuracoes",
+  },
+  {
+    title: "Wiki",
+    icon: BookOpen,
+    href: "/wiki",
+    permission: "dashboard",
+  },
+]
+
+const projectManagerMenuItems: MenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    href: "/dashboard",
+    permission: "dashboard",
+  },
+  {
+    title: "Gestao de Projetos",
+    icon: Truck,
+    permission: "projetos",
+    children: [
+      { title: "Todos os Projetos", href: "/projetos", permission: "projetos", badge: "Proj" },
+      { title: "Meus Projetos", href: "/meus-projetos", permission: "meus_projetos", badge: "Proj" },
+      { title: "Portal do Cliente", href: "/portal-cliente", permission: "portal_cliente", badge: "Proj" },
+      { title: "Analytics de Projetos", href: "/analytics", permission: "analytics", badge: "Proj" },
+      { title: "Automacao", href: "/automacao", permission: "automacao", badge: "Proj" },
+    ],
+  },
+  {
+    title: "Equipe e Recursos",
+    icon: Users,
+    permission: "rh",
+    children: [
+      { title: "CLTs do Projeto", href: "/admin/usuarios", permission: "admin", badge: "CLT" },
+      { title: "PJs do Projeto", href: "/admin/terceirizados", permission: "admin", badge: "PJ" },
+      { title: "Pagamentos PJs", href: "/pagamentos-prestadores", permission: "financeiro", badge: "PJ" },
+      { title: "Aprovacao de Horas", href: "/aprovacao-horas", permission: "contractor_approval", badge: "PJ" },
+      { title: "Desempenho", href: "/desempenho", permission: "desempenho", badge: "Proj" },
+    ],
+  },
+  {
+    title: "ProdutivERP",
+    icon: BarChart3,
+    permission: "produtiv_erp",
+    children: [
+      { title: "Visao Geral", href: "/produtiv-erp", permission: "produtiv_erp", badge: "Prod" },
+      { title: "Atividades", href: "/produtiv-erp/atividades", permission: "produtiv_erp", badge: "Prod" },
+      { title: "Controle de Horas", href: "/produtiv-erp/controle-horas", permission: "contractor_hours", badge: "Prod" },
+      { title: "Relatorios", href: "/produtiv-erp/relatorios", permission: "produtiv_erp", badge: "Prod" },
+    ],
+  },
+  {
+    title: "Contratos",
+    icon: Building2,
+    permission: "contratos",
+    children: [
+      { title: "Gestao de Contratos", href: "/contratos", permission: "contratos", badge: "Fin" },
+      { title: "Faturamento", href: "/faturamento", permission: "contratos", badge: "Fin" },
+      { title: "Fornecedores", href: "/fornecedores", permission: "fornecedores", badge: "Fin" },
+    ],
+  },
+  {
+    title: "Financeiro do Projeto",
+    icon: DollarSign,
+    permission: "financeiro",
+    children: [
+      { title: "Orcamento", href: "/orcamento-departamental", permission: "financeiro", badge: "Fin" },
+      { title: "Custos", href: "/financeiro", permission: "financeiro", badge: "Fin" },
+      { title: "CRM", href: "/crm", permission: "crm", badge: "CRM" },
+    ],
+  },
+  {
+    title: "IA & Analytics",
+    icon: Brain,
+    permission: "ia_analytics",
+    children: [
+      { title: "IA Preditiva", href: "/ia-preditiva", permission: "ia_preditiva", badge: "IA" },
+      { title: "Business Intelligence", href: "/business-intelligence", permission: "business_intelligence", badge: "BI" },
+      { title: "Analytics Avancado", href: "/analytics-ml-avancado", permission: "analytics_ml", badge: "ML" },
+    ],
+  },
+  {
+    title: "Suporte",
+    icon: Settings,
+    permission: "gestao_chamados",
+    children: [
+      { title: "Gestao de Chamados", href: "/gestao-chamados", permission: "gestao_chamados", badge: "Sup" },
+      { title: "Meus Chamados", href: "/meus-chamados", permission: "chamados", badge: "Sup" },
+      { title: "Base de Conhecimento", href: "/base-conhecimento", permission: "chamados", badge: "Sup" },
+    ],
+  },
+  {
+    title: "Comunicacao",
+    icon: Users,
+    href: "/comunicacao",
+    permission: "comunicacao",
+  },
+  {
+    title: "Configuracoes",
+    icon: Settings,
+    href: "/configuracoes",
+    permission: "configuracoes",
+  },
+  {
+    title: "Wiki",
+    icon: BookOpen,
+    href: "/wiki",
+    permission: "dashboard",
   },
 ]
 
@@ -641,6 +768,12 @@ const financialMenuItems: MenuItem[] = [
     href: "/configuracoes",
     permission: "configuracoes",
   },
+  {
+    title: "Wiki",
+    icon: BookOpen,
+    href: "/wiki",
+    permission: "dashboard",
+  },
 ]
 
 export function Sidebar() {
@@ -661,6 +794,7 @@ export function Sidebar() {
     if (user?.role === "contractor") return contractorMenuItems
     if (user?.role === "hr") return hrMenuItems
     if (user?.role === "financial") return financialMenuItems
+    if (user?.role === "project_manager") return projectManagerMenuItems
     if (user?.role === "supervisor") return menuItems // Supervisor uses manager menu but permissions filter items
     return menuItems
   }
@@ -685,19 +819,22 @@ export function Sidebar() {
               <Badge className="mt-1 text-xs bg-violet-600/15 text-violet-400 border-violet-600/30">RH</Badge>
             )}
             {user?.role === "financial" && (
-              <Badge className="mt-1 text-xs bg-teal-600/15 text-teal-400 border-teal-600/30">Financeiro</Badge>
+              <Badge className="mt-1 text-xs bg-gray-600/15 text-gray-400 border-gray-600/30">Financeiro</Badge>
             )}
             {user?.role === "supervisor" && (
-              <Badge className="mt-1 text-xs bg-sky-500/15 text-sky-400 border-sky-500/30">Supervisor</Badge>
+              <Badge className="mt-1 text-xs bg-orange-500/15 text-orange-400 border-orange-500/30">Supervisor</Badge>
             )}
             {user?.role === "admin" && (
-              <Badge className="mt-1 text-xs bg-blue-900/15 text-blue-300 border-blue-900/30">Admin</Badge>
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Admin</Badge>
             )}
             {user?.role === "manager" && (
-              <Badge className="mt-1 text-xs bg-blue-600/15 text-blue-400 border-blue-600/30">Gerente</Badge>
+              <Badge className="mt-1 text-xs bg-gray-600/15 text-gray-400 border-gray-600/30">Gerente</Badge>
             )}
             {user?.role === "employee" && (
-              <Badge className="mt-1 text-xs bg-emerald-600/15 text-emerald-400 border-emerald-600/30">Funcionario</Badge>
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Funcionário</Badge>
+            )}
+            {user?.role === "project_manager" && (
+              <Badge className="mt-1 text-xs bg-orange-600/15 text-orange-400 border-orange-600/30">Gestão de Projetos</Badge>
             )}
           </div>
         </div>

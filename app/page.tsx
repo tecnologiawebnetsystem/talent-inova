@@ -53,6 +53,7 @@ export default function HomePage() {
     "rh@talentinova.com": "rh123",
     "financeiro@talentinova.com": "financeiro123",
     "prestador@talentinova.com": "prestador123",
+    "projetos@talentinova.com": "projetos123",
   }
 
   const handleProfileTest = async (email: string, profileName: string) => {
@@ -171,17 +172,18 @@ export default function HomePage() {
 
               <section>
                 <h3 className="text-2xl font-bold font-heading text-foreground mb-6 border-b border-border pb-2">
-                  Perfis e Hierarquia de Usuarios
+                  Perfis e Hierarquia de Usuários
                 </h3>
                 <div className="space-y-4">
                   {[
-                    { role: "Administrador", color: "#1e3a5f", desc: "Controle total do sistema, usuarios, permissoes, backup e configuracoes globais." },
-                    { role: "Gerente", color: "#2563eb", desc: "Gestao departamental, aprovacoes, metas OKRs, avaliacao de desempenho e relatorios de equipe." },
-                    { role: "Supervisor", color: "#0ea5e9", desc: "Supervisao operacional de equipes, monitoramento de produtividade e gestao de chamados." },
-                    { role: "RH", color: "#7c3aed", desc: "Gestao de pessoas completa: recrutamento, onboarding, beneficios, treinamentos, compliance trabalhista." },
-                    { role: "Financeiro", color: "#0d9488", desc: "Contas a pagar/receber, fluxo de caixa, conciliacao bancaria, impostos, DRE e compliance fiscal." },
-                    { role: "Funcionario", color: "#16a34a", desc: "Ponto eletronico, solicitacoes, holerite, treinamentos, chamados e produtividade pessoal." },
-                    { role: "Prestador PJ", color: "#ea580c", desc: "Controle de horas, faturamento, contratos, chamados e gestao de projetos PJ." },
+                    { role: "Administrador", color: "#F26522", desc: "Controle total do sistema, usuários, permissões, backup e configurações globais." },
+                    { role: "Gerente", color: "#4A4A4A", desc: "Gestão departamental, aprovações, metas OKRs, avaliação de desempenho e relatórios de equipe." },
+                    { role: "Supervisor", color: "#FF8C4B", desc: "Supervisão operacional de equipes, monitoramento de produtividade e gestão de chamados." },
+                    { role: "RH", color: "#F26522", desc: "Gestão de pessoas completa: recrutamento, onboarding, benefícios, treinamentos, compliance trabalhista." },
+                    { role: "Financeiro", color: "#4A4A4A", desc: "Contas a pagar/receber, fluxo de caixa, conciliação bancária, impostos, DRE e compliance fiscal." },
+                    { role: "Funcionário", color: "#FF8C4B", desc: "Ponto eletrônico, solicitações, holerite, treinamentos, chamados e produtividade pessoal." },
+                    { role: "Prestador PJ", color: "#F26522", desc: "Controle de horas, faturamento, contratos, chamados e gestão de projetos PJ." },
+                    { role: "Gestão de Projetos", color: "#F26522", desc: "Acesso completo a projetos, PJs, CLTs, contratos, orçamentos e analytics de projetos." },
                   ].map(p => (
                     <div key={p.role} className="flex gap-4 p-4 rounded-xl bg-muted border border-border">
                       <div className="w-1.5 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
@@ -463,16 +465,17 @@ export default function HomePage() {
             {/* Quick Test Buttons */}
             <div className="mt-4">
               <div className="bg-card border border-border rounded-2xl p-5">
-                <h3 className="text-xs font-bold font-heading text-muted-foreground mb-3 text-center uppercase tracking-wider">Teste Rapido por Perfil</h3>
+                <h3 className="text-xs font-bold font-heading text-muted-foreground mb-3 text-center uppercase tracking-wider">Teste Rápido por Perfil</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { email: "admin@talentinova.com", label: "Admin", color: "bg-blue-900/10 hover:bg-blue-900/20 text-blue-300 border-blue-900/20" },
-                    { email: "gerente@talentinova.com", label: "Gerente", color: "bg-blue-600/10 hover:bg-blue-600/20 text-blue-500 border-blue-600/20" },
-                    { email: "supervisor@talentinova.com", label: "Supervisor", color: "bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border-sky-500/20" },
-                    { email: "funcionario@talentinova.com", label: "Funcionario", color: "bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-500 border-emerald-600/20" },
-                    { email: "rh@talentinova.com", label: "RH", color: "bg-violet-600/10 hover:bg-violet-600/20 text-violet-400 border-violet-600/20" },
-                    { email: "financeiro@talentinova.com", label: "Financeiro", color: "bg-teal-600/10 hover:bg-teal-600/20 text-teal-400 border-teal-600/20" },
+                    { email: "admin@talentinova.com", label: "Admin", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
+                    { email: "gerente@talentinova.com", label: "Gerente", color: "bg-gray-600/10 hover:bg-gray-600/20 text-gray-400 border-gray-600/20" },
+                    { email: "supervisor@talentinova.com", label: "Supervisor", color: "bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border-orange-500/20" },
+                    { email: "funcionario@talentinova.com", label: "Funcionário", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
+                    { email: "rh@talentinova.com", label: "RH", color: "bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border-orange-500/20" },
+                    { email: "financeiro@talentinova.com", label: "Financeiro", color: "bg-gray-600/10 hover:bg-gray-600/20 text-gray-400 border-gray-600/20" },
                     { email: "prestador@talentinova.com", label: "Prestador PJ", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
+                    { email: "projetos@talentinova.com", label: "Gestão Projetos", color: "bg-orange-600/10 hover:bg-orange-600/20 text-orange-500 border-orange-600/20" },
                   ].map(p => (
                     <Button
                       key={p.email}
@@ -495,20 +498,20 @@ export default function HomePage() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold font-heading text-foreground mb-4 text-balance">Plataforma Completa</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Tudo que sua empresa precisa em um unico sistema integrado
+              Tudo que sua empresa precisa em um único sistema integrado
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Activity, title: "ProdutivERP", desc: "Controle inteligente de produtividade com captura de tela e analise de tempo", color: "#16a34a" },
-              { icon: Brain, title: "Assistente IA", desc: "IA integrada que automatiza processos e gera insights inteligentes", color: "#1e3a5f" },
-              { icon: Users, title: "Gestao de RH", desc: "Recrutamento, beneficios, treinamentos e desenvolvimento completo", color: "#7c3aed" },
-              { icon: PieChart, title: "Financeiro", desc: "Fluxo de caixa, orcamentos, pagamentos e compliance fiscal", color: "#0d9488" },
-              { icon: Clock, title: "Ponto Eletronico", desc: "Registro de ponto com geolocalizacao e relatorios avancados", color: "#2563eb" },
-              { icon: Target, title: "Gestao de Projetos", desc: "OKRs, metas, acompanhamento e relatorios de performance", color: "#2563eb" },
-              { icon: Headphones, title: "Sistema de Chamados", desc: "Suporte integrado com workflow de aprovacoes e SLA", color: "#ea580c" },
-              { icon: Smartphone, title: "Mobile & Digital", desc: "Aplicativo movel PWA e transformacao digital completa", color: "#0ea5e9" },
+              { icon: Activity, title: "ProdutivERP", desc: "Controle inteligente de produtividade com captura de tela e analise de tempo", color: "#F26522" },
+              { icon: Brain, title: "Assistente IA", desc: "IA integrada que automatiza processos e gera insights inteligentes", color: "#4A4A4A" },
+              { icon: Users, title: "Gestao de RH", desc: "Recrutamento, beneficios, treinamentos e desenvolvimento completo", color: "#FF8C4B" },
+              { icon: PieChart, title: "Financeiro", desc: "Fluxo de caixa, orcamentos, pagamentos e compliance fiscal", color: "#4A4A4A" },
+              { icon: Clock, title: "Ponto Eletronico", desc: "Registro de ponto com geolocalizacao e relatorios avancados", color: "#F26522" },
+              { icon: Target, title: "Gestao de Projetos", desc: "OKRs, metas, acompanhamento e relatorios de performance", color: "#F26522" },
+              { icon: Headphones, title: "Sistema de Chamados", desc: "Suporte integrado com workflow de aprovacoes e SLA", color: "#FF8C4B" },
+              { icon: Smartphone, title: "Mobile & Digital", desc: "Aplicativo movel PWA e transformacao digital completa", color: "#F26522" },
             ].map(s => (
               <Card key={s.title} className="bg-muted border-border hover:border-primary/30 transition-all duration-300 group">
                 <CardContent className="p-6 text-center">

@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#1e3a5f",
+  themeColor: "#F26522",
 }
 
 export default function RootLayout({
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+    <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-background`}>
       <body className="overflow-x-hidden font-sans">
         <AuthProvider>{children}</AuthProvider>
       </body>

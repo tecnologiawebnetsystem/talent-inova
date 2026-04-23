@@ -4,7 +4,7 @@ import type React from "react"
 import { createContext, useContext, useState, useEffect, useCallback } from "react"
 import { loginAction, logoutAction, getSessionAction } from "./actions"
 
-export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial" | "contractor"
+export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial" | "contractor" | "project_manager"
 
 export type UserSegment =
   | "agronegocio"
@@ -60,6 +60,7 @@ const applyUserTheme = (role: UserRole) => {
     "theme-contractor",
     "theme-hr",
     "theme-financial",
+    "theme-project-manager",
   ]
   document.documentElement.classList.remove(...themeClasses)
 
@@ -71,6 +72,7 @@ const applyUserTheme = (role: UserRole) => {
     contractor: "theme-contractor",
     hr: "theme-hr",
     financial: "theme-financial",
+    project_manager: "theme-project-manager",
   }
 
   const themeClass = themeMap[role]
@@ -114,6 +116,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           "theme-contractor",
           "theme-hr",
           "theme-financial",
+          "theme-project-manager",
         ]
         document.documentElement.classList.remove(...themeClasses)
       }

@@ -16,39 +16,45 @@ const mockProfiles = [
   },
   {
     email: "gerente@talentinova.com",
-    name: "Patricia Oliveira",
+    name: "Patrícia Oliveira",
     role: "manager" as UserRole,
-    description: "Gerente - Gestao operacional",
+    description: "Gerente - Gestão operacional",
   },
   {
     email: "supervisor@talentinova.com",
     name: "Marcos Souza",
     role: "supervisor" as UserRole,
-    description: "Supervisor - Supervisao de equipes",
+    description: "Supervisor - Supervisão de equipes",
   },
   {
     email: "funcionario@talentinova.com",
-    name: "Joao Silva",
+    name: "João Silva",
     role: "employee" as UserRole,
-    description: "Funcionario - Acesso basico",
+    description: "Funcionário - Acesso básico",
   },
   {
     email: "rh@talentinova.com",
     name: "Maria Santos",
     role: "hr" as UserRole,
-    description: "RH - Gestao de pessoas",
+    description: "RH - Gestão de pessoas",
   },
   {
     email: "financeiro@talentinova.com",
     name: "Carlos Lima",
     role: "financial" as UserRole,
-    description: "Financeiro - Gestao financeira",
+    description: "Financeiro - Gestão financeira",
   },
   {
     email: "prestador@talentinova.com",
     name: "Tech Solutions LTDA",
     role: "contractor" as UserRole,
     description: "Prestador PJ - Acesso restrito",
+  },
+  {
+    email: "projetos@talentinova.com",
+    name: "Roberto Gonçalves",
+    role: "project_manager" as UserRole,
+    description: "Gestão de Projetos - Acesso a projetos, CLTs e PJs",
   },
 ]
 

@@ -29,25 +29,27 @@ export function DashboardHeader() {
       admin: "Administrador",
       manager: "Gerente",
       supervisor: "Supervisor",
-      employee: "Funcionario",
+      employee: "Funcionário",
       hr: "RH",
       financial: "Financeiro",
       contractor: "Prestador PJ",
+      project_manager: "Gestão de Projetos",
     }
     return labels[role] || role
   }
 
   const getRoleColor = (role: string) => {
     const colors: Record<string, string> = {
-      admin: "#1e3a5f",
-      manager: "#2563eb",
-      supervisor: "#0ea5e9",
-      employee: "#16a34a",
-      hr: "#7c3aed",
-      financial: "#0d9488",
-      contractor: "#ea580c",
+      admin: "#F26522",
+      manager: "#4A4A4A",
+      supervisor: "#FF8C4B",
+      employee: "#F26522",
+      hr: "#FF8C4B",
+      financial: "#4A4A4A",
+      contractor: "#F26522",
+      project_manager: "#F26522",
     }
-    return colors[role] || "#1e3a5f"
+    return colors[role] || "#F26522"
   }
 
   const roleColor = getRoleColor(user?.role || "")
