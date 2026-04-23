@@ -1,7 +1,7 @@
 // In-memory data store for the application
 // This serves as the backend until a real database is connected
 
-export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial" | "contractor"
+export type UserRole = "admin" | "manager" | "supervisor" | "employee" | "hr" | "financial" | "contractor" | "project_manager"
 
 export type UserSegment =
   | "agronegocio"
@@ -222,6 +222,19 @@ export const rolePermissionsMap: RolePermissions[] = [
       "mobile_digital", "mobile_app", "geo_point", "digital_signature", "meu_cadastro_contractor",
       "solicitacoes_contractor", "chamados", "comunicacao", "contractor_invoicing",
       "contractor_approval", "personal_analytics", "voice_commands",
+    ],
+  },
+  {
+    role: "project_manager",
+    description: "Gestao de Projetos - Acesso completo a projetos, PJs e CLTs",
+    permissions: [
+      "dashboard", "projetos", "portal_cliente", "analytics", "automacao", "contratos",
+      "crm", "financeiro", "pagamentos_prestadores", "rh", "folha", "ponto", "desempenho",
+      "treinamentos", "comunicacao", "notificacoes", "relatorios", "gestao_chamados",
+      "fornecedores", "backoffice", "admin", "produtiv_erp", "contractor_hours",
+      "solicitacoes_contractor", "contractor_approval", "meus_projetos",
+      "ia_analytics", "ia_preditiva", "business_intelligence", "analytics_ml",
+      "customer_360", "configuracoes",
     ],
   },
 ]
@@ -645,6 +658,33 @@ export const employees: Employee[] = [
       },
     },
   },
+  // PROJECT MANAGER
+  {
+    id: "USR016",
+    name: "Roberto Goncalves",
+    email: "projetos@talentinova.com",
+    password: "projetos123",
+    role: "project_manager",
+    segment: "servicos",
+    department: "Projetos",
+    position: "Gestor de Projetos",
+    salary: 15000,
+    hireDate: "2023-01-15",
+    status: "active",
+    phone: "(11) 99999-0016",
+    cpf: "161.616.161-16",
+    address: {
+      street: "Av. Brigadeiro Luis Antonio",
+      number: "2050",
+      complement: "Sala 501",
+      neighborhood: "Bela Vista",
+      city: "Sao Paulo",
+      state: "SP",
+      zip: "01318-002",
+    },
+    benefits: ["VR", "VT", "Plano de Saude", "PLR"],
+    managerId: "USR001",
+  },
 ]
 
 // ============================================
@@ -660,6 +700,7 @@ export const departments: Department[] = [
   { id: "DEP006", name: "TI", managerId: "USR004", employeeCount: 4, budget: 300000 },
   { id: "DEP007", name: "Marketing", managerId: "USR003", employeeCount: 2, budget: 120000 },
   { id: "DEP008", name: "Dados", managerId: "USR002", employeeCount: 2, budget: 100000 },
+  { id: "DEP009", name: "Projetos", managerId: "USR016", employeeCount: 5, budget: 280000 },
 ]
 
 // ============================================

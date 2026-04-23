@@ -9,89 +9,97 @@
   --card-foreground: #f5f5f5;
   --popover: #111111;
   --popover-foreground: #f5f5f5;
-  --primary: #1e3a5f;
+  --primary: #F26522;
   --primary-foreground: #ffffff;
-  --secondary: #2563eb;
+  --secondary: #4A4A4A;
   --secondary-foreground: #e2e8f0;
   --muted: #1a1a1a;
   --muted-foreground: #a1a1aa;
-  --accent: #1e40af;
+  --accent: #F26522;
   --accent-foreground: #ffffff;
   --destructive: #b91c1c;
   --destructive-foreground: #fecaca;
   --border: #262626;
   --input: #1a1a1a;
-  --ring: #1e3a5f;
-  --chart-1: #1e3a5f;
-  --chart-2: #1e40af;
-  --chart-3: #2563eb;
-  --chart-4: #16a34a;
-  --chart-5: #eab308;
+  --ring: #F26522;
+  --chart-1: #F26522;
+  --chart-2: #4A4A4A;
+  --chart-3: #FF8C4B;
+  --chart-4: #5D5D5D;
+  --chart-5: #F9A825;
   --radius: 0.625rem;
   --sidebar: #0d0d0d;
   --sidebar-foreground: #e4e4e7;
-  --sidebar-primary: #1e3a5f;
+  --sidebar-primary: #F26522;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #1a1a1a;
   --sidebar-accent-foreground: #f5f5f5;
   --sidebar-border: #262626;
-  --sidebar-ring: #1e3a5f;
+  --sidebar-ring: #F26522;
 }
 
 .theme-admin {
-  --primary: #1e3a5f;
+  --primary: #F26522;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #1e3a5f;
-  --ring: #1e3a5f;
-  --chart-1: #1e3a5f;
+  --sidebar-primary: #F26522;
+  --ring: #F26522;
+  --chart-1: #F26522;
 }
 
 .theme-manager {
-  --primary: #2563eb;
+  --primary: #4A4A4A;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #2563eb;
-  --ring: #2563eb;
-  --chart-1: #2563eb;
+  --sidebar-primary: #4A4A4A;
+  --ring: #4A4A4A;
+  --chart-1: #4A4A4A;
 }
 
 .theme-supervisor {
-  --primary: #0ea5e9;
+  --primary: #FF8C4B;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #0ea5e9;
-  --ring: #0ea5e9;
-  --chart-1: #0ea5e9;
+  --sidebar-primary: #FF8C4B;
+  --ring: #FF8C4B;
+  --chart-1: #FF8C4B;
 }
 
 .theme-employee {
-  --primary: #16a34a;
+  --primary: #5D5D5D;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #16a34a;
-  --ring: #16a34a;
-  --chart-1: #16a34a;
+  --sidebar-primary: #5D5D5D;
+  --ring: #5D5D5D;
+  --chart-1: #5D5D5D;
 }
 
 .theme-contractor {
-  --primary: #ea580c;
+  --primary: #F26522;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #ea580c;
-  --ring: #ea580c;
-  --chart-1: #ea580c;
+  --sidebar-primary: #F26522;
+  --ring: #F26522;
+  --chart-1: #F26522;
 }
 
 .theme-hr {
-  --primary: #7c3aed;
+  --primary: #FF8C4B;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #7c3aed;
-  --ring: #7c3aed;
-  --chart-1: #7c3aed;
+  --sidebar-primary: #FF8C4B;
+  --ring: #FF8C4B;
+  --chart-1: #FF8C4B;
 }
 
 .theme-financial {
-  --primary: #0d9488;
+  --primary: #4A4A4A;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #0d9488;
-  --ring: #0d9488;
-  --chart-1: #0d9488;
+  --sidebar-primary: #4A4A4A;
+  --ring: #4A4A4A;
+  --chart-1: #4A4A4A;
+}
+
+.theme-project-manager {
+  --primary: #F26522;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #F26522;
+  --ring: #F26522;
+  --chart-1: #F26522;
 }
 
 @utility font-heading {
@@ -149,29 +157,29 @@
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  background: linear-gradient(135deg, #F26522, #FF8C4B);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.text-gradient-blue {
-  background: linear-gradient(135deg, #1e3a5f, #0ea5e9);
+.text-gradient-orange {
+  background: linear-gradient(135deg, #F26522, #F9A825);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.glow-red {
-  box-shadow: 0 0 20px rgba(30, 58, 95, 0.3), 0 0 60px rgba(30, 58, 95, 0.1);
+.glow-primary {
+  box-shadow: 0 0 20px rgba(242, 101, 34, 0.3), 0 0 60px rgba(242, 101, 34, 0.1);
 }
 
 .glow-orange {
-  box-shadow: 0 0 20px rgba(194, 65, 12, 0.3), 0 0 60px rgba(194, 65, 12, 0.1);
+  box-shadow: 0 0 20px rgba(242, 101, 34, 0.3), 0 0 60px rgba(242, 101, 34, 0.1);
 }
 
-.glow-blue {
-  box-shadow: 0 0 20px rgba(30, 58, 95, 0.4), 0 0 60px rgba(30, 58, 95, 0.15);
+.glow-secondary {
+  box-shadow: 0 0 20px rgba(74, 74, 74, 0.4), 0 0 60px rgba(74, 74, 74, 0.15);
 }
 
 ::-webkit-scrollbar {
@@ -186,10 +194,10 @@
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1e3a5f;
+  background: #F26522;
 }
 
 ::selection {
-  background: rgba(30, 58, 95, 0.3);
+  background: rgba(242, 101, 34, 0.3);
   color: #f5f5f5;
 }
